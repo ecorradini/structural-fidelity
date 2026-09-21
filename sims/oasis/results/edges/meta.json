@@ -1,0 +1,26 @@
+{
+  "db": "/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/sims/oasis/results/twitter_pilot.db",
+  "n_users": 111,
+  "layers": {
+    "follow": {
+      "edges": 0,
+      "nodes": 0
+    },
+    "repost": {
+      "edges": 172,
+      "nodes": 97
+    },
+    "quote": {
+      "edges": 221,
+      "nodes": 110
+    },
+    "like": {
+      "edges": 144,
+      "nodes": 94
+    },
+    "interaction": {
+      "edges": 357,
+      "nodes": 111
+    }
+  }
+}

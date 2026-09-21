@@ -1,0 +1,32 @@
+{
+  "experiment": "E2b_noncanonical_degree_blind_witness",
+  "date": "2026-06-28T23:39:49",
+  "seed": 42,
+  "reference_graph": {
+    "dataset": "ASNR v3 (Zenodo 10.5281/zenodo.14168300)",
+    "identifier": "macaque grooming, Network_753",
+    "species": "Macaca mulatta",
+    "n_nodes": 86,
+    "n_edges": 709,
+    "r_deg": 0.004446673798768227,
+    "lambda2": 3.8088294877282705,
+    "post_cutoff": true
+  },
+  "headline": {
+    "degree_mmd2_self_comparison": -0.009570106116240318,
+    "max_abs_deviation_degree_mmd2_from_self": 0.0,
+    "max_abs_deviation_idgg_degree_term_from_self": 0.0,
+    "max_delta_S1": 26.96275374732612,
+    "max_delta_S5": 10.013527400393029,
+    "r_deg_span": 1.7448324775551827,
+    "S1_range": [
+      0.0,
+      26.96275374732612
+    ],
+    "S5_range": [
+      0.0,
+      10.013527400393029
+    ]
+  },
+  "interpretation": "On a post-cutoff, non-canonical real multiplex (macaque grooming), degree-MMD and the IDGG degree term stay at floating-point noise across the entire degree-preserving sweep while SFP S1/S5 grow to many null-SDs -- the degree-blindness result replicates and is NOT a CS-Aarhus memorization artifact."
+}

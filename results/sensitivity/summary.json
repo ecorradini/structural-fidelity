@@ -1,0 +1,45 @@
+{
+  "experiment": "E2_sensitivity_degree_blind_witness",
+  "date": "2026-06-27T10:01:16",
+  "seed": 42,
+  "reference_graph": {
+    "dataset": "CS-Aarhus",
+    "layer": "lunch",
+    "n_nodes": 61,
+    "n_edges": 193,
+    "r_deg": 0.00462377987082561,
+    "lambda2": 0.08308804088586877,
+    "degree_sequence_sum": 386
+  },
+  "rewiring": {
+    "method": "Xulvi-Brunet & Sokolov targeted degree-preserving double-edge swaps (rewire.xbs_rewire, p=1.0)",
+    "degree_sequence_exactly_preserved_all_steps": true,
+    "n_steps": 11
+  },
+  "null_standardization": {
+    "sampler": "configuration_model",
+    "n_null": 200,
+    "sd_r_deg": 0.06386093519304974,
+    "sd_lambda2": 0.10074458252771416
+  },
+  "ranges": {
+    "r_deg_min": -0.7828358847604044,
+    "r_deg_max": 0.6482906864941335,
+    "r_deg_span": 1.4311265712545378,
+    "S1_assortativity_min": 0.0,
+    "S1_assortativity_max": 12.330850812797566,
+    "S5_spectral_min": 0.0,
+    "S5_spectral_max": 7.729801128622167
+  },
+  "headline": {
+    "degree_mmd2_self_comparison": -0.013034375670738285,
+    "degree_mmd2_constant_over_sweep": true,
+    "max_abs_deviation_degree_mmd2_from_self": 0.0,
+    "max_abs_deviation_idgg_degree_term_from_self": 0.0,
+    "max_degree_mmd2": -0.013034375670738285,
+    "max_idgg_degree_term": -0.013034375670738285,
+    "max_delta_S1": 12.330850812797566,
+    "max_delta_S5": 7.729801128622167
+  },
+  "interpretation": "Degree sequence is preserved exactly at every step, so degree-MMD and the IDGG degree term stay at floating-point noise (~0) across the whole assortativity sweep, while SFP S1 (assortativity) and S5 (spectral) grow to many null-SDs. Degree-based metrics are blind to this structural change; SFP is not."
+}

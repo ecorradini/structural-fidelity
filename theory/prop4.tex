@@ -1,0 +1,405 @@
+% =====================================================================
+% Appendix proof of Proposition 4 (multiplex identifiability /
+% degree-marginal blindness vs. aligned inter-layer correlation),
+% label prop:identifiability in main.tex.
+%
+% Self-contained: \input this file. Requires amsmath, amssymb, amsthm
+% (theorem/proposition/definition/lemma environments) and natbib already
+% set up in the host preamble. The host preamble defines a `proposition'
+% environment counter; here we restate Prop 4 in its own environment and
+% give the full corrected proof.
+%
+% Citation keys used below are defined in prop4_refs.bib (use SAME keys):
+%   holland1983stochastic   -- SBM definition.
+%   abbe2018community        -- SBM identifiability up to relabelling.
+%   bickel2009nonparametric  -- nonparametric view of network models.
+%   newman2002assortative / newman2003mixing -- assortativity coefficient.
+%   molloy1995critical       -- configuration-model giant component.
+%   feld1991why              -- friendship paradox.
+%   janson2000random         -- Random Graphs (Poisson-binomial / coupling).
+%   vanderhofstad2017random  -- Random Graphs and Complex Networks.
+%   tsybakov2009introduction -- Le Cam two-point method.
+% =====================================================================
+
+% --- local macros / environments (guarded so re-\input is safe) --------
+\providecommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{\operatorname{Cov}}
+\providecommand{\corr}{\operatorname{corr}}
+\providecommand{\CMSBM}{\mathrm{CMSBM}}
+\ifx\cmsbmenvdefined\undefined
+  \newtheorem{prop4def}{Definition}
+  \newtheorem{prop4lem}{Lemma}
+  \def\cmsbmenvdefined{1}
+\fi
+
+\paragraph{Setup and notation for Proposition~\ref{prop:identifiability}.}
+We work with an explicit planted model. Throughout, $n$ is even, $[n]=\{1,\dots,n\}$,
+and $\corr$, $\Var$, $\Cov$ denote Pearson correlation, variance and covariance.
+
+\begin{prop4def}[Correlated multiplex SBM $\CMSBM(n,B,\tau)$]\label{def:cmsbm}
+Fix a symmetric $2\times2$ connectivity matrix
+\[
+B=\begin{pmatrix} p & q\\ q & s\end{pmatrix},\qquad p,q,s\in(0,1),
+\]
+and a coupling parameter $\tau\in[0,1]$. A draw $\mathcal{G}\sim\CMSBM(n,B,\tau)$ is the
+following $L=2$ layer multiplex on the shared node set $[n]$, with per-layer block labels
+drawn as in the stochastic block model \citep{holland1983stochastic}.
+\begin{enumerate}
+\item \emph{Layer-1 communities.} Independently across nodes,
+$z^{(1)}_i\sim\mathrm{Bernoulli}(1/2)$, $i\in[n]$ (two equal-probability blocks).
+\item \emph{Inter-layer coupling.} Independently across nodes, draw
+$c_i\sim\mathrm{Bernoulli}(\tau)$ and a fresh $w_i\sim\mathrm{Bernoulli}(1/2)$, all
+mutually independent and independent of $z^{(1)}$, and set
+\[
+z^{(2)}_i \;=\; c_i\,z^{(1)}_i + (1-c_i)\,w_i .
+\]
+That is, with probability $\tau$ node $i$ copies its layer-1 block into layer~2, and
+with probability $1-\tau$ it resamples an independent fresh block.
+\item \emph{Edges.} Conditionally on the labels, all (unordered) node pairs are
+independent across pairs and across layers, with, for $i\neq j$ and $\ell\in\{1,2\}$,
+\[
+\Pr\!\big(A^{(\ell)}_{ij}=1 \,\big|\, z^{(\ell)}\big)\;=\;B_{\,z^{(\ell)}_i,\,z^{(\ell)}_j}.
+\]
+\end{enumerate}
+The per-layer degrees are $k^{(\ell)}_i=\sum_{j\neq i}A^{(\ell)}_{ij}$.
+\end{prop4def}
+
+\noindent\emph{Key marginal observation.} By construction the block-label \emph{vector}
+$z^{(\ell)}=(z^{(\ell)}_i)_{i\in[n]}$ has i.i.d.\ $\mathrm{Bernoulli}(1/2)$ coordinates in each
+layer $\ell$ \emph{separately}, for \emph{every} $\tau\in[0,1]$; the coupling $\tau$ changes only
+the \emph{joint} law of the matched pair $(z^{(1)}_i,z^{(2)}_i)$, never either single-layer marginal.
+Hence \emph{each layer is marginally an ordinary two-block SBM with $\mathrm{Uniform}\{0,1\}$ block
+labels, regardless of $\tau$}. This single fact drives Part~(i).
+
+We single out the connectivity matrices with \emph{unequal block degrees}: writing the
+mean within-row connection probability of block $c\in\{0,1\}$ as
+\begin{equation}\label{eq:rowsum}
+\bar p_c \;\coloneqq\; \tfrac12\big(B_{c,0}+B_{c,1}\big),
+\qquad \bar p_0=\tfrac{p+q}{2},\quad \bar p_1=\tfrac{q+s}{2},
+\end{equation}
+we call $B$ \emph{degree-informative} when
+\begin{equation}\label{eq:sep}
+\bar p_0\neq \bar p_1,\qquad\text{equivalently } p\neq s .
+\end{equation}
+Condition~\eqref{eq:sep} is what makes a node's degree informative about its block (so that the
+aligned correlation $\rho_{12}$ carries signal); the balanced choice $p=s$ is the degenerate case
+in which degree is block-uninformative and $\rho_{12}\equiv0$ for all $\tau$. \emph{Part~(i) needs
+no condition on $B$; Part~(ii) uses \eqref{eq:sep}.}
+
+\medskip
+\noindent\emph{Two statistic classes (the crux of the proposition).} We distinguish two classes of
+statistics built from the per-layer degrees, because the proposition treats them oppositely.
+\begin{itemize}
+\item \emph{Degree-marginal statistics.} A statistic
+$T=T\big(k^{(1)}_\cdot,k^{(2)}_\cdot\big)$ is \emph{degree-marginal} if it is invariant under
+relabelling the nodes of each layer by \emph{independent} permutations $\pi_1,\pi_2$:
+$T\big((k^{(1)}_{\pi_1(i)})_i,(k^{(2)}_{\pi_2(i)})_i\big)=T\big(k^{(1)}_\cdot,k^{(2)}_\cdot\big)$.
+Equivalently, $T$ is a function of the two per-layer degree sequences \emph{as unlabelled multisets}
+(the two empirical degree distributions / degree marginals) only. Examples: per-layer mean/variance,
+per-layer degree histograms, degree-MMD, KS or Wasserstein distances on per-layer degrees, the IDGG
+degree term.
+\item \emph{Inter-layer aligned statistics.} A statistic that uses the node alignment between the two
+layers, i.e.\ that depends on the \emph{ordered, node-indexed} pair $\big(k^{(1)}_i,k^{(2)}_i\big)_{i\in[n]}$
+and is \emph{not} invariant under independent per-layer relabelling. The paper's $S_2$ statistic
+$\rho_{12}=\corr\big(k^{(1)}_i,k^{(2)}_i\big)_{i\in[n]}$ is of this type: it is invariant only under the
+\emph{common} relabelling $\pi_1=\pi_2$, \emph{not} under independent $\pi_1\neq\pi_2$. It is therefore
+\emph{not} a function of the degree marginals alone.
+\end{itemize}
+\textbf{Part~(i) below is an impossibility statement for the \emph{degree-marginal} class \emph{only}.}
+$S_2=\rho_{12}$ deliberately falls \emph{outside} that class --- it consumes the cross-layer node
+correspondence --- which is precisely why it can separate $\tau$ (Part~(ii)) with no contradiction.
+
+\begin{proposition}[Multiplex identifiability: degree-marginal blindness vs.\ aligned $S_2$; restatement of Prop.~\ref{prop:identifiability}]
+\label{prop:identifiability-restate}
+Consider $\mathcal{G}\sim\CMSBM(n,B,\tau)$ and the $S_2$ statistic
+\[
+\rho_{12}(\mathcal{G})\;=\;\corr\big(k^{(1)}_i,\,k^{(2)}_i\big)_{i\in[n]} .
+\]
+\begin{enumerate}
+\item[\textnormal{(i)}] \textbf{(Degree-marginal non-identifiability of $\tau$; any $B$.)}
+For \emph{every} $\tau\in[0,1]$ and \emph{every} $B$, each layer's degree-sequence law is the same,
+$\tau$-invariant law (each layer is marginally an SBM with $\mathrm{Uniform}\{0,1\}$ labels). Moreover the
+two instances $\CMSBM(n,B,0)$ and $\CMSBM(n,B,1)$ have \emph{identical} joint law of the pair of
+\emph{unlabelled} per-layer degree sequences; equivalently, every \emph{degree-marginal} statistic
+(every statistic invariant under independent per-layer node relabelling --- a function of the degree
+marginals alone) has the same law under $\tau=0$ and $\tau=1$. Consequently, by the Le~Cam two-point
+argument, no test based on the degree marginals has power exceeding its size, and any degree-marginal
+estimator $\hat\tau$ of $\tau$ has worst-case error
+$\sup_{\tau\in\{0,1\}}\mathbb E\,|\hat\tau-\tau|\ge \tfrac12=\Omega(1)$, i.e.\ it is \emph{inconsistent}.
+\emph{This impossibility scope is exactly the degree-marginal class; it does \textbf{not} apply to
+$S_2=\rho_{12}$, which uses the inter-layer alignment and is treated in part~(ii).}
+\item[\textnormal{(ii)}] \textbf{($S_2$ identifiability and consistency; degree-informative $B$.)}
+Assume \eqref{eq:sep}. The population correlation is asymptotically affine and strictly monotone in
+$\tau$: there is a constant $c=c(n,B)\in(0,1)$ (with $c\to1$ as $n\to\infty$, given in
+\eqref{eq:cdef}) with
+\[
+\rho_{12}^{\,\mathrm{pop}}(\tau)\;=\;g(\tau)\;=\;c\,\tau\;+\;O(1/n),
+\qquad\text{uniformly in }\tau\in[0,1],
+\]
+and $c>0$ under \eqref{eq:sep}, so $g$ is strictly increasing for all large $n$ and $\tau$ is identified.
+The plug-in estimator $\hat\rho_{12}=\rho_{12}(\mathcal G)$ concentrates as
+$\hat\rho_{12}=g(\tau)+O_{\mathbb P}(n^{-1/2})=c\,\tau+O_{\mathbb P}(n^{-1/2})$ (bounded-difference /
+Hoeffding concentration over $n$ node terms plus the delta method), so $\hat\tau\coloneqq g^{-1}(\hat\rho_{12})$
+is a \emph{consistent} estimator of $\tau$ with error $O_{\mathbb P}(n^{-1/2})$.
+\item[\textnormal{(iii)}] \textbf{(Consistency-vs-inconsistency separation.)}
+Combining (i) and (ii) on a degree-informative $B$: $S_2$ yields a consistent estimator of $\tau$ with
+$O_{\mathbb P}(n^{-1/2})$ error, while every degree-marginal statistic is \emph{exactly} powerless to
+distinguish $\tau=0$ from $\tau=1$ and every degree-marginal estimator of $\tau$ has $\Omega(1)$
+worst-case error. This consistency-vs-inconsistency gap is the asserted separation; we make \emph{no}
+minimax-rate or minimax-separation claim --- consistency from $S_2$ against provable inconsistency of any
+degree-marginal estimator is the (sufficient) dominance.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We prove (i), (ii), (iii) in turn. Nodes are exchangeable within a layer, so we state per-node quantities
+for a generic node and drop the subscript when the law does not depend on it.
+
+\medskip
+\noindent\textbf{Part (i): degree marginals are $\tau$-blind, for any $B$.}
+
+\emph{Step 1 (each layer's label vector is i.i.d.\ fair coins, for every $\tau$).} By construction
+$z^{(1)}_i\sim\mathrm{Bernoulli}(1/2)$ i.i.d. For layer~2, condition on $c_i$: if $c_i=1$ then
+$z^{(2)}_i=z^{(1)}_i\sim\mathrm{Bernoulli}(1/2)$, and if $c_i=0$ then $z^{(2)}_i=w_i\sim\mathrm{Bernoulli}(1/2)$.
+In both cases $z^{(2)}_i\mid c_i\sim\mathrm{Bernoulli}(1/2)$, so marginally
+\begin{equation}\label{eq:marglabel}
+z^{(2)}_i\sim\mathrm{Bernoulli}(1/2)\qquad\text{for every }\tau\in[0,1],
+\end{equation}
+and, since the $(c_i,z^{(1)}_i,w_i)$ are independent across $i$, the \emph{vector} $z^{(2)}$ has i.i.d.\
+$\mathrm{Bernoulli}(1/2)$ coordinates for every $\tau$. Thus each single-layer label law is the
+$\tau$-free SBM label law.
+
+\emph{Step 2 (each layer is marginally a $\tau$-free SBM, so its degree law is $\tau$-free).} Fix layer
+$\ell$. Conditionally on $z^{(\ell)}$, the adjacency $A^{(\ell)}$ is an inhomogeneous Erd\H{o}s--R\'enyi
+graph with edge probabilities $B_{z^{(\ell)}_i,z^{(\ell)}_j}$ that depend only on $z^{(\ell)}$ and $B$.
+Since by Step~1 the law of the label \emph{vector} $z^{(\ell)}$ is the same (i.i.d.\ fair coins) for every
+$\tau$, integrating the $\tau$-free conditional edge law against the $\tau$-free label law gives a marginal
+law of $A^{(\ell)}$ identical for every $\tau$. Hence the degree sequence $k^{(\ell)}_\cdot$, a
+deterministic function of $A^{(\ell)}$, has a $\tau$-free law. Concretely, given its block
+$z^{(\ell)}_i=c$ and the partner labels, $k^{(\ell)}_i$ is a \emph{Poisson--binomial} sum of $n-1$
+independent edge indicators with success probabilities $B_{c,z^{(\ell)}_j}$
+\citep{janson2000random,vanderhofstad2017random}; integrating over the ($\tau$-free) partner labels and
+the block $c$ gives the two-component mixture
+\begin{equation}\label{eq:degmix}
+k^{(\ell)}_i \;\stackrel{d}{=}\;
+\begin{cases}
+\mathrm{PoiBin}\!\big((B_{0,z^{(\ell)}_j})_{j\neq i}\big) & \text{w.p. } 1/2\ \ (z^{(\ell)}_i=0),\\[2pt]
+\mathrm{PoiBin}\!\big((B_{1,z^{(\ell)}_j})_{j\neq i}\big) & \text{w.p. } 1/2\ \ (z^{(\ell)}_i=1),
+\end{cases}
+\end{equation}
+whose mean-matched leading-order form is the $\mathrm{Binomial}(n-1,\bar p_c)$ mixture with $\bar p_c$ as
+in \eqref{eq:rowsum}. In all cases the law in \eqref{eq:degmix} is free of $\tau$ and of any balance
+assumption on $B$.
+
+\emph{Step 3 (identical joint law of the \emph{unlabelled} per-layer degree sequences at $\tau\in\{0,1\}$).}
+Take $\tau=0$ and $\tau=1$ and recall the impossibility class: a \emph{degree-marginal} statistic
+$T=T(k^{(1)}_\cdot,k^{(2)}_\cdot)$ is invariant under \emph{independent} per-layer node relabellings,
+equivalently a function of the two unlabelled degree multisets only. We exhibit a coupling under which the
+$\tau=1$ instance maps to the $\tau=0$ instance by a layer-2 relabelling, so every such $T$ has identical
+law.
+
+Draw the $\tau=1$ instance, where $z^{(2)}=z^{(1)}$ a.s.\ and $A^{(1)},A^{(2)}$ use independent edge coins
+given the labels. Apply an independent uniformly random permutation $\pi_2$ to the layer-2 node indices
+(relabel $z^{(2)}\mapsto z^{(2)}_{\pi_2}$ and $A^{(2)}\mapsto \pi_2\!\cdot\!A^{(2)}$). Because $z^{(2)}$ has
+i.i.d.\ $\mathrm{Bernoulli}(1/2)$ coordinates (Step~1), the relabelled vector $z^{(2)}_{\pi_2}$ has the same
+i.i.d.\ marginal but is now \emph{independent} of $z^{(1)}$; the layer-2 edge coins, being i.i.d.\ and
+exchangeable, are unchanged in law. Hence $\big(z^{(1)},A^{(1)},z^{(2)}_{\pi_2},\pi_2\!\cdot\!A^{(2)}\big)$
+has \emph{exactly} the joint law of the $\tau=0$ instance. The relabelling permutes layer~2's degree
+sequence by $\pi_2$ and leaves layer~1's untouched; as an unlabelled multiset, layer~2's degree sequence is
+unchanged. Therefore the \emph{pair of unlabelled per-layer degree sequences} has identical joint law at
+$\tau=0$ and $\tau=1$, and so for every degree-marginal $T$,
+\begin{equation}\label{eq:lawequal}
+\mathrm{Law}_{\tau=0}(T)\;=\;\mathrm{Law}_{\tau=1}(T).
+\end{equation}
+
+\emph{Scope (and why $\rho_{12}$ is exempt).} Equation~\eqref{eq:lawequal} is precisely a statement about
+statistics invariant under \emph{separate} per-layer relabelling. It does \emph{not} hold for
+alignment-aware statistics. Indeed $\rho_{12}=\corr(k^{(1)}_i,k^{(2)}_i)_i$ is \emph{not} a function of the
+degree marginals: the random $\pi_2$ used above destroys the very index alignment $\rho_{12}$ consumes, so
+the coupling does not preserve $\rho_{12}$. At $\tau=1$ node $i$ shares its block across layers, making
+$(k^{(1)}_i,k^{(2)}_i)$ positively associated at matched index, whereas at $\tau=0$ they are independent;
+correspondingly $\rho_{12}^{\mathrm{pop}}(0)=0$ and $\rho_{12}^{\mathrm{pop}}(1)=c>0$ (Part~(ii)). There is
+thus no contradiction: Parts~(i) and~(ii) speak about \emph{disjoint} statistic classes. This is the
+rigorous form of the classical SBM fact that the model is identifiable only up to node relabelling
+\citep{abbe2018community,bickel2009nonparametric}: degree marginals are separately label-free summaries, so
+the inter-layer alignment that distinguishes $\tau$ is invisible to them, but not to alignment-aware
+statistics such as $\rho_{12}$.
+
+\emph{Step 4 (Le Cam two-point conclusion for the degree-marginal class).} Equation~\eqref{eq:lawequal}
+says $H_0:\tau=0$ and $H_1:\tau=1$ induce \emph{identical} distributions of every degree-marginal statistic.
+For any degree-marginal test $\psi\in\{0,1\}$, size and power coincide,
+$\mathbb E_{\tau=1}\psi=\mathbb E_{\tau=0}\psi$, so the power never exceeds the size and the sum of type-I and
+type-II errors equals $1$: no degree-marginal test beats random guessing. For estimation, let $\hat\tau$ be
+any degree-marginal estimator. Since $\mathrm{Law}_0(\hat\tau)=\mathrm{Law}_1(\hat\tau)$ their total
+variation distance is $0$, and the standard two-point risk bound
+\citep[Thm.~2.2]{tsybakov2009introduction} gives
+\[
+\sup_{\tau\in\{0,1\}}\mathbb E_\tau\,|\hat\tau-\tau|
+\;\ge\;\tfrac12\,|1-0|\,\Big(1-\mathrm{TV}\big(\mathrm{Law}_0(\hat\tau),\mathrm{Law}_1(\hat\tau)\big)\Big)
+\;=\;\tfrac12 .
+\]
+Hence every degree-marginal estimator has worst-case absolute error at least $\tfrac12=\Omega(1)$ and is
+inconsistent on this family. Note that \eqref{eq:lawequal} and this bound hold for \emph{any} $B$: the
+marginal invariance is automatic and requires no row-balanced or symmetric $B$. This proves (i).
+
+\medskip
+\noindent\textbf{Part (ii): on a degree-informative $B$, $\rho_{12}^{\mathrm{pop}}=g(\tau)$ is affine up to $O(1/n)$, strictly monotone, and $\hat\rho_{12}$ concentrates at $n^{-1/2}$.}
+
+Assume \eqref{eq:sep} throughout Part~(ii).
+
+\emph{Step 1 (degree $=$ block-signal $+$ noise).} Fix node $i$, layer $\ell$. Define the conditional mean
+degree given $i$'s own block,
+\[
+m_c \;\coloneqq\; \mathbb E\big[k^{(\ell)}_i \,\big|\, z^{(\ell)}_i=c\big]\;=\;(n-1)\,\bar p_c,\qquad c\in\{0,1\},
+\]
+using \eqref{eq:rowsum} and that partner blocks are i.i.d.\ fair coins. The between-block degree gap is
+\[
+d \;\coloneqq\; m_0-m_1 \;=\;(n-1)(\bar p_0-\bar p_1)\;=\;(n-1)\,\tfrac{p-s}{2}\;\neq 0
+\]
+by \eqref{eq:sep}. Writing the block indicator $\xi^{(\ell)}_i\coloneqq z^{(\ell)}_i\in\{0,1\}$,
+\begin{equation}\label{eq:decomp}
+k^{(\ell)}_i \;=\; \underbrace{m_0 - d\,\xi^{(\ell)}_i}_{=:~\mu^{(\ell)}_i\ \text{(block signal)}}
+\;+\; \varepsilon^{(\ell)}_i,
+\qquad
+\varepsilon^{(\ell)}_i \coloneqq k^{(\ell)}_i-\mu^{(\ell)}_i,\qquad
+\mathbb E[\varepsilon^{(\ell)}_i\mid \xi^{(\ell)}_i]=0 .
+\end{equation}
+The noise has a within-node edge-fluctuation part (independent across layers given labels) and a
+partner-label fluctuation $\delta^{(\ell)}_i=\sum_{j\neq i}\big(B_{\xi^{(\ell)}_i,\xi^{(\ell)}_j}-\bar p_{\xi^{(\ell)}_i}\big)$.
+
+\emph{Step 2 (cross-layer covariance, shared-label term carried explicitly).} Since each
+$\xi^{(\ell)}_i$ is a fair coin, $\Var(\xi^{(\ell)}_i)=1/4$. From
+$\Pr(z^{(2)}_i=z^{(1)}_i)=\tau+(1-\tau)\tfrac12=\tfrac{1+\tau}{2}$ and symmetry,
+$\Pr(\xi^{(1)}_i=\xi^{(2)}_i=1)=\tfrac{1+\tau}{4}$, so
+\begin{equation}\label{eq:blockcov}
+\Cov\big(\xi^{(1)}_i,\xi^{(2)}_i\big)=\tfrac{\tau}{4},
+\qquad \corr\big(\xi^{(1)}_i,\xi^{(2)}_i\big)=\tau .
+\end{equation}
+By \eqref{eq:decomp} and bilinearity,
+\begin{equation}\label{eq:covexpand}
+\Cov\big(k^{(1)}_i,k^{(2)}_i\big)
+= \underbrace{d^2\,\Cov\big(\xi^{(1)}_i,\xi^{(2)}_i\big)}_{=\,d^2\tau/4}
+\;+\;\underbrace{\Cov(\mu^{(1)}_i,\varepsilon^{(2)}_i)+\Cov(\varepsilon^{(1)}_i,\mu^{(2)}_i)}_{=\,0}
+\;+\;\underbrace{\Cov(\varepsilon^{(1)}_i,\varepsilon^{(2)}_i)}_{=:\,R_n(\tau)} ,
+\end{equation}
+the middle terms vanishing because $\mathbb E[\varepsilon^{(\ell)}_i\mid\xi^{(1)}_i,\xi^{(2)}_i]=0$ while
+$\mu^{(\ell')}_i$ is $\sigma(\xi^{(1)}_i,\xi^{(2)}_i)$-measurable. The edge-fluctuation parts contribute
+$0$ (independent edge coins), so $R_n(\tau)=\Cov(\delta^{(1)}_i,\delta^{(2)}_i)$. Each partner summand is
+bounded by $1$ and the $n-1$ partner contributions are independent across $j$, coupled across layers only
+through $\Cov(\xi^{(1)}_j,\xi^{(2)}_j)=\tau/4$; summing gives a nonnegative \emph{additive} remainder
+$0\le R_n(\tau)=O(n)$ (with $R_n(0)=0$, the layers being independent at $\tau=0$). We therefore record the
+covariance in additive form,
+\begin{equation}\label{eq:covfinal}
+\Cov\big(k^{(1)}_i,k^{(2)}_i\big)=\tfrac{d^2\tau}{4}+R_n(\tau),\qquad 0\le R_n(\tau)=O(n),
+\end{equation}
+the $O(n)$ bound uniform in $\tau\in[0,1]$. We deliberately avoid a multiplicative $(1+O(1/n))$ form, which
+would be vacuous as $\tau\to0$: the additive $R_n=O(n)$ is the honest statement, and dividing by
+$\Var=\Theta(n^2)$ in Step~4 turns it into an additive $O(1/n)$ term uniform in $\tau$ (including $\tau=0$,
+where $R_n(0)=0$). The shared-partner-label coupling is thus a genuine but \emph{lower-order} ($O(n)$ vs.\
+the $\Theta(n^2)\,\tau$ leading term) additive correction.
+
+\emph{Step 3 (per-layer degree variance).} By the law of total variance and \eqref{eq:decomp},
+\[
+\Var\big(k^{(\ell)}_i\big)
+= \underbrace{d^2\,\Var(\xi^{(\ell)}_i)}_{\text{between-block}}+\underbrace{\overline V}_{\text{within-block}}
+= \tfrac{d^2}{4}+\overline V,
+\quad
+\overline V=\tfrac12\!\sum_{c}(n-1)\bar p_c(1-\bar p_c)+O(1),
+\]
+a Poisson--binomial within-block variance \citep{janson2000random}; both layers share this value by the
+marginal exchangeability of Part~(i). Here $\overline V=\Theta(n)$ and $d^2=\Theta(n^2)$.
+
+\emph{Step 4 (population correlation is affine up to $O(1/n)$ and strictly monotone).} Combining
+\eqref{eq:covfinal} and Step~3,
+\begin{equation}\label{eq:cdef}
+\boxed{\,\rho_{12}^{\,\mathrm{pop}}(\tau)=g(\tau)
+=\frac{\Cov(k^{(1)}_i,k^{(2)}_i)}{\Var(k^{(\ell)}_i)}
+=\frac{d^2\tau/4+R_n(\tau)}{d^2/4+\overline V}
+= c\,\tau+O(1/n),
+\quad
+c=\frac{1}{1+4\overline V/d^2}\in(0,1).\,}
+\end{equation}
+The error here is \emph{additive}: $R_n(\tau)/(d^2/4+\overline V)=O(n)/\Theta(n^2)=O(1/n)$ uniformly in
+$\tau\in[0,1]$ (and $=0$ at $\tau=0$, since $R_n(0)=0$), so the $O(1/n)$ is genuine, not a vacuous relative
+error. Because $d\neq0$ by \eqref{eq:sep} and $\overline V=\Theta(n)>0$ strictly for $p,q,s\in(0,1)$, we
+have $4\overline V/d^2\in(0,\infty)$, hence $c=c(n,B)\in(0,1)$ \emph{strictly} at every finite $n$
+($c=1$ only in the degenerate $\overline V=0$ limit; the closure is $(0,1]$). As
+$n\to\infty$ with $B$ fixed, $4\overline V/d^2=\Theta(1/n)\to0$, so $c\to1$ and $g(\tau)\to\tau$. For each
+fixed large $n$, $g'(\tau)=c+O(1/n)>0$, so $g$ is strictly increasing and $\tau$ is identified from the
+population $S_2$ value. We do \emph{not} claim $g$ is exactly affine at finite $n$; the affine form holds up
+to the explicitly carried $O(1/n)$ term.
+
+\emph{Step 5 (concentration of $\hat\rho_{12}$ at rate $n^{-1/2}$).} Write normalised degrees
+$\tilde k^{(\ell)}_i\coloneqq k^{(\ell)}_i/(n-1)\in[0,1]$ and the empirical moments
+\[
+\widehat M_\ell=\tfrac1n\!\sum_i \tilde k^{(\ell)}_i,\quad
+\widehat S_\ell=\tfrac1n\!\sum_i (\tilde k^{(\ell)}_i)^2,\quad
+\widehat P=\tfrac1n\!\sum_i \tilde k^{(1)}_i\tilde k^{(2)}_i .
+\]
+Each is an average of $n$ bounded node terms and a function of independent inputs: the $n$ label pairs
+$(\xi^{(1)}_i,\xi^{(2)}_i)_i$ and, per layer, the $\binom n2$ independent edge indicators. Apply the
+bounded-difference (McDiarmid) inequality \citep{janson2000random} with these coordinates.
+\begin{itemize}
+\item A single edge flip changes two normalised degrees by $1/(n-1)$ each, hence a normalised moment by
+$O(1/n^2)$; the $O(n^2)$ edge coordinates contribute $O(n^2)\cdot O(1/n^2)^2=O(1/n^2)$ to $\sum c_i^2$.
+\item A single label flip changes a normalised moment by $O(1/n)$; the $O(n)$ label coordinates contribute
+$O(n)\cdot O(1/n)^2=O(1/n)$ to $\sum c_i^2$.
+\end{itemize}
+Thus $\sum_i c_i^2=O(1/n)$, dominated by the labels, and McDiarmid gives, for each
+$\widehat U\in\{\widehat M_\ell,\widehat S_\ell,\widehat P\}$ and any $t>0$,
+\begin{equation}\label{eq:mcd}
+\Pr\big(|\widehat U-\mathbb E\widehat U|\ge t\big)\le 2\exp\!\big(-\Omega(n t^2)\big),
+\qquad \widehat U=\mathbb E\widehat U+O_{\mathbb P}(n^{-1/2}).
+\end{equation}
+The normalised population denominator is bounded away from $0$ (it exceeds the within-block term
+$\tfrac12\sum_c\bar p_c(1-\bar p_c)>0$), so on the high-probability event that all five moments lie within
+$O(n^{-1/2}\log n)$ of their means, the ratio map
+$(\widehat M,\widehat S,\widehat P)\mapsto\hat\rho_{12}=(\widehat P-\widehat M_1\widehat M_2)/
+\sqrt{(\widehat S_1-\widehat M_1^2)(\widehat S_2-\widehat M_2^2)}$ is $C^1$ with bounded derivative near the
+population moment vector. The delta method propagates \eqref{eq:mcd} to
+\begin{equation}\label{eq:rate}
+\hat\rho_{12}=g(\tau)+O_{\mathbb P}(n^{-1/2})=c\,\tau+O_{\mathbb P}(n^{-1/2}),
+\end{equation}
+absorbing the $O(1/n)$ bias of \eqref{eq:cdef} into $O_{\mathbb P}(n^{-1/2})$. Inverting the
+strictly-increasing $g$, $\hat\tau\coloneqq g^{-1}(\hat\rho_{12})$ satisfies
+\[
+\hat\tau-\tau=\tfrac1{c}\big(\hat\rho_{12}-c\,\tau\big)+O(1/n)=O_{\mathbb P}(n^{-1/2}),
+\]
+a consistent estimator with $O_{\mathbb P}(n^{-1/2})$ error. This proves (ii).
+
+\medskip
+\noindent\textbf{Part (iii): consistency-vs-inconsistency separation.}
+On a degree-informative $B$ (\eqref{eq:sep}): by Part~(ii) the $S_2$-based estimator satisfies
+$\hat\tau-\tau=O_{\mathbb P}(n^{-1/2})\to0$, so $\tau$ is consistently estimable from $S_2$. By Part~(i),
+every estimator that is a function of the per-layer degree marginals alone has worst-case error
+$\ge\tfrac12=\Omega(1)$ over the same $\CMSBM$ fiber, and every degree-marginal test of $\{\tau=0\}$ versus
+$\{\tau=1\}$ has power equal to its size. The degree marginals are exactly the information available to the
+IDGG degree term, to degree-MMD, and to any KS/Wasserstein statistic on per-layer degrees (all invariant
+under separate per-layer relabelling); all such degree-marginal functionals are therefore \emph{inconsistent}
+on $\{\CMSBM(n,B,\tau):\tau\in[0,1]\}$, whereas $S_2$ --- alignment-aware, hence outside the degree-marginal
+class --- attains $O_{\mathbb P}(n^{-1/2})$ error. This consistency-vs-inconsistency gap is the asserted
+separation: the $(S_1,S_2)$ profile identifies a parameter ($\tau$) that the degree marginals provably
+cannot. We make \emph{no} minimax claim; consistency~(ii) plus the exact two-point impossibility~(i)
+suffice. This separation is confirmed empirically in experiment~E3 (CMSBM identifiability).
+\end{proof}
+
+\begin{remark}[Scope and honest non-claims]
+The impossibility in (i) is for \emph{degree-marginal} statistics only --- those invariant under
+\emph{separate} per-layer node relabelling, equivalently functions of the per-layer degree sequences as
+unlabelled multisets (the degree marginals). It holds for \emph{any} $B$, since each layer is marginally a
+$\tau$-free SBM. It does \emph{not} apply to alignment-aware statistics: $S_2=\rho_{12}$ consumes the
+inter-layer node correspondence, is not a function of the degree marginals, and separates $\tau$, in full
+agreement with (ii). We make \emph{no} minimax-rate or minimax-separation claim for the $S_2$ side: (ii) is an
+\emph{upper}/consistency rate $O_{\mathbb P}(n^{-1/2})$, which with the exact degree-marginal impossibility in
+(i) already yields the consistency-vs-inconsistency dominance in (iii). We also do \emph{not} claim
+$\rho_{12}^{\mathrm{pop}}$ is exactly affine at finite $n$: the shared-partner-label coupling adds a
+nonnegative $O(n)$ term to the cross-layer covariance (Step~2), so $g(\tau)=c\tau+O(1/n)$ is only
+asymptotically affine; identifiability and the $O_{\mathbb P}(n^{-1/2})$ consistency are unaffected. The
+constant $c$ in \eqref{eq:cdef} depends on $(n,B)$ and $\to1$ as $n\to\infty$; identifiability uses only
+$c>0$, i.e.\ \eqref{eq:sep}. The role of $S_1$ in Prop.~\ref{prop:identifiability} is the classical SBM fact
+that the block-assortativity direction is identified by the attribute/degree mixing coefficient $r_a$
+\citep{newman2002assortative,newman2003mixing} up to label permutation
+\citep{abbe2018community,bickel2009nonparametric}; this is orthogonal to the inter-layer claim proved here,
+which is the genuinely new content. The friendship-paradox and configuration-model facts used elsewhere in the
+profile are classical \citep{feld1991why,molloy1995critical}.
+\end{remark}

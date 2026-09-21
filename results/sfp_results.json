@@ -1,0 +1,263 @@
+{
+  "seed": 42,
+  "n_null_samples": 200,
+  "datasets": {
+    "aarhus": {
+      "source": "CoMuNe Lab (manliodedomenico.com/data) CS-Aarhus_Multiplex_Social.zip",
+      "nodes": 61,
+      "layers": [
+        "lunch",
+        "facebook",
+        "coauthor",
+        "leisure",
+        "work"
+      ]
+    },
+    "karate": {
+      "source": "networkx.karate_club_graph()",
+      "nodes": 34,
+      "attr": "club"
+    }
+  },
+  "gabm_meta": {
+    "n": 40,
+    "rounds": 4,
+    "cand_k": 6,
+    "seed": 42,
+    "layers": [
+      "friendship",
+      "professional"
+    ],
+    "temperature": 0.7,
+    "model": "gpt-4o-mini",
+    "topics": [
+      "sports",
+      "politics",
+      "tech",
+      "art",
+      "science"
+    ],
+    "leanings": [
+      "A",
+      "B"
+    ],
+    "completed": true,
+    "rounds_completed": 4,
+    "calls_at_abort": null,
+    "api_calls": 0,
+    "cache_hits": 320,
+    "in_tokens": 0,
+    "out_tokens": 0,
+    "est_cost_usd": 0.0
+  },
+  "single_layer_profiles": {
+    "karate_vs_gabm_friendship": {
+      "r_deg": {
+        "phi_real": -0.47561309768461413,
+        "phi_sim": 0.05252211188313533,
+        "null_mean": -0.1598236479930233,
+        "null_sd": 0.08487178795638499,
+        "null_n_finite": 200,
+        "D_phi": 6.222741646955222,
+        "threshold_95": 5.539060403104303,
+        "fail_vs_thr95": true,
+        "fail_vs_2": true
+      },
+      "r_a": {
+        "phi_real": 0.717530864197531,
+        "phi_sim": 1.0,
+        "null_mean": -0.035708690130104186,
+        "null_sd": 0.11430461708154092,
+        "null_n_finite": 200,
+        "D_phi": 2.471196203745343,
+        "threshold_95": 8.217019945396972,
+        "fail_vs_thr95": false,
+        "fail_vs_2": true
+      },
+      "beta": {
+        "phi_real": 1.094532952069717,
+        "phi_sim": 0.06956988446049589,
+        "null_mean": 0.5583729929534662,
+        "null_sd": 0.1051154831861071,
+        "null_n_finite": 200,
+        "D_phi": 9.750828674730274,
+        "threshold_95": 6.565897345108694,
+        "fail_vs_thr95": true,
+        "fail_vs_2": true
+      },
+      "lambda2": {
+        "phi_real": 1.1871073019962162,
+        "phi_sim": 5.3230773037113215,
+        "null_mean": 0.508575808290011,
+        "null_sd": 0.15034553956233954,
+        "null_n_finite": 200,
+        "D_phi": 27.509761937434526,
+        "threshold_95": 6.211539841091736,
+        "fail_vs_thr95": true,
+        "fail_vs_2": true
+      },
+      "pc": {
+        "phi_real": 0.1477272727272727,
+        "phi_sim": 0.10114598903836573,
+        "null_mean": 0.21012183463189588,
+        "null_sd": 0.01757442289306997,
+        "null_n_finite": 200,
+        "D_phi": 2.6505156938766463,
+        "threshold_95": 5.284960250806515,
+        "fail_vs_thr95": false,
+        "fail_vs_2": true
+      }
+    },
+    "aarhus_facebook_vs_gabm_friendship": {
+      "r_deg": {
+        "phi_real": 0.002700918312224344,
+        "phi_sim": 0.05252211188313533,
+        "null_mean": -0.0863560251600213,
+        "null_sd": 0.08534524016436226,
+        "null_n_finite": 200,
+        "D_phi": 0.5837606581803831,
+        "threshold_95": 2.610984908077964,
+        "fail_vs_thr95": false,
+        "fail_vs_2": false
+      },
+      "beta": {
+        "phi_real": 0.21677789056821317,
+        "phi_sim": 0.06956988446049589,
+        "null_mean": 0.20211488454071236,
+        "null_sd": 0.028109859634184414,
+        "null_n_finite": 200,
+        "D_phi": 5.236881579042023,
+        "threshold_95": 2.1022116135954154,
+        "fail_vs_thr95": true,
+        "fail_vs_2": true
+      },
+      "lambda2": {
+        "phi_real": 1.380625688453367,
+        "phi_sim": 5.3230773037113215,
+        "null_mean": 1.3301654445958782,
+        "null_sd": 0.2341880763404086,
+        "null_n_finite": 200,
+        "D_phi": 16.83455313722859,
+        "threshold_95": 2.3060922391104683,
+        "fail_vs_thr95": true,
+        "fail_vs_2": true
+      },
+      "pc": {
+        "phi_real": 0.11753554502369669,
+        "phi_sim": 0.10114598903836573,
+        "null_mean": 0.14884323584092599,
+        "null_sd": 0.006458328081612141,
+        "null_n_finite": 200,
+        "D_phi": 2.5377397645676374,
+        "threshold_95": 6.536019580073878,
+        "fail_vs_thr95": false,
+        "fail_vs_2": true
+      },
+      "r_a": {
+        "note": "undefined: CS-Aarhus has no node attribute"
+      }
+    }
+  },
+  "multiplex": {
+    "aarhus": {
+      "interlayer_degree_corr": {
+        "lunch|facebook": {
+          "pearson": 0.29963423023309615,
+          "spearman": 0.28063027675345836
+        },
+        "lunch|coauthor": {
+          "pearson": 0.016282798836125864,
+          "spearman": 0.08076820918779022
+        },
+        "lunch|leisure": {
+          "pearson": 0.34125081221171416,
+          "spearman": 0.35323012005630866
+        },
+        "lunch|work": {
+          "pearson": 0.2865681346900847,
+          "spearman": 0.3275605089067227
+        },
+        "facebook|coauthor": {
+          "pearson": 0.23659533501802438,
+          "spearman": 0.1052182497385005
+        },
+        "facebook|leisure": {
+          "pearson": 0.2956182046948102,
+          "spearman": 0.2348606304343355
+        },
+        "facebook|work": {
+          "pearson": 0.42952419403625425,
+          "spearman": 0.2658477638967234
+        },
+        "coauthor|leisure": {
+          "pearson": 0.1403082390176983,
+          "spearman": 0.06661009301569407
+        },
+        "coauthor|work": {
+          "pearson": 0.14504336104308044,
+          "spearman": 0.15515534568473804
+        },
+        "leisure|work": {
+          "pearson": -0.027824642709167898,
+          "spearman": 0.1692234758488427
+        }
+      },
+      "edge_overlap_jaccard": {
+        "lunch|facebook": 0.17843866171003717,
+        "lunch|coauthor": 0.06467661691542288,
+        "lunch|leisure": 0.2772727272727273,
+        "lunch|work": 0.3391003460207612,
+        "facebook|coauthor": 0.058394160583941604,
+        "facebook|leisure": 0.15846994535519127,
+        "facebook|work": 0.1865671641791045,
+        "coauthor|leisure": 0.10101010101010101,
+        "coauthor|work": 0.09137055837563451,
+        "leisure|work": 0.20512820512820512
+      },
+      "layer_node_counts": {
+        "lunch": 61,
+        "facebook": 61,
+        "coauthor": 61,
+        "leisure": 61,
+        "work": 61
+      },
+      "layer_edge_counts": {
+        "lunch": 193,
+        "facebook": 124,
+        "coauthor": 21,
+        "leisure": 88,
+        "work": 194
+      }
+    },
+    "gabm": {
+      "interlayer_degree_corr": {
+        "friendship|professional": {
+          "pearson": -0.3815778016218344,
+          "spearman": -0.3485005761631924
+        }
+      },
+      "edge_overlap_jaccard": {
+        "friendship|professional": 0.15434782608695652
+      },
+      "layer_node_counts": {
+        "friendship": 40,
+        "professional": 40
+      },
+      "layer_edge_counts": {
+        "friendship": 203,
+        "professional": 328
+      }
+    },
+    "role_mapping": {
+      "friendship": [
+        "facebook",
+        "leisure",
+        "lunch"
+      ],
+      "professional": [
+        "work",
+        "coauthor"
+      ]
+    }
+  }
+}

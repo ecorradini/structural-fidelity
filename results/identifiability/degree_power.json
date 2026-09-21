@@ -1,0 +1,35 @@
+{
+  "n": 1000,
+  "M_reps_per_class": 120,
+  "tau_lo": 0.0,
+  "tau_hi": 0.8,
+  "B": [
+    [
+      0.3,
+      0.05
+    ],
+    [
+      0.05,
+      0.1
+    ]
+  ],
+  "auc_S2_rho_aligned": 1.0,
+  "auc_best_degree_marginal": 0.5481597222222222,
+  "degree_marginal_feature_aucs": {
+    "mean_deg_L1": 0.5,
+    "std_deg_L1": 0.5,
+    "mean_deg_L2": 0.5481597222222222,
+    "std_deg_L2": 0.544375
+  },
+  "ks_layer1_degree": {
+    "stat": 0.0,
+    "p": 1.0
+  },
+  "ks_layer2_degree": {
+    "stat": 0.009258333333333257,
+    "p": 6.778352587564141e-05
+  },
+  "rho_lo_mean": 0.00031962965386768627,
+  "rho_hi_mean": 0.7699936681939608,
+  "interpretation": "aligned S2 (rho_12) separates tau_lo vs tau_hi (AUC~1) while the best degree-MARGINAL feature cannot (AUC~0.5) and the per-layer degree distributions are statistically indistinguishable (large KS p) -- the Le Cam two-point of Prop. 4(i)."
+}

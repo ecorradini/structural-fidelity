@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "karate_vs_gabm_friendship": {
+    "mmd2": 0.6169246624167894,
+    "gamma": 5.0,
+    "ks_stat": 0.7441176470588236,
+    "ks_pvalue": 1.6813066404228608e-10,
+    "pass": false
+  },
+  "aarhus_facebook_vs_gabm_friendship": {
+    "mmd2": 0.45382672259521883,
+    "gamma": 6.0,
+    "ks_stat": 0.6057377049180328,
+    "ks_pvalue": 6.750444448460593e-09,
+    "pass": false
+  },
+  "interpretation": "PASS = non-significant KS (p>0.05). MMD/gamma reported."
+}

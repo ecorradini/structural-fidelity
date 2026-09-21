@@ -1,0 +1,24 @@
+[22:59:18] SEED=42, N_NULL=200, MAX_CALLS=1000
+[22:59:18] CS-Aarhus loaded: 61 nodes, layers={'lunch': 193, 'facebook': 124, 'coauthor': 21, 'leisure': 88, 'work': 194}
+[22:59:18] Karate loaded: 34 nodes, 78 edges
+[22:59:18] Running LLM GABM...
+[22:59:18] GABM done: completed=True rounds=4 api_calls=0 cache_hits=320 est_cost=$0.0000
+[22:59:18]   sim layer 'friendship': 203 edges
+[22:59:18]   sim layer 'professional': 328 edges
+[22:59:18] --- karate: SFP single-layer (attr_real=club, attr_sim=leaning) ---
+[22:59:18] karate phi_real={'r_deg': -0.4756, 'r_a': 0.7175, 'beta': 1.0945, 'lambda2': 1.1871, 'pc': 0.1477}
+[22:59:18] karate phi_sim ={'r_deg': 0.0525, 'r_a': 1.0, 'beta': 0.0696, 'lambda2': 5.3231, 'pc': 0.1011}
+[22:59:21] --- aarhus_facebook: SFP single-layer (no attribute -> r_a undefined) ---
+[22:59:21] aarhus_facebook phi_real={'r_deg': 0.0027, 'beta': 0.2168, 'lambda2': 1.3806, 'pc': 0.1175}
+[22:59:21] aarhus_facebook phi_sim ={'r_deg': 0.0525, 'beta': 0.0696, 'lambda2': 5.3231, 'pc': 0.1011}
+[22:59:24] --- degree-only baseline (RBF-MMD + KS) ---
+[22:59:24] karate baseline: {'mmd2': 0.6169246624167894, 'gamma': 5.0, 'ks_stat': 0.7441176470588236, 'ks_pvalue': 1.6813066404228608e-10, 'pass': False}
+[22:59:24] aarhus_facebook baseline: {'mmd2': 0.45382672259521883, 'gamma': 6.0, 'ks_stat': 0.6057377049180328, 'ks_pvalue': 6.750444448460593e-09, 'pass': False}
+[22:59:24] --- multiplex functionals: CS-Aarhus ---
+[22:59:24] CS-Aarhus interlayer degree corr = {'lunch|facebook': {'pearson': 0.29963423023309615, 'spearman': 0.28063027675345836}, 'lunch|coauthor': {'pearson': 0.016282798836125864, 'spearman': 0.08076820918779022}, 'lunch|leisure': {'pearson': 0.34125081221171416, 'spearman': 0.35323012005630866}, 'lunch|work': {'pearson': 0.2865681346900847, 'spearman': 0.3275605089067227}, 'facebook|coauthor': {'pearson': 0.23659533501802438, 'spearman': 0.1052182497385005}, 'facebook|leisure': {'pearson': 0.2956182046948102, 'spearman': 0.2348606304343355}, 'facebook|work': {'pearson': 0.42952419403625425, 'spearman': 0.2658477638967234}, 'coauthor|leisure': {'pearson': 0.1403082390176983, 'spearman': 0.06661009301569407}, 'coauthor|work': {'pearson': 0.14504336104308044, 'spearman': 0.15515534568473804}, 'leisure|work': {'pearson': -0.027824642709167898, 'spearman': 0.1692234758488427}}
+[22:59:24] CS-Aarhus edge overlap (Jaccard) = {'lunch|facebook': 0.17843866171003717, 'lunch|coauthor': 0.06467661691542288, 'lunch|leisure': 0.2772727272727273, 'lunch|work': 0.3391003460207612, 'facebook|coauthor': 0.058394160583941604, 'facebook|leisure': 0.15846994535519127, 'facebook|work': 0.1865671641791045, 'coauthor|leisure': 0.10101010101010101, 'coauthor|work': 0.09137055837563451, 'leisure|work': 0.20512820512820512}
+[22:59:24] --- multiplex functionals: GABM ---
+[22:59:24] GABM interlayer degree corr = {'friendship|professional': {'pearson': -0.3815778016218344, 'spearman': -0.3485005761631924}}
+[22:59:24] GABM edge overlap (Jaccard) = {'friendship|professional': 0.15434782608695652}
+[22:59:24] wrote results/sfp_results.json
+[22:59:24] wrote results/degree_baseline.json

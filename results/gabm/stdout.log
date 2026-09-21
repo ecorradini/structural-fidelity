@@ -1,0 +1,12 @@
+== smoke test + model verification ==
+verify gpt-4o-mini: True
+smoke r1='[1,2]' cache=True  r2='[5,6]' cache=False
+verify gpt-3.5-turbo: True
+verify gpt-4o-mini: True
+verify gpt-4o: True
+== build Aarhus 2-layer target ==
+friendship edges=284 professional edges=197 n=61
+reference cover: 5 communities; mx_null_sd=0.1011
+== sandwich anchors ==
+sandwich: {"null_floor": {"S1": 3.564532376192789, "S2": 2.9068868767138296, "S3": 0.6132159755013841}, "classical": {"S1": 4.840115142800672, "S2": 5.204435209971791, "S3": 0.1721473649231407}, "real_vs_real": {"S1": 10.521291203272408, "S2": 3.1054721516607273, "S3": 0.2613076288322212}}
+== MAIN GRID: 18 cells (gpt-4o-mini) ==

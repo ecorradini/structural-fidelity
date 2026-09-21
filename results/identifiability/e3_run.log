@@ -1,0 +1,8 @@
+== E3: CMSBM identifiability (Prop. 4 empirical confirmation) ==
+[E3 part1] n=  200  RMSE=0.0763  (1.0s)
+[E3 part1] n=  400  RMSE=0.0505  (3.3s)
+[E3 part1] n=  800  RMSE=0.0299  (13.0s)
+[E3 part1] n= 1600  RMSE=0.0228  (51.9s)
+[E3 part1] n= 3200  RMSE=0.0163  (221.2s)
+[E3 part2] AUC_S2=1.000  AUC_degree=0.527  KS_L1_p=0.000  KS_L2_p=0.553
+== E3 DONE in 310.3s: slope=-0.561 AUC_S2=1.000 AUC_deg=0.527 ==

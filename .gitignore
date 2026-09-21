@@ -1,0 +1,86 @@
+# ---------------------------------------------------------------------------
+# .gitignore — SFP paper experiments
+# Rule of thumb: track code, small results, figures and the LLM cache
+# (needed for $0 reproduction); ignore environments, caches, secrets,
+# re-downloadable raw data and simulation noise.
+# ---------------------------------------------------------------------------
+
+# --- Secrets ----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments (incl. sims/oasis/.venv, ~1.2 GB)
+.venv/
+venv/
+env/
+ENV/
+**/.venv/
+**/venv/
+
+# --- OS / editor junk -------------------------------------------------------
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Raw datasets (re-downloadable; see README "Exact commands") ------------
+# CoMuNe Lab multiplex archives and their extracted folders
+data/*.zip
+data/*_raw/
+!data/.gitkeep
+# ASNR graphml downloads
+data/**/*.graphml
+
+# --- Simulation noise -------------------------------------------------------
+# OASIS per-run logs (hundreds of timestamped files, no analytic value)
+sims/oasis/log/
+sims/**/log/
+
+# --- Build artefacts from theory/ (LaTeX) -----------------------------------
+theory/*.aux
+theory/*.bbl
+theory/*.blg
+theory/*.fdb_latexmk
+theory/*.fls
+theory/*.out
+theory/*.synctex.gz
+theory/*.toc
+
+# --- Large / regenerable files ----------------------------------------------
+# Anything > ~50 MB should go to Zenodo/Git LFS, not the repo
+*.h5
+*.hdf5
+*.npz
+*.pkl
+*.pickle
+*.parquet
+
+# ---------------------------------------------------------------------------
+# Explicitly KEPT (for the record — these are NOT ignored):
+#   results/**            small JSON/CSV/TXT outputs + e*_run.log provenance
+#   results/llm_cache.jsonl  ~10 MB; lets anyone rerun GABM at $0
+#   figures/*.pdf          paper figures
+#   sims/oasis/results/    pilot edge lists + twitter_pilot.db (<1 MB)
+#   theory/results/        Prop. 4 verification outputs
+# ---------------------------------------------------------------------------

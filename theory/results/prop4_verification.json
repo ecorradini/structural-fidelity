@@ -1,0 +1,127 @@
+{
+  "seed": 42,
+  "model": "CMSBM(n,B,tau), B=[[p,q],[q,s]], 2 layers, per-node Uniform{0,1} blocks",
+  "B": [
+    [
+      0.5,
+      0.1
+    ],
+    [
+      0.1,
+      0.1
+    ]
+  ],
+  "marg_pair_edge_prob_tau_free": 0.19999999999999998,
+  "refs": [
+    "abbe2018community",
+    "bickel2009nonparametric"
+  ],
+  "claim_A_constant_degree_law": {
+    "tau_lo": 0.0,
+    "tau_hi": 0.8,
+    "theoretical_marg_pair_prob": 0.19999999999999998,
+    "empirical_marg_pair_prob_tau_lo": 0.20024743107769413,
+    "empirical_marg_pair_prob_tau_hi": 0.20178229949874693,
+    "degree_law_KS_distance_lo_vs_hi": 0.016043750000000023,
+    "degree_law_KS_pvalue": 2.56622059182184e-18,
+    "mean_degree_tau_lo": 79.898725,
+    "mean_degree_tau_hi": 80.5111375,
+    "sd_degree_tau_lo": 40.69722433255584,
+    "sd_degree_tau_hi": 40.96964044821597,
+    "note": "tiny KS distance + matching means/sds => per-layer degree law is tau-free"
+  },
+  "claim_B_monotone_rho": {
+    "g_of_tau": "rho_12(tau) = c * tau",
+    "c_constant": 0.9962630792227205,
+    "grid": [
+      {
+        "tau": 0.0,
+        "g_of_tau_theory": 0.0,
+        "rho_hat_mean": 0.0009886742470169396,
+        "rho_hat_sd": 0.016681193235881707,
+        "n": 4000,
+        "n_instances": 30
+      },
+      {
+        "tau": 0.2,
+        "g_of_tau_theory": 0.19925261584454412,
+        "rho_hat_mean": 0.19740347602234518,
+        "rho_hat_sd": 0.014613279466433343,
+        "n": 4000,
+        "n_instances": 30
+      },
+      {
+        "tau": 0.4,
+        "g_of_tau_theory": 0.39850523168908825,
+        "rho_hat_mean": 0.4019174425483137,
+        "rho_hat_sd": 0.013324587832538284,
+        "n": 4000,
+        "n_instances": 30
+      },
+      {
+        "tau": 0.6,
+        "g_of_tau_theory": 0.5977578475336323,
+        "rho_hat_mean": 0.5985287248628891,
+        "rho_hat_sd": 0.012290897481217495,
+        "n": 4000,
+        "n_instances": 30
+      },
+      {
+        "tau": 0.8,
+        "g_of_tau_theory": 0.7970104633781765,
+        "rho_hat_mean": 0.7974376884462699,
+        "rho_hat_sd": 0.009498128592056128,
+        "n": 4000,
+        "n_instances": 30
+      },
+      {
+        "tau": 1.0,
+        "g_of_tau_theory": 0.9962630792227205,
+        "rho_hat_mean": 0.9967805118732536,
+        "rho_hat_sd": 0.0001169387148788517,
+        "n": 4000,
+        "n_instances": 30
+      }
+    ],
+    "strictly_increasing": true,
+    "max_abs_theory_minus_empirical": 0.0034122108592254397
+  },
+  "claim_ii_rate": {
+    "tau": 0.5,
+    "grid": [
+      {
+        "n": 250,
+        "rho_hat_mean": 0.4642801457403146,
+        "rho_hat_sd": 0.053249593489240146
+      },
+      {
+        "n": 500,
+        "rho_hat_mean": 0.4829955362118895,
+        "rho_hat_sd": 0.034988266867852835
+      },
+      {
+        "n": 1000,
+        "rho_hat_mean": 0.4970351593763649,
+        "rho_hat_sd": 0.028616162171517846
+      },
+      {
+        "n": 2000,
+        "rho_hat_mean": 0.49481150908802896,
+        "rho_hat_sd": 0.020617398810563552
+      },
+      {
+        "n": 4000,
+        "rho_hat_mean": 0.4987477917614719,
+        "rho_hat_sd": 0.013908556545461572
+      },
+      {
+        "n": 8000,
+        "rho_hat_mean": 0.499058307426891,
+        "rho_hat_sd": 0.009849191990951363
+      }
+    ],
+    "loglog_slope_sd_vs_n": -0.4754037011599868,
+    "expected_slope": -0.5,
+    "note": "slope ~ -0.5 confirms O_P(n^{-1/2}) concentration of rho_hat"
+  }
+}

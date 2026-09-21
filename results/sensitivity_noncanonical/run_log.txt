@@ -1,0 +1,18 @@
+reference = ASNR macaque grooming (Network_753), largest CC: n=86 m=709 r_deg=0.0044 lambda2=3.8088
+degree-MMD^2(G0,G0) = -9.570106e-03
+config-model null SD: r_deg=0.03441 lambda2=0.34442
+     dis_2 r_deg=-0.9234 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=26.963 S5=4.279
+     dis_1 r_deg=-0.7402 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=21.638 S5=0.147
+   dis_0.5 r_deg=-0.5072 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=14.867 S5=0.139
+  dis_0.25 r_deg=-0.2664 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=7.870 S5=0.026
+   dis_0.1 r_deg=-0.1299 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=3.903 S5=0.107
+  original r_deg=+0.0044 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=0.000 S5=0.000
+   asr_0.1 r_deg=+0.1386 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=3.898 S5=0.316
+  asr_0.25 r_deg=+0.3410 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=9.779 S5=0.638
+   asr_0.5 r_deg=+0.5967 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=17.209 S5=3.521
+     asr_1 r_deg=+0.7741 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=22.366 S5=8.191
+     asr_2 r_deg=+0.8214 | degMMD=-9.57e-03 idgg_deg=-9.57e-03 | S1=23.740 S5=10.014
+========================================================
+degree-MMD^2 self=-9.570e-03  max|dev|=0.00e+00
+S1 range=[0.0, 26.96275374732612]  S5 range=[0.0, 10.013527400393029]
+r_deg span=1.745

@@ -1,0 +1,47 @@
+== smoke test + model verification ==
+verify gpt-4o-mini: True
+smoke r1='[1,2]' cache=True  r2='[5,6]' cache=True
+verify gpt-3.5-turbo: True
+verify gpt-4o-mini: True
+verify gpt-4o: True
+== build Aarhus 2-layer target ==
+friendship edges=284 professional edges=197 n=61
+reference cover: 5 communities; mx_null_sd=0.1011
+== sandwich anchors ==
+sandwich: {"null_floor": {"S1": 3.564532376192789, "S2": 2.9068868767138296, "S3": 0.6132159755013841}, "classical": {"S1": 4.840115142800672, "S2": 5.204435209971791, "S3": 0.1721473649231407}, "real_vs_real": {"S1": 10.521291203272408, "S2": 3.1054721516607273, "S3": 0.2613076288322212}}
+== MAIN GRID: 18 cells (gpt-4o-mini) ==
+  none/off seed=42: SFP=10.103 S1=27.52 S2=2.10 S3=0.684 idgg=0.7041 calls=552
+  none/off seed=43: SFP=11.002 S1=29.68 S2=2.65 S3=0.671 idgg=0.7198 calls=1192
+  none/off seed=44: SFP=11.319 S1=30.16 S2=3.15 S3=0.641 idgg=0.7194 calls=1832
+  none/on seed=42: SFP=11.193 S1=29.89 S2=3.05 S3=0.640 idgg=0.6602 calls=2472
+  none/on seed=43: SFP=11.337 S1=30.16 S2=3.18 S3=0.664 idgg=0.6548 calls=3112
+  none/on seed=44: SFP=10.710 S1=28.59 S2=2.91 S3=0.636 idgg=0.6603 calls=3752
+  demographic/off seed=42: SFP=6.255 S1=14.20 S2=3.91 S3=0.651 idgg=0.4129 calls=4392
+  demographic/off seed=43: SFP=6.095 S1=13.41 S2=4.21 S3=0.663 idgg=0.4185 calls=5032
+  demographic/off seed=44: SFP=6.203 S1=13.76 S2=4.18 S3=0.677 idgg=0.3773 calls=5672
+  demographic/on seed=42: SFP=4.841 S1=11.13 S2=2.74 S3=0.655 idgg=0.4005 calls=6312
+  demographic/on seed=43: SFP=4.983 S1=11.49 S2=2.83 S3=0.632 idgg=0.3887 calls=6952
+  demographic/on seed=44: SFP=4.454 S1=9.79 S2=2.95 S3=0.629 idgg=0.3506 calls=7592
+  rich/off seed=42: SFP=5.254 S1=12.26 S2=2.82 S3=0.674 idgg=0.4239 calls=8232
+  rich/off seed=43: SFP=5.872 S1=12.72 S2=4.25 S3=0.642 idgg=0.4065 calls=8872
+  rich/off seed=44: SFP=6.283 S1=12.19 S2=6.04 S3=0.623 idgg=0.4299 calls=9512
+  rich/on seed=42: SFP=5.110 S1=12.00 S2=2.70 S3=0.631 idgg=0.3950 calls=10152
+  rich/on seed=43: SFP=5.065 S1=11.84 S2=2.72 S3=0.639 idgg=0.4212 calls=10792
+  rich/on seed=44: SFP=5.114 S1=12.18 S2=2.51 S3=0.654 idgg=0.4271 calls=11432
+== discordance analysis ==
+kendall tau idgg-vs-sfp=0.600 ctrl-vs-sfp=nan
+== ablations ==
+richness->S1 spearman=-0.738 (p=0.023)
+recommender->S3 delta=-0.0164 (paired p=0.106)
+== model-size ablation ==
+  gpt-3.5-turbo seed=42: SFP=4.984 S1=11.09 S2=3.22 S3=0.641 calls=300
+  gpt-3.5-turbo seed=43: SFP=4.637 S1=10.63 S2=2.65 S3=0.633 calls=600
+  gpt-3.5-turbo seed=44: SFP=5.014 S1=9.81 S2=4.57 S3=0.659 calls=900
+  gpt-4o-mini seed=42: SFP=5.985 S1=12.17 S2=5.17 S3=0.611 calls=300
+  gpt-4o-mini seed=43: SFP=6.901 S1=13.92 S2=6.16 S3=0.628 calls=600
+  gpt-4o-mini seed=44: SFP=5.164 S1=11.02 S2=3.80 S3=0.665 calls=900
+  gpt-4o seed=42: SFP=5.264 S1=11.09 S2=4.01 S3=0.689 calls=300
+  gpt-4o seed=43: SFP=5.349 S1=11.26 S2=4.09 S3=0.696 calls=600
+  gpt-4o seed=44: SFP=4.865 S1=9.69 S2=4.22 S3=0.683 calls=900
+model-size order=['gpt-3.5-turbo', 'gpt-4o-mini', 'gpt-4o'] improvements={'mean_S1': False, 'mean_S2': False, 'mean_S3': False, 'mean_SFP': False}
+== DONE: total_calls=14132 cost=$0.8694 gpt4o_calls=900 ==

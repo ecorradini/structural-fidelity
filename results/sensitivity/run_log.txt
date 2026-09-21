@@ -1,0 +1,24 @@
+reference = CS-Aarhus 'lunch' layer: n=61 m=193 r_deg=0.0046 lambda2=0.0831
+degree-MMD^2(G0,G0) = -1.303438e-02 (constant any degree-preserving graph must reproduce)
+config-model null SD: r_deg=0.06386 lambda2=0.10074 (n_null=200)
+     dis_2 r_deg=-0.7828 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.4431 | S1=12.331 S5=6.555
+     dis_1 r_deg=-0.6687 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.4560 | S1=10.543 S5=7.730
+   dis_0.5 r_deg=-0.4088 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.4203 | S1=6.474 S5=7.092
+  dis_0.25 r_deg=-0.2747 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.3066 | S1=4.374 S5=2.468
+   dis_0.1 r_deg=-0.1421 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.1336 | S1=2.297 S5=2.459
+  original r_deg=+0.0046 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=-0.0102 | S1=0.000 S5=0.000
+   asr_0.1 r_deg=+0.1198 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.1646 | S1=1.803 S5=2.392
+  asr_0.25 r_deg=+0.2665 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.3124 | S1=4.100 S5=2.467
+   asr_0.5 r_deg=+0.4914 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.3692 | S1=7.622 S5=2.464
+     asr_1 r_deg=+0.6075 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.3526 | S1=9.440 S5=0.602
+     asr_2 r_deg=+0.6483 | degMMD=-1.30e-02 idgg_deg=-1.30e-02 idgg=0.3083 | S1=10.079 S5=0.341
+wrote /Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/results/sensitivity/sweep.csv
+wrote /Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/results/sensitivity/summary.json
+wrote /Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/figures/sensitivity_sweep.pdf
+============================================================
+degree-MMD^2 constant over sweep = -1.303438e-02 (max abs dev from self = 0.00e+00)
+max degree-MMD^2 over sweep = -1.303e-02
+max IDGG degree term        = -1.303e-02
+S1 range = [0.000, 12.331]
+S5 range = [0.000, 7.730]
+r_deg range = [-0.783, 0.648]

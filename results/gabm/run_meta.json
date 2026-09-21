@@ -1,0 +1,67 @@
+{
+  "seed": 42,
+  "n_null": 150,
+  "grid": {
+    "n": 80,
+    "rounds": 4,
+    "cand_k": 6,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "richness": [
+      "none",
+      "demographic",
+      "rich"
+    ],
+    "recommender": [
+      false,
+      true
+    ],
+    "n_cells": 18
+  },
+  "model_size_config": {
+    "n": 50,
+    "rounds": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "models": [
+      "gpt-3.5-turbo",
+      "gpt-4o-mini",
+      "gpt-4o"
+    ]
+  },
+  "model_status": {
+    "gpt-3.5-turbo": true,
+    "gpt-4o-mini": true,
+    "gpt-4o": true
+  },
+  "calls": {
+    "smoke": 0,
+    "main_grid_gpt-4o-mini": 11432,
+    "model_size": {
+      "gpt-3.5-turbo": 900,
+      "gpt-4o-mini": 900,
+      "gpt-4o": 900
+    },
+    "gpt4o_calls": 900,
+    "gpt4o_cap": 1200,
+    "total_llm_calls": 14132
+  },
+  "cache_hits": {
+    "smoke": 2,
+    "main_grid": 88,
+    "model_size": {
+      "gpt-3.5-turbo": 0,
+      "gpt-4o-mini": 0,
+      "gpt-4o": 0
+    }
+  },
+  "est_cost_usd": 0.8693550999999999,
+  "wallclock_sec": 729.4040629863739,
+  "target": "CS-Aarhus 2-layer (friendship=fb+leisure+lunch, professional=work+coauthor)"
+}

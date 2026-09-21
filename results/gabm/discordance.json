@@ -1,0 +1,79 @@
+{
+  "n_cells": 6,
+  "cells": [
+    "none/off",
+    "none/on",
+    "demographic/off",
+    "demographic/on",
+    "rich/off",
+    "rich/on"
+  ],
+  "kendall_tau": {
+    "idgg_vs_sfp": {
+      "tau": 0.6,
+      "p": 0.1361111111111111
+    },
+    "degree_mmd_vs_sfp": {
+      "tau": 0.8666666666666666,
+      "p": 0.016666666666666666
+    },
+    "control_mmd_vs_sfp": {
+      "tau": NaN,
+      "p": NaN
+    }
+  },
+  "pair_discordance_rate": {
+    "idgg": 0.2,
+    "degree_mmd": 0.06666666666666667,
+    "control_mmd": 1.0
+  },
+  "control_contrast": {
+    "note": "control_mmd should discord with SFP (high pair-discordance / low |tau|) AND fail to track truth -- demonstrating that a high-resolution but structurally-irrelevant metric produces discordance without diagnostic value.",
+    "control_tau_abs": NaN,
+    "idgg_tau_abs": 0.6
+  },
+  "per_cell_aggregate": [
+    {
+      "cell": "none/off",
+      "SFP": 10.807691027421987,
+      "idgg": 0.7144313425272658,
+      "degree_mmd": 0.7257550115590473,
+      "control_mmd": -0.008919126487942908
+    },
+    {
+      "cell": "none/on",
+      "SFP": 11.080061903919129,
+      "idgg": 0.6584230002278751,
+      "degree_mmd": 0.6048249775395832,
+      "control_mmd": -0.008919126487942908
+    },
+    {
+      "cell": "demographic/off",
+      "SFP": 6.184362955162746,
+      "idgg": 0.40287678039380365,
+      "degree_mmd": 0.057044247829872795,
+      "control_mmd": -0.008919126487942908
+    },
+    {
+      "cell": "demographic/on",
+      "SFP": 4.75958838728182,
+      "idgg": 0.37992657437705435,
+      "degree_mmd": 0.023512684732474403,
+      "control_mmd": -0.008919126487942908
+    },
+    {
+      "cell": "rich/off",
+      "SFP": 5.802866731019113,
+      "idgg": 0.4201049960073066,
+      "degree_mmd": 0.0447655664228798,
+      "control_mmd": -0.008919126487942908
+    },
+    {
+      "cell": "rich/on",
+      "SFP": 5.096316669943575,
+      "idgg": 0.414429155273748,
+      "degree_mmd": 0.04069802675881647,
+      "control_mmd": -0.008919126487942908
+    }
+  ]
+}

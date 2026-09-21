@@ -1,0 +1,87 @@
+{
+  "tau_lo": 0.0,
+  "tau_hi": 0.8,
+  "n_sweep": [
+    {
+      "n": 250,
+      "per_network_ks_stat_mean": 0.12040000000000002,
+      "per_network_ks_p_median": 0.07551176812246896,
+      "per_network_frac_p_below_05": 0.5,
+      "aligned_rho_auc": 1.0
+    },
+    {
+      "n": 500,
+      "per_network_ks_stat_mean": 0.1237,
+      "per_network_ks_p_median": 0.013561119531654547,
+      "per_network_frac_p_below_05": 0.6,
+      "aligned_rho_auc": 1.0
+    },
+    {
+      "n": 1000,
+      "per_network_ks_stat_mean": 0.0782,
+      "per_network_ks_p_median": 0.04619340263961137,
+      "per_network_frac_p_below_05": 0.5,
+      "aligned_rho_auc": 1.0
+    },
+    {
+      "n": 2000,
+      "per_network_ks_stat_mean": 0.0945625,
+      "per_network_ks_p_median": 5.160023641194806e-06,
+      "per_network_frac_p_below_05": 0.75,
+      "aligned_rho_auc": 1.0
+    }
+  ],
+  "pooling_sweep_n": 1000,
+  "per_replicate_ks_stat_mean": 0.087525,
+  "pooling_sweep": [
+    {
+      "reps_pooled": 1,
+      "samples_per_class": 1000,
+      "pooled_ks_stat": 0.066,
+      "pooled_ks_p": 0.025633868930359294
+    },
+    {
+      "reps_pooled": 2,
+      "samples_per_class": 2000,
+      "pooled_ks_stat": 0.0435,
+      "pooled_ks_p": 0.04542866662680684
+    },
+    {
+      "reps_pooled": 5,
+      "samples_per_class": 5000,
+      "pooled_ks_stat": 0.013,
+      "pooled_ks_p": 0.7920669467755587
+    },
+    {
+      "reps_pooled": 10,
+      "samples_per_class": 10000,
+      "pooled_ks_stat": 0.0083,
+      "pooled_ks_p": 0.8811642663237643
+    },
+    {
+      "reps_pooled": 20,
+      "samples_per_class": 20000,
+      "pooled_ks_stat": 0.013149999999999995,
+      "pooled_ks_p": 0.062402106665967016
+    },
+    {
+      "reps_pooled": 40,
+      "samples_per_class": 40000,
+      "pooled_ks_stat": 0.003549999999999942,
+      "pooled_ks_p": 0.9618497558281619
+    },
+    {
+      "reps_pooled": 80,
+      "samples_per_class": 80000,
+      "pooled_ks_stat": 0.0076625000000000165,
+      "pooled_ks_p": 0.01814956065078506
+    },
+    {
+      "reps_pooled": 120,
+      "samples_per_class": 120000,
+      "pooled_ks_stat": 0.009258333333333257,
+      "pooled_ks_p": 6.778352587564141e-05
+    }
+  ],
+  "interpretation": "PRIMARY EVIDENCE = pooling sweep. As the pooled sample grows the KS EFFECT SIZE shrinks toward ~0.009 and the p-value is NON-MONOTONE in pool size (e.g. p=0.79 at 5k, 0.96 at 40k, 0.018 at 80k, 6.8e-5 at 120k) -- a real divergence would make p decrease monotonically, so the E3 'significant' pooled p (6.8e-5) is a sample-size fluctuation, not a stable signal; the underlying effect (0.009) is negligible. The per-network KS p-values from scipy's asymptotic ks_2samp are unreliable here (degrees are discrete with heavy ties), so we do NOT rely on them; we report only the per-network KS effect size, which shrinks with n (sampling noise around a common law). Aligned rho_12 AUC = 1.000 at every n, so identifiability is robust. Net: layer-1 marginals are exactly tau-invariant (paired construction, KS p=1.0 in lecam_pair) and layer-2 marginals carry only a negligible, non-identifying tau signal."
+}

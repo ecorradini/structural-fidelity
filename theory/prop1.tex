@@ -1,0 +1,312 @@
+% =====================================================================
+% prop1.tex --- Proof of Proposition 1 (Null calibration).
+%
+% Self-contained \input-able snippet. Assumes the amsthm environments
+% `proposition', `proof', `remark' and the macros \Gstar, \Null, \corr,
+% \NMI, \Omega already defined in the host preamble (they are, in main.tex).
+% No preamble, no \documentclass, no \begin{document}.
+%
+% Citation keys used below are REAL entries provided in prop1_refs.bib:
+%   newman2002assortative, newman2003mixing   -- def. of r_deg / r_a
+%   molloy1995critical                         -- giant-component / p_c
+%   vanderhofstad2017rgcn                      -- configuration model,
+%                                                 contiguity, degree moments
+%   janson2000random                           -- Random Graphs (JLR),
+%                                                 pairing model + CLTs
+%   feld1991why                                -- friendship paradox
+%   benaychgeorges2019largest                  -- sparse spectral edge
+%                                                 (replaces misapplied
+%                                                  Tracy--Widom citation)
+%   fiedler1973algebraic                       -- algebraic connectivity
+%   holland1983stochastic                      -- SBM (planted null)
+%   abbe2018community                          -- community-detection survey
+%   tsybakov2009introduction                   -- Le Cam two-point method
+%
+% Operative-null statement. The single null used for the ANALYTIC claim is the
+% configuration-model UNIFORM HALF-EDGE PAIRING (multigraph) on the fixed
+% degree sequence. The EXPERIMENTS instead use NetworkX configuration_model
+% with self-loops and parallel edges removed = the ERASED configuration model,
+% which preserves the degree sequence only up to the o(1) erased fraction; the
+% deployed empirical quantiles are computed under that operational null. The
+% analytic claim is asymptotic and is MOTIVATION only; the operational claim is
+% the empirical calibration, verified in Stage 0 (E0).
+% =====================================================================
+
+\begin{proposition}[Null calibration of the SFP thresholds]
+\label{prop:calibration}
+Fix a real multiplex target $\Gstar$ on $n$ nodes and, for each scalar
+functional $\phi$, let $\Null(\Gstar)$ denote the per-component null ensemble
+of Definition~\ref{def:divergence} drawn from $\Gstar$. Define the deployed
+divergence statistic
+\begin{equation}
+\label{eq:Ddef}
+   D_\phi
+   \;=\;
+   \frac{\bigl|\phi(\Null)-\phi(\Gstar)\bigr|}{\sigma_\phi^{\mathrm{null}}},
+   \qquad \Null\sim\Null(\Gstar),
+\end{equation}
+and let the PASS/FAIL threshold $t_\phi$ be \emph{defined} as the empirical
+$95$th percentile of the null law of $D_\phi$. Then:
+\begin{enumerate}
+\item[\textnormal{(C)}] \textbf{(Operational calibration; all components.)}
+By construction the rule $\{D_\phi>t_\phi\}$ has false-FAIL probability
+(the probability that a null-drawn simulator is flagged) equal to $0.05$ up to
+Monte-Carlo and finite-sample quantile-estimation error, for \emph{every}
+$\phi$, with no distributional assumption on the null law of $\phi$.
+\item[\textnormal{(A)}] \textbf{(Analytic motivation; $S_1$ only.)} For the
+degree- and attribute-assortativity coefficients $r_{\deg},r_a$
+\citep{newman2002assortative,newman2003mixing} the null is asymptotically
+Gaussian: each coefficient is an affine image of a single edge-indexed
+bilinear matching statistic $W=\sum_{\{i,j\}\in E} g_i g_j$ on the
+configuration-model uniform half-edge pairing null, and under the bounded
+half-edge-moment condition stated in the proof the null-centered, null-scaled
+$W$ is asymptotically $\mathcal N(0,1)$. This explains why the empirical $S_1$
+threshold sits near the Gaussian reference $z\approx2$, but it is not used to
+set the deployed threshold.
+\item[\textnormal{(N)}] \textbf{(Non-Gaussian components.)} For
+$\lambda_2$, $p_c$, $\NMI$ and $\Omega$ the null is non-Gaussian (spectral
+edge, heavy-tailed moment ratio, boundary skew); no distributional claim is
+made and the threshold is the empirical quantile of \eqref{eq:Ddef}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We prove (C) the operational calibration, (A) the analytic motivation for
+$S_1$ together with the honest moment condition, and (N) the non-Gaussian
+delimitation. The centering of \eqref{eq:Ddef} is at the \emph{target}
+$\phi(\Gstar)$ throughout, consistent with the deployed statistic.
+
+\medskip
+\noindent\textbf{(C) Operational calibration of $t_\phi$.}
+Let $F_\phi$ be the cumulative distribution function of $D_\phi$ in
+\eqref{eq:Ddef} under $\Null\sim\Null(\Gstar)$, and let
+$t_\phi=F_\phi^{-1}(0.95)$ be its population $0.95$-quantile, the object the
+threshold estimates. If $F_\phi$ is continuous at $t_\phi$ then
+\begin{equation}
+\label{eq:cal}
+   \mathbb{P}_{\Null}\bigl(D_\phi>t_\phi\bigr)
+   = 1-F_\phi(t_\phi) = 0.05 ,
+\end{equation}
+so a fresh null draw is flagged with probability exactly $0.05$, with no
+assumption on the shape of $F_\phi$. In deployment $t_\phi$ is estimated by the
+empirical $0.95$-quantile $\hat t_\phi$ of $B$ Monte-Carlo null draws of
+exactly the statistic $D_\phi$ (the same $\phi$, the same target centering,
+the same $\sigma_\phi^{\mathrm{null}}$). Two finite-sample errors enter, both
+$O_P(B^{-1/2})$ and neither requiring Gaussianity: the empirical-quantile
+estimation error $\hat t_\phi-t_\phi$, controlled by the
+Dvoretzky--Kiefer--Wolfowitz inequality and the standard quantile central
+limit theorem wherever $F_\phi$ has positive density at $t_\phi$; and the
+Monte-Carlo error in the realised false-FAIL rate. Hence the realised
+false-FAIL rate of $\{D_\phi>\hat t_\phi\}$ is $0.05+O_P(B^{-1/2})$. \emph{This
+empirical calibration is the operational claim of the proposition, and it holds
+for every component including the non-Gaussian ones.} Because the threshold
+inverts the realised null CDF of the deployed statistic, there is no analytic
+``$4.55\%$'' guarantee and none is claimed; the $z=2$/$4.55\%$ figure (the
+two-sided Gaussian tail $2(1-\Phi(2))$) is at most a heuristic reference for
+the symmetric Gaussian case and plays no role in setting $t_\phi$.
+
+\emph{Stage-0 verification (E0).} The calibration was checked empirically:
+generating null-drawn simulators and measuring the per-component false-FAIL
+rate gave $S_1{=}0.073$, $S_2{=}0.047$, $S_3{=}0.047$, $S_4{=}0.063$,
+$S_5{=}0.083$ on CS-Aarhus and $0.033$--$0.057$ on the Lazega law-firm
+multiplex, so $9$ of $10$ component$\times$dataset cells fall inside the target
+band $[0.02,0.08]$ (the sole exception being Aarhus $S_5$ at $0.083$, just
+above the band, consistent with the $O_P(B^{-1/2})$ Monte-Carlo error and the
+heavier-tailed spectral null). This is the empirical evidence for
+\eqref{eq:cal}.
+
+\medskip
+\noindent\textbf{(A) Analytic motivation for $S_1$: reduction to a matching
+statistic.}
+Work on a single layer (the multiplex case applies this layerwise). Let $G$
+have $n$ nodes, $m$ edges and degrees $\{k_i\}$, and for $r_a$ a node score
+$\{a_i\}$. Orient each edge both ways, $\vec E=\{(i,j):\{i,j\}\in E\}$,
+$|\vec E|=2m$. Newman's degree assortativity
+\citep{newman2002assortative,newman2003mixing} is the Pearson correlation of
+end-degrees over $\vec E$; with $x_{(i,j)}=k_i$, $y_{(i,j)}=k_j$ and
+$\overline{(\cdot)}=(2m)^{-1}\sum_{(i,j)\in\vec E}(\cdot)$,
+\begin{equation}
+\label{eq:rdeg}
+   r_{\deg}
+   =\frac{\overline{xy}-\overline x\,\overline y}
+         {\sqrt{(\overline{x^2}-\overline x^{\,2})
+                (\overline{y^2}-\overline y^{\,2})}}
+   =\frac{S}{T}.
+\end{equation}
+By orientation symmetry $\overline x=\overline y$ and
+$\overline{x^2}=\overline{y^2}$, and using
+$\sum_{(i,j)\in\vec E}k_i^{p}=\sum_i k_i^{p+1}$ and $2m=\sum_i k_i$, the
+denominator $T$ and the mean term are deterministic under the null (every
+degree-power sum $\sum_i k_i^p$ is fixed by the degree sequence). The only
+random object is the edge-indexed bilinear matching sum
+\begin{equation}
+\label{eq:W}
+   W:=\sum_{\{i,j\}\in E}k_i k_j
+     =\tfrac12\sum_{(i,j)\in\vec E}k_i k_j ,
+\end{equation}
+so that, writing $\mu_1=(\sum_i k_i^2)/(\sum_i k_i)$ and
+$T_0=(\sum_i k_i^3)/(\sum_i k_i)-\mu_1^2>0$,
+\begin{equation}
+\label{eq:rdegW}
+   r_{\deg}=\frac{W/m-\mu_1^2}{T_0}.
+\end{equation}
+Thus $r_{\deg}$ is an \emph{affine} function of the single matching statistic
+$W$. Replacing the endpoint score $k$ by $a$ gives the same form for $r_a$
+with $W_a=\sum_{\{i,j\}\in E}a_i a_j$ and deterministic
+$\mu_a=(\sum_i k_i a_i)/(\sum_i k_i)$,
+$T_a=(\sum_i k_i a_i^2)/(\sum_i k_i)-\mu_a^2$; the categorical case takes
+$g_i=\mathbf 1\{a_i=c\}$. In every case the coefficient is an affine image of a
+single matching sum $W=\sum_{\{i,j\}\in E} g_i g_j$ with a fixed endpoint
+score $g$.
+
+\emph{The half-edge pairing null and its moment condition.} Under the
+configuration-model uniform half-edge pairing, $W$ is a function of a uniform
+random perfect matching of the $2m$ half-edges: assign half-edge $a$ (owned by
+node $v(a)$) the weight $h_a=g_{v(a)}$, so that
+$2W=\sum_{a\neq b}M_{ab}\,h_a h_b$, where $M_{ab}\in\{0,1\}$ is the symmetric
+off-diagonal indicator of the uniform random matching. A uniform matching pairs
+$a$ with any fixed other half-edge with probability $1/(2m-1)$, and two
+disjoint slots $\{a,b\},\{c,d\}$ are jointly matched with probability
+$1/[(2m-1)(2m-3)]$. The crucial point of bookkeeping --- and the correction to
+a naive ``bounded fourth moment'' reading --- is that the relevant moments are
+\emph{half-edge} (degree-weighted) moments,
+\begin{equation}
+\label{eq:halfmoments}
+   \langle h^{p}\rangle_E
+   :=\frac{1}{2m}\sum_a h_a^{p}
+   =\frac{\sum_i k_i\,g_i^{p}}{\sum_i k_i},
+   \qquad\text{so for }g=k:\quad
+   \langle h^{p}\rangle_E=\frac{\langle k^{p+1}\rangle}{\langle k\rangle},
+\end{equation}
+with $\langle k^{q}\rangle:=n^{-1}\sum_i k_i^{q}$. A direct second-moment
+computation on $2W=\sum_{a\neq b}M_{ab}h_ah_b$, using
+$\mathbb{E}[M_{ab}]=1/(2m-1)$ and the disjoint-pair covariance
+$\operatorname{Cov}(M_{ab},M_{cd})=O(m^{-2})$, gives at leading order
+\begin{equation}
+\label{eq:VarW}
+   \operatorname{Var}_{\Null}(W)
+   = m\Bigl(\langle h^2\rangle_E-\langle h\rangle_E^{\,2}\Bigr)^2
+     \bigl(1+o(1)\bigr).
+\end{equation}
+(Sketch: the diagonal $a=b$ is excluded; the $O(m)$ matched pairs each
+contribute the centered second half-edge moment, and the $O(m^2)$ disjoint
+cross terms contribute only through the $O(m^{-2})$ matching covariance, so the
+two combine to the $\Theta(m)$ leading term displayed; the multigraph
+self-loop/multi-edge corrections are $O(1)$ relative and absorbed in the
+$1+o(1)$.) Hence for $g=k$,
+\begin{equation}
+\label{eq:VarOrder}
+   \operatorname{Var}_{\Null}(W)=\Theta(m)
+   \quad\Longleftrightarrow\quad
+   0<\frac{\langle k^{3}\rangle}{\langle k\rangle}-
+     \Bigl(\frac{\langle k^{2}\rangle}{\langle k\rangle}\Bigr)^{2}
+   =\Theta(1),
+\end{equation}
+so the \emph{variance} order is governed by the third-over-first degree-moment
+ratio $\langle k^3\rangle/\langle k\rangle$ (a half-edge second moment), not by
+a bare $\langle k^4\rangle$. We do not assert $\Theta(m)$ without this
+computation.
+
+\emph{CLT.} Statistics of the form $\sum_{a\neq b}M_{ab}c_{ab}$ for a uniform
+random matching are covered by the configuration-model / random-graph central
+limit theory for the pairing model
+\citep[Ch.~7]{vanderhofstad2017rgcn},\citep[Ch.~9]{janson2000random}. We adopt
+as a \emph{sufficient} (not necessary) hypothesis the bounded normalised
+fourth half-edge moment together with a no-dominant-score condition,
+\begin{equation}
+\label{eq:moment}
+   \frac{\langle k^{4}\rangle}{\langle k\rangle}=O(1),
+   \qquad
+   k_{\max}=o\!\bigl(m^{1/2}\bigr),
+\end{equation}
+which controls the Lyapunov ratio
+$\sum_a|h_a-\bar h|^{3}/\operatorname{Var}^{3/2}\to0$ and yields
+\begin{equation}
+\label{eq:Wclt}
+   \frac{W-\mathbb{E}_{\Null}[W]}{\sqrt{\operatorname{Var}_{\Null}(W)}}
+   \xrightarrow{\;d\;}\mathcal N(0,1)
+   \qquad(n\to\infty).
+\end{equation}
+We state honestly that \eqref{eq:moment} is the sufficient condition we adopt;
+the variance order \eqref{eq:VarOrder} needs only the $\langle k^3\rangle/\langle k\rangle$
+ratio, whereas the Gaussian limit \eqref{eq:Wclt} is what requires the
+$\langle k^4\rangle$-type control. Because \eqref{eq:rdegW} (and its $r_a$
+analogue) is \emph{affine} in $W$, the standardisation transfers exactly:
+\begin{equation}
+\label{eq:zmean}
+   \frac{r_{\deg}-\mathbb{E}_{\Null}[r_{\deg}]}
+        {\sqrt{\operatorname{Var}_{\Null}(r_{\deg})}}
+   \xrightarrow{\;d\;}\mathcal N(0,1),
+   \qquad
+   \operatorname{Var}_{\Null}(r_{\deg})=\frac{\operatorname{Var}_{\Null}(W)}
+        {m^2 T_0^2}=\Theta(m^{-1}),
+\end{equation}
+and likewise for $r_a$ when $T_a$ stays bounded away from $0$.
+
+\emph{Which null, stated honestly.} The statement \eqref{eq:Wclt}--\eqref{eq:zmean}
+is for the configuration-model uniform half-edge pairing \emph{multigraph}. The
+EXPERIMENTS use NetworkX \texttt{configuration\_model} with self-loops and
+parallel edges removed, i.e.\ the \emph{erased} configuration model. The
+erased model does \emph{not} preserve the degree sequence exactly: erasing
+self-loops and merging multi-edges lowers some degrees, so it preserves
+degrees only up to the $o(1)$ erased fraction (which is $O(\nu/m)$ with
+$\nu=\langle k(k-1)\rangle/\langle k\rangle$ under \eqref{eq:moment}). We do not
+claim exact degree preservation for the erased model, and we do not assert
+irreducibility of any double-edge-swap chain. The deployed thresholds are the
+empirical quantiles under this operational erased null, per part~(C); the
+asymptotic Gaussianity \eqref{eq:zmean} is invoked only as motivation for why
+the measured $S_1$ threshold lies near $z\approx2$.
+
+\medskip
+\noindent\textbf{(N) Non-Gaussian components.}
+For these functionals no distributional claim is made; each is thresholded by
+the empirical quantile of \eqref{eq:Ddef}, valid by part~(C) without any
+distributional assumption.
+\begin{itemize}
+\item \emph{$\lambda_2$ (Fiedler value; part of $S_5$)
+\citep{fiedler1973algebraic}.} $\lambda_2$ is an extreme/edge eigenvalue of
+the Laplacian. In the sparse (bounded-average-degree) regime its null law is
+skewed and non-Gaussian, and we make \emph{no} universality claim. We do not
+invoke Tracy--Widom: the Tracy--Widom edge governs dense mean-field random
+matrices, whereas in the sparse regime spectral-edge fluctuations are
+delicate, eigenvectors can localise, and the extreme eigenvalue is influenced
+by the maximum degree rather than an Airy edge
+\citep{benaychgeorges2019largest}. We record only that the null is a skewed,
+non-Gaussian edge statistic and threshold on its empirical quantile.
+\item \emph{$p_c=\langle k\rangle/(\langle k^2\rangle-\langle k\rangle)$
+(Molloy--Reed; part of $S_5$) \citep{molloy1995critical}.} This is a
+heavy-tailed moment ratio: its denominator depends on the empirical second
+moment $\langle k^2\rangle$, which for heavy-tailed degree sequences has
+heavy-tailed (non-Gaussian) fluctuations while $\langle k\rangle$ stays finite
+\citep[Ch.~1]{vanderhofstad2017rgcn}. The bounded-half-edge-moment hypothesis
+of part~(A) fails, so we use the empirical quantile.
+\item \emph{$\NMI,\Omega$ (community overlap; $S_3$)
+\citep{abbe2018community}.} Both lie in $[0,1]$ and, under a label-permuted
+null, concentrate near a boundary, so the null is boundary-skewed and
+non-symmetric; we use the empirical quantile.
+\end{itemize}
+For these four functionals the only calibration assertion is the operational
+one of part~(C), verified by the Stage-0 false-FAIL rates in $[0.02,0.08]$.
+\qedhere
+\end{proof}
+
+\begin{remark}[Scope: what is and is not claimed]
+\label{rem:calibration-scope}
+The operational content (part~(C)) is that each $t_\phi$ is the empirical
+$0.95$-quantile of the deployed, target-centered statistic $D_\phi$ under the
+operational (erased) null, giving a $\approx5\%$ false-FAIL rate up to
+Monte-Carlo error, with no distributional assumption and no analytic
+``$4.55\%$'' guarantee; this is verified in Stage~0. The analytic content
+(part~(A)) is retained for $S_1$ \emph{only}, as motivation: $r_{\deg},r_a$ are
+affine images of a single edge-indexed bilinear matching statistic $W$ whose
+null-centered, null-scaled form is asymptotically Gaussian on the half-edge
+pairing multigraph under the bounded half-edge-moment condition
+\eqref{eq:moment}, with variance order $\Theta(m^{-1})$ controlled by
+$\langle k^3\rangle/\langle k\rangle$. No distributional claim is made for
+$\lambda_2,p_c,\NMI,\Omega$. At the finite sizes actually studied
+($n=34$ karate, $n=61$ CS-Aarhus) the empirical $S_1$ thresholds reported in
+Table~\ref{tab:sfp} depart substantially from $z\approx2$, evidencing a
+strongly non-Gaussian finite-$n$ null; this is exactly why $t_\phi$ is always
+read from the Monte-Carlo quantile rather than from the asymptotic
+\eqref{eq:zmean}.
+\end{remark}

@@ -1,0 +1,33 @@
+{
+  "persona_richness_S1": {
+    "metric": "S1_friendship (mean single-layer D_phi on friendship layer)",
+    "richness_rank": {
+      "none": 0,
+      "demographic": 1,
+      "rich": 2
+    },
+    "spearman_rho": -0.7378647873726218,
+    "spearman_p": 0.02323723139995463,
+    "kendall_tau": -0.609425284144605,
+    "kendall_p": 0.03476276262222843,
+    "mean_S1_by_level": {
+      "none": 37.13450389695464,
+      "demographic": 8.628735981635225,
+      "rich": 8.552917703519197
+    },
+    "n_points": 9,
+    "interpretation": "negative rho => richer personas lower S1 (better S1 fidelity)"
+  },
+  "recommender_S3": {
+    "metric": "S3 community-overlap (friendship layer) vs reference cover",
+    "n_pairs": 9,
+    "mean_S3_off": 0.658428633441934,
+    "mean_S3_on": 0.6420319848567769,
+    "mean_delta_on_minus_off": -0.01639664858515714,
+    "paired_t_stat": -1.820317371910432,
+    "paired_t_p": 0.10620046888150506,
+    "wilcoxon_stat": 7.0,
+    "wilcoxon_p": 0.07421875,
+    "interpretation": "positive delta => recommender raises S3 (worsens community-overlap fidelity via exposure homogenization)"
+  }
+}

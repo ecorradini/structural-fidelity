@@ -1,0 +1,141 @@
+{
+  "floor_distribution": {
+    "S1": {
+      "median": 6.234264893401099,
+      "q05": 2.925813253399559,
+      "q25": 4.683077435348643,
+      "q75": 8.205487825271835,
+      "q95": 14.610159119639116
+    },
+    "S2": {
+      "median": 2.4072655649113557,
+      "q05": 0.8322467338601376,
+      "q25": 1.6360031233714734,
+      "q75": 3.381630006878361,
+      "q95": 6.315157563557971
+    },
+    "S3": {
+      "median": 0.23826693394185675,
+      "q05": 0.12496143564086833,
+      "q25": 0.18683264274192948,
+      "q75": 0.306427919600101,
+      "q95": 0.36845716951734886
+    }
+  },
+  "cells": [
+    {
+      "richness": "none",
+      "recommender": "0",
+      "S1": {
+        "value": 29.122080408873547,
+        "fail_confidence": 1.0,
+        "verdict": "FAIL"
+      },
+      "S2": {
+        "value": 2.6356532119533385,
+        "fail_confidence": 0.58,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S3": {
+        "value": 0.6653394614390725,
+        "fail_confidence": 1.0,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "richness": "none",
+      "recommender": "1",
+      "S1": {
+        "value": 29.54516543224482,
+        "fail_confidence": 1.0,
+        "verdict": "FAIL"
+      },
+      "S2": {
+        "value": 3.0485070261985956,
+        "fail_confidence": 0.6466666666666666,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S3": {
+        "value": 0.6465132533139716,
+        "fail_confidence": 1.0,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "richness": "demographic",
+      "recommender": "0",
+      "S1": {
+        "value": 13.791371602125677,
+        "fail_confidence": 0.9266666666666666,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S2": {
+        "value": 4.097987445621981,
+        "fail_confidence": 0.8666666666666667,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S3": {
+        "value": 0.6637298177405817,
+        "fail_confidence": 1.0,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "richness": "demographic",
+      "recommender": "1",
+      "S1": {
+        "value": 10.801983690719752,
+        "fail_confidence": 0.8733333333333333,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S2": {
+        "value": 2.83821314693678,
+        "fail_confidence": 0.62,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S3": {
+        "value": 0.6385683241889288,
+        "fail_confidence": 1.0,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "richness": "rich",
+      "recommender": "0",
+      "S1": {
+        "value": 12.39085849641738,
+        "fail_confidence": 0.9066666666666666,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S2": {
+        "value": 4.37152507549381,
+        "fail_confidence": 0.8866666666666667,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S3": {
+        "value": 0.646216621146148,
+        "fail_confidence": 1.0,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "richness": "rich",
+      "recommender": "1",
+      "S1": {
+        "value": 12.003614266355578,
+        "fail_confidence": 0.9,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S2": {
+        "value": 2.644321366407715,
+        "fail_confidence": 0.58,
+        "verdict": "INCONCLUSIVE"
+      },
+      "S3": {
+        "value": 0.6410143770674305,
+        "fail_confidence": 1.0,
+        "verdict": "FAIL"
+      }
+    }
+  ]
+}
