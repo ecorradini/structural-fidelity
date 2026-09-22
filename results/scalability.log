@@ -1,0 +1,8 @@
+<class 'networkx.utils.decorators.argmap'> compilation 17:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+[13:30:29] n=100: r_deg=0.00s r_a=0.00s beta=0.00s lambda2=0.03s R_targ=0.00s R_rand_20=0.00s louvain=0.00s S3_vs_cover=0.00s greedy_modularity=0.01s S2_profile=0.00s config_null_draw=0.00s layer_shuffle_draw=0.00s
+<class 'networkx.utils.decorators.argmap'> compilation 17:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+[13:30:30] n=1000: r_deg=0.01s r_a=0.00s beta=0.00s lambda2=0.05s R_targ=0.00s R_rand_20=0.02s louvain=0.14s S3_vs_cover=0.02s greedy_modularity=0.57s S2_profile=0.02s config_null_draw=0.01s layer_shuffle_draw=0.01s
+<class 'networkx.utils.decorators.argmap'> compilation 17:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+[13:31:04] n=10000: r_deg=0.06s r_a=0.03s beta=0.03s lambda2=2.04s R_targ=0.09s R_rand_20=0.17s louvain=3.48s S3_vs_cover=0.13s greedy_modularity=27.19s S2_profile=0.22s config_null_draw=0.21s layer_shuffle_draw=0.10s
+<class 'networkx.utils.decorators.argmap'> compilation 17:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+[13:35:53] n=100000: r_deg=0.84s r_a=0.56s beta=0.41s lambda2=61.80s R_targ=1.95s R_rand_20=2.65s louvain=203.25s S3_vs_cover=2.66s greedy_modularity=nans S2_profile=6.95s config_null_draw=3.66s layer_shuffle_draw=2.36s

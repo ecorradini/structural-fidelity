@@ -1,0 +1,48 @@
+{
+ "n": 71,
+ "cand_k": 8,
+ "seed": 44,
+ "layers": [
+  "advice",
+  "friendship",
+  "co-work"
+ ],
+ "persona_richness": "none",
+ "recommender": true,
+ "model": "gpt-4o-mini",
+ "rounds": {
+  "advice": 6,
+  "friendship": 6,
+  "co-work": 6
+ },
+ "choices_per_round": {
+  "advice": 2,
+  "friendship": 1,
+  "co-work": 2
+ },
+ "target_edges": {
+  "advice": 717,
+  "friendship": 399,
+  "co-work": 726
+ },
+ "prompts": 1132,
+ "completed": true,
+ "abort_reason": null,
+ "edges": {
+  "advice": 700,
+  "friendship": 398,
+  "co-work": 710
+ },
+ "rounds_used": {
+  "advice": 6,
+  "friendship": 6,
+  "co-work": 6
+ },
+ "unspent_budget": {
+  "advice": 0,
+  "friendship": 0,
+  "co-work": 0
+ },
+ "calls_used": 1132,
+ "tokens_used": 120554
+}

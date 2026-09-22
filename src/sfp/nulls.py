@@ -124,7 +124,7 @@ def layer_shuffle_sample(layers, nodes, seed, shuffle_layers=None):
 # ---------------------------------------------------------------------------
 
 def ensemble_single(G, attr=None, n_samples=100, base_seed=42,
-                    sampler="config", **sampler_kw):
+                    sampler="config", attrs=None, robustness=True, **sampler_kw):
     """Null distribution of the five single-layer functionals.
 
     sampler in {config, dk21, swap}. Returns dict of lists keyed by functional
@@ -135,6 +135,10 @@ def ensemble_single(G, attr=None, n_samples=100, base_seed=42,
     attr_vals = ([G.nodes[n].get(attr) for n in G.nodes()] if attr is not None
                  else None)
     rows = {"r_deg": [], "r_a": [], "beta": [], "lambda2": [], "pc": []}
+    for a in (attrs or []):
+        rows[f"r_a:{a}"] = []
+    if robustness:
+        rows["R_targ"] = []; rows["R_rand"] = []
     for s in range(n_samples):
         sd = base_seed + 1 + s
         if sampler == "config":
@@ -147,6 +151,16 @@ def ensemble_single(G, attr=None, n_samples=100, base_seed=42,
         rows["beta"].append(M.friendship_paradox_beta(H))
         rows["lambda2"].append(M.algebraic_connectivity(H, seed=sd))
         rows["pc"].append(M.molloy_reed_pc(H))
+        if robustness:
+            rows["R_targ"].append(M.robustness_index(H, mode="targeted", seed=sd))
+            rows["R_rand"].append(M.robustness_index(H, mode="random", reps=20, seed=sd))
+        # attributes stay attached to the (relabelled-by-position) null graph:
+        # the configuration model already destroys the attribute-edge association
+        for a in (attrs or []):
+            vals_a = [G.nodes[nd].get(a) for nd in G.nodes()]
+            for k_idx, nd in enumerate(H.nodes()):
+                H.nodes[nd][a] = vals_a[k_idx % len(vals_a)]
+            rows[f"r_a:{a}"].append(M.attribute_assortativity(H, a))
         if attr_vals is not None:
             perm = rng.permutation(attr_vals)
             for idx, nd in enumerate(H.nodes()):

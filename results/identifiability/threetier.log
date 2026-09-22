@@ -1,0 +1,16 @@
+[13:25:13] tau=0.0 rep 0
+[13:26:57] tau=0.0 rep 20
+[13:28:40] tau=0.0 rep 40
+[13:30:23] tau=0.0 rep 60
+[13:32:14] tau=0.0 rep 80
+[13:34:03] tau=0.0 rep 100
+[13:35:53] tau=0.8 rep 0
+[13:37:36] tau=0.8 rep 20
+[13:39:19] tau=0.8 rep 40
+[13:41:04] tau=0.8 rep 60
+[13:42:53] tau=0.8 rep 80
+[13:44:34] tau=0.8 rep 100
+tier0_single_layer {'L1_mean_deg': 0.524, 'L1_sd_deg': 0.53, 'L1_avg_clustering': 0.528, 'L1_transitivity': 0.532, 'L1_lambda2': 0.508, 'L1_deg_assortativity': 0.548, 'L1_max_deg': 0.545, 'L2_mean_deg': 0.503, 'L2_sd_deg': 0.511, 'L2_avg_clustering': 0.506, 'L2_transitivity': 0.508, 'L2_lambda2': 0.511, 'L2_deg_assortativity': 0.524, 'L2_max_deg': 0.531}
+tier1_cross_layer_unaligned {'X_absdiff_mean_deg': 0.744, 'X_absdiff_clustering': 0.741, 'X_absdiff_lambda2': 0.552, 'X_ks_degrees': 0.738}
+tier2_aligned {'A_rho12_aligned': 1.0}
+graph-level layer-2 marginal test: {'L2_mean_deg': {'mannwhitney_p': 0.9288776211504801, 'permutation_p': 0.9324135172965407, 'mean_lo': 125.08041666666666, 'mean_hi': 125.11895}, 'L2_sd_deg': {'mannwhitney_p': 0.765357472429846, 'permutation_p': 0.9354129174165167, 'mean_lo': 51.00362090808639, 'mean_hi': 51.02744844182072}, 'L2_max_deg': {'mannwhitney_p': 0.40935921054146485, 'permutation_p': 0.42491501699660067, 'mean_lo': 209.975, 'mean_hi': 210.64166666666668}}

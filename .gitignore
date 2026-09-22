@@ -84,3 +84,8 @@ theory/*.toc
 #   sims/oasis/results/    pilot edge lists + twitter_pilot.db (<1 MB)
 #   theory/results/        Prop. 4 verification outputs
 # ---------------------------------------------------------------------------
+
+# --- added 2026-09-22 ---
+results/gabm_lazega_dryrun/
+*.bak-*
+*.roadmap-*.bak

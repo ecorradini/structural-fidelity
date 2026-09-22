@@ -119,6 +119,72 @@ def molloy_reed_pc(G):
 # Multiplex functionals
 # ===========================================================================
 
+def robustness_index(G, mode="targeted", reps=20, seed=42):
+    """Schneider et al. (2011, PNAS 108:3838) robustness index
+
+        R = (1/N) * sum_{Q=1}^{N} s(Q),
+
+    where s(Q) is the fraction of nodes in the largest connected component
+    after removing Q nodes. mode="targeted": recalculated-degree attack (at
+    each step remove the node of currently highest degree; ties by node
+    order); mode="random": random failure, averaged over `reps` orders.
+    Computed in O((n+m) log n) by determining the removal order forward and
+    replaying it backwards with a union-find (Newman--Ziff style), so it stays
+    usable at n = 1e4-1e5. Unlike the Molloy--Reed p_c, R depends on structure
+    beyond the degree sequence (assortativity, modularity), so it is not
+    invariant under degree-preserving rewiring.
+    """
+    import heapq
+    n = G.number_of_nodes()
+    if n < 2:
+        return float("nan")
+    nodes = list(G.nodes())
+    idx = {v: i for i, v in enumerate(nodes)}
+    adj = [[idx[u] for u in G.neighbors(v) if u != v] for v in nodes]
+
+    def replay(order):
+        parent = list(range(n)); size = [1] * n; present = [False] * n
+        largest = 0; acc = 0.0
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+        # state after removing Q = n-1, ..., 1 nodes: present set = order[Q:]
+        for q in range(n - 1, 0, -1):
+            v = order[q]; present[v] = True; rv = find(v)
+            for u in adj[v]:
+                if present[u]:
+                    ru = find(u)
+                    if ru != rv:
+                        if size[ru] < size[rv]:
+                            ru, rv = rv, ru
+                        parent[rv] = ru; size[ru] += size[rv]; rv = ru
+            if size[rv] > largest:
+                largest = size[rv]
+            acc += largest / n
+        return acc / n          # Q = n contributes s(N) = 0
+
+    if mode == "targeted":
+        deg = [len(a) for a in adj]
+        heap = [(-deg[i], i) for i in range(n)]; heapq.heapify(heap)
+        removed = [False] * n; order = []
+        while heap:
+            d, i = heapq.heappop(heap)
+            if removed[i] or -d != deg[i]:
+                continue            # stale entry
+            removed[i] = True; order.append(i)
+            for u in adj[i]:
+                if not removed[u]:
+                    deg[u] -= 1
+                    heapq.heappush(heap, (-deg[u], u))
+        return float(replay(order))
+    rng = np.random.RandomState(int(seed))
+    vals = [replay(list(rng.permutation(n))) for _ in range(int(reps))]
+    return float(np.mean(vals))
+
+
 def _node_degree_vector(layers, nodes):
     names = list(layers.keys())
     K = np.zeros((len(nodes), len(names)), dtype=float)
@@ -265,26 +331,36 @@ def _cover_to_labels(cover, nodes):
     return [lab[n] for n in nodes]
 
 
-def _omega_index(cover_a, cover_b, nodes):
-    """Simple Omega-style pair-agreement overlap on a shared node set.
-
-    Fraction of node pairs that are co-clustered in both covers or in neither,
-    using hard labels. (A lightweight, alignment-dependent overlap surrogate.)
-    """
+def _rand_index(cover_a, cover_b, nodes):
+    """Plain Rand index (fraction of concordant node pairs). Kept for
+    reference only: it is what earlier runs reported under the name "omega"."""
     la = np.array(_cover_to_labels(cover_a, nodes))
     lb = np.array(_cover_to_labels(cover_b, nodes))
     n = len(nodes)
     if n < 2:
         return float("nan")
-    agree = 0
-    total = 0
+    agree = 0; total = 0
     for i in range(n):
         for j in range(i + 1, n):
-            same_a = la[i] == la[j]
-            same_b = lb[i] == lb[j]
-            agree += int(same_a == same_b)
-            total += 1
+            agree += int((la[i] == la[j]) == (lb[i] == lb[j])); total += 1
     return float(agree / total) if total else float("nan")
+
+
+def _omega_index(cover_a, cover_b, nodes):
+    """Omega index of Collins & Dent (1988) for two covers on a shared node
+    set. For non-overlapping covers (partitions, the case produced by
+    detect_communities) it coincides with the adjusted Rand index, which is
+    what is computed here (chance-corrected: 0 for random agreement, 1 for
+    identical partitions)."""
+    try:
+        from sklearn.metrics import adjusted_rand_score
+    except Exception:
+        return float("nan")
+    la = _cover_to_labels(cover_a, nodes)
+    lb = _cover_to_labels(cover_b, nodes)
+    if len(nodes) < 2:
+        return float("nan")
+    return float(adjusted_rand_score(lb, la))
 
 
 def community_overlap_S3(G, reference_cover, nodes, method="greedy", seed=42):
@@ -348,8 +424,15 @@ def component_pass_fail(D_phi, t_phi):
 # Convenience: compute the single-layer SFP component scalars on a graph
 # ===========================================================================
 
-def single_layer_functionals(G, attr=None, seed=42):
-    """Return the five single-layer functionals as a dict."""
+def single_layer_functionals(G, attr=None, seed=42, attrs=None, robustness=True):
+    """Return the single-layer functionals as a dict.
+
+    Keys: r_deg, beta, lambda2, pc, r_a (for `attr`), and, when `attrs` (a list
+    of categorical node-attribute names) is given, one "r_a:<name>" per
+    attribute. When `robustness` is True also R_targ / R_rand, the Schneider
+    et al. (2011) robustness index under recalculated-degree attack and under
+    random failure (replaces the degree-only p_c inside S5).
+    """
     out = {
         "r_deg": degree_assortativity(G),
         "beta": friendship_paradox_beta(G),
@@ -357,4 +440,9 @@ def single_layer_functionals(G, attr=None, seed=42):
         "pc": molloy_reed_pc(G),
     }
     out["r_a"] = attribute_assortativity(G, attr) if attr is not None else float("nan")
+    for a in (attrs or []):
+        out[f"r_a:{a}"] = attribute_assortativity(G, a)
+    if robustness:
+        out["R_targ"] = robustness_index(G, mode="targeted", seed=seed)
+        out["R_rand"] = robustness_index(G, mode="random", reps=20, seed=seed)
     return out

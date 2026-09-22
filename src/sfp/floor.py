@@ -51,7 +51,8 @@ def temporal_edge_split(G, time_attr="time"):
 # ---------------------------------------------------------------------------
 
 def real_vs_real_single(G, attr=None, split="node", seed=42,
-                        n_null=100, null_sampler="config"):
+                        n_null=100, null_sampler="config", attrs=None,
+                        null=None):
     """Compute the single-layer real-vs-real floor as D_phi per functional.
 
     Splits G into two halves (induced subgraphs on a random node bipartition),
@@ -65,12 +66,13 @@ def real_vs_real_single(G, attr=None, split="node", seed=42,
     else:
         GA, GB = temporal_edge_split(G)
 
-    fA = M.single_layer_functionals(GA, attr=attr, seed=seed)
-    fB = M.single_layer_functionals(GB, attr=attr, seed=seed)
-    null = N.ensemble_single(G, attr=attr, n_samples=n_null, base_seed=seed,
-                             sampler=null_sampler)
+    fA = M.single_layer_functionals(GA, attr=attr, seed=seed, attrs=attrs)
+    fB = M.single_layer_functionals(GB, attr=attr, seed=seed, attrs=attrs)
+    if null is None:      # a precomputed null ensemble may be passed in
+        null = N.ensemble_single(G, attr=attr, n_samples=n_null, base_seed=seed,
+                                 sampler=null_sampler, attrs=attrs)
     out = {}
-    for key in ("r_deg", "r_a", "beta", "lambda2", "pc"):
+    for key in [k for k in fA if k in null]:
         sd = N.summarize(null[key])["sd"]
         out[key] = {"phiA": fA[key], "phiB": fB[key], "null_sd": sd,
                     "D_phi": M.standardized_divergence(fA[key], fB[key], sd)}

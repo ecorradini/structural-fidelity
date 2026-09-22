@@ -1,4 +1,4 @@
-# Structural-Fidelity Profile experiment — pinned to the versions actually used.
+# Structural-Fidelity Profile experiments -- versions actually used (2026-09-22)
 networkx==2.8.8
 numpy==1.26.4
 scipy==1.14.0
@@ -6,3 +6,5 @@ pandas==2.3.2
 matplotlib==3.9.0
 scikit-learn==1.5.0
 openai==2.36.0
+netrd==0.3.0
+tiktoken==0.7.0

@@ -141,3 +141,81 @@ def control_mmd(G_sim, G_real, seed=42):
     fr = rng.normal(size=G_real.number_of_nodes())
     mmd2, gamma = rbf_mmd2(fs, fr)
     return {"mmd2": mmd2, "gamma": gamma}
+
+
+# ---------------------------------------------------------------------------
+# Structural graph distances from the graph-comparison literature (added
+# 2026-09-22 for the complete-baseline comparison: NetLSD, Portrait
+# divergence, D-measure via the reference implementations in `netrd`).
+# ---------------------------------------------------------------------------
+
+def _netrd_shim():
+    """netrd 0.3.0 calls scipy.errstate (removed from scipy); alias it."""
+    import scipy
+    if not hasattr(scipy, "errstate"):
+        scipy.errstate = np.errstate
+
+
+def _gcc(G):
+    if G.number_of_nodes() == 0 or nx.is_connected(G):
+        return G
+    return G.subgraph(max(nx.connected_components(G), key=len)).copy()
+
+
+def netlsd_distance(G_sim, G_real):
+    """NetLSD heat-trace signature distance (Tsitsulin et al. 2018)."""
+    _netrd_shim()
+    from netrd.distance import NetLSD
+    try:
+        return float(NetLSD().dist(G_sim, G_real))
+    except Exception:
+        return float("nan")
+
+
+def portrait_divergence(G_sim, G_real):
+    """Network Portrait Divergence (Bagrow & Bollt 2019)."""
+    _netrd_shim()
+    from netrd.distance import PortraitDivergence
+    try:
+        return float(PortraitDivergence().dist(G_sim, G_real))
+    except Exception:
+        return float("nan")
+
+
+def d_measure(G_sim, G_real):
+    """D-measure (Schieber et al. 2017), computed on the giant components
+    because the reference implementation requires connected graphs."""
+    _netrd_shim()
+    from netrd.distance import DMeasure
+    try:
+        return float(DMeasure().dist(_gcc(G_sim), _gcc(G_real)))
+    except Exception:
+        return float("nan")
+
+
+def clustering_mmd(G_sim, G_real):
+    """RBF-MMD^2 (unbiased) between the local clustering-coefficient samples."""
+    cs = list(nx.clustering(G_sim).values())
+    cr = list(nx.clustering(G_real).values())
+    if not cs or not cr:
+        return float("nan")
+    return float(rbf_mmd2(cs, cr)[0])
+
+
+def structural_baselines(G_sim, G_real, seed=42):
+    """All baselines on one layer pair: degree-MMD, IDGG (full + terms),
+    clustering-MMD, NetLSD, Portrait divergence, D-measure, control-MMD."""
+    idgg = idgg_fidelity_score(G_sim, G_real)
+    return {
+        "degree_mmd": degree_mmd(G_sim, G_real)["mmd2"],
+        "idgg": idgg["score"],
+        "idgg_degree": idgg["components"].get("degree"),
+        "idgg_clustering": idgg["components"].get("clustering"),
+        "idgg_spectrum": idgg["components"].get("spectrum"),
+        "idgg_overlap": idgg["components"].get("overlap"),
+        "clustering_mmd": clustering_mmd(G_sim, G_real),
+        "netlsd": netlsd_distance(G_sim, G_real),
+        "portrait": portrait_divergence(G_sim, G_real),
+        "dmeasure": d_measure(G_sim, G_real),
+        "control_mmd": control_mmd(G_sim, G_real, seed=seed)["mmd2"],
+    }

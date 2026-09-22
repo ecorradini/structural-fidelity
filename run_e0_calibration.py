@@ -51,14 +51,15 @@ import sfp.classical as CL
 SEED = 42
 N_NULL = 600          # >= 500 null samples per component
 N_FLOOR = 100         # real-vs-real repetitions (over seeds)
-RESULTS = os.path.join(HERE, "results", "calibration")
+RESULTS = os.path.join(HERE, "results", "calibration_v2")
 os.makedirs(RESULTS, exist_ok=True)
 
 # Single-layer functional components and which null functional reads them
 SINGLE_COMPONENTS = {
     "S1": "r_deg",     # single-layer assortativity
     "S4": "beta",      # friendship paradox
-    "S5": "lambda2",   # spectral percolation (we also store pc separately)
+    "S5": "lambda2",   # spectral sub-functional of S5
+    "S5_R": "R_targ",  # robustness sub-functional of S5 (Schneider index, targeted attack; replaces p_c)
 }
 
 
@@ -256,7 +257,7 @@ def real_vs_real_dataset(name, ds, n_rep=N_FLOOR):
     attr = ds["attr"]
     print(f"[{name}] real-vs-real floor over {n_rep} splits ...")
 
-    comp_floor = {c: [] for c in ("S1", "S1_r_a", "S4", "S5", "S5_pc", "S2", "S3")}
+    comp_floor = {c: [] for c in ("S1", "S1_r_a", "S4", "S5", "S5_R", "S5_pc", "S2", "S3")}
 
     ref_cover = M.detect_communities(G, method="greedy", seed=SEED)
 
@@ -269,6 +270,7 @@ def real_vs_real_dataset(name, ds, n_rep=N_FLOOR):
         comp_floor["S4"].append(rv["beta"]["D_phi"])
         comp_floor["S5"].append(rv["lambda2"]["D_phi"])
         comp_floor["S5_pc"].append(rv["pc"]["D_phi"])
+        comp_floor["S5_R"].append(rv["R_targ"]["D_phi"])
         if attr is not None:
             comp_floor["S1_r_a"].append(rv["r_a"]["D_phi"])
 
@@ -323,7 +325,7 @@ def classical_anchor_dataset(name, ds, cache):
     real_funcs = cache["real_funcs"]
     cfg_rows = cache["cfg_rows"]
     null_sd = {k: N.summarize(cfg_rows[k])["sd"]
-               for k in ("r_deg", "r_a", "beta", "lambda2", "pc")}
+               for k in ("r_deg", "r_a", "beta", "lambda2", "pc", "R_targ")}
 
     # fit + sample DCSBM
     model = CL.fit_dcsbm(G, method="greedy", seed=SEED)
@@ -332,7 +334,7 @@ def classical_anchor_dataset(name, ds, cache):
 
     # average over a few seeds to stabilize the classical D_phi
     n_samp = 20
-    accum = {fk: [] for fk in ("r_deg", "beta", "lambda2", "pc", "r_a")}
+    accum = {fk: [] for fk in ("r_deg", "beta", "lambda2", "pc", "r_a", "R_targ")}
     for s in range(n_samp):
         Gs = CL.sample_dcsbm(model, seed=SEED + 1 + s)
         # transfer the target attribute onto sampled nodes (same node ids)
@@ -344,7 +346,7 @@ def classical_anchor_dataset(name, ds, cache):
         for fk in accum:
             accum[fk].append(f[fk])
 
-    comp_map = {"S1": "r_deg", "S4": "beta", "S5": "lambda2", "S5_pc": "pc"}
+    comp_map = {"S1": "r_deg", "S4": "beta", "S5": "lambda2", "S5_R": "R_targ", "S5_pc": "pc"}
     if attr is not None:
         comp_map["S1_r_a"] = "r_a"
     for comp, fk in comp_map.items():
@@ -425,7 +427,7 @@ def assemble_sandwich(false_fail, real_vs_real, classical):
     real-vs-real floor as the upper interpretation anchor.
     """
     sw = {}
-    comps = ["S1", "S1_r_a", "S2", "S3", "S4", "S5", "S5_pc"]
+    comps = ["S1", "S1_r_a", "S2", "S3", "S4", "S5", "S5_R", "S5_pc"]
     for dname in false_fail:
         ff = false_fail[dname]["components"]
         rr = real_vs_real[dname]["components"]

@@ -1,0 +1,136 @@
+{
+  "aarhus": {
+    "dataset": "aarhus",
+    "target_layer": "work",
+    "n_blocks": 5,
+    "components": {
+      "S1": {
+        "functional": "r_deg",
+        "phi_classical_mean": -0.15730877536945548,
+        "phi_real": -0.21332367515632972,
+        "null_sd": 0.05638808976160534,
+        "D_phi": 0.9933817588730377,
+        "n_samples": 20
+      },
+      "S4": {
+        "functional": "beta",
+        "phi_classical_mean": 0.5287783994624184,
+        "phi_real": 0.8369270298716175,
+        "null_sd": 0.06374250309677335,
+        "D_phi": 4.834272509527439,
+        "n_samples": 20
+      },
+      "S5": {
+        "functional": "lambda2",
+        "phi_classical_mean": 0.49591906294289345,
+        "phi_real": 0.7662570283182095,
+        "null_sd": 0.15301593121399606,
+        "D_phi": 1.7667308444977707,
+        "n_samples": 20
+      },
+      "S5_R": {
+        "functional": "R_targ",
+        "phi_classical_mean": 0.19074173609244827,
+        "phi_real": 0.17737167428110726,
+        "null_sd": 0.011455321927719196,
+        "D_phi": 1.1671485005575089,
+        "n_samples": 20
+      },
+      "S5_pc": {
+        "functional": "pc",
+        "phi_classical_mean": 0.15483047089017862,
+        "phi_real": 0.10237467018469658,
+        "null_sd": 0.005948218816143379,
+        "D_phi": 8.81874092511825,
+        "n_samples": 20
+      },
+      "S2": {
+        "functional": "S2_frob_gap",
+        "phi_classical_raw_mean": 0.31148267669335294,
+        "null_sd": 0.12334262481707645,
+        "D_phi": 2.525344966148548,
+        "tau_hat": -0.45,
+        "rho_obs": 0.29963423023309615
+      },
+      "S3": {
+        "functional": "S3",
+        "phi_classical_mean": 0.44742351015804427,
+        "phi_real": 0.0,
+        "null_sd": 0.027121951350582946,
+        "D_phi": 16.496730060996423,
+        "n_samples": 20
+      }
+    }
+  },
+  "lazega": {
+    "dataset": "lazega",
+    "target_layer": "co-work",
+    "n_blocks": 3,
+    "components": {
+      "S1": {
+        "functional": "r_deg",
+        "phi_classical_mean": -0.05076408264769718,
+        "phi_real": -0.07860746897488272,
+        "null_sd": 0.03162784280114602,
+        "D_phi": 0.8803441481053725,
+        "n_samples": 20
+      },
+      "S4": {
+        "functional": "beta",
+        "phi_classical_mean": 0.1536711184199726,
+        "phi_real": 0.17833352293413202,
+        "null_sd": 0.009796455136878015,
+        "D_phi": 2.517482514804733,
+        "n_samples": 20
+      },
+      "S5": {
+        "functional": "lambda2",
+        "phi_classical_mean": 3.8645713448238865,
+        "phi_real": 5.728993142280197,
+        "null_sd": 0.5035305194504435,
+        "D_phi": 3.7026986953862364,
+        "n_samples": 20
+      },
+      "S5_R": {
+        "functional": "R_targ",
+        "phi_classical_mean": 0.41453084705415594,
+        "phi_real": 0.42352707796072203,
+        "null_sd": 0.006118548933020809,
+        "D_phi": 1.470320987058697,
+        "n_samples": 20
+      },
+      "S5_pc": {
+        "functional": "pc",
+        "phi_classical_mean": 0.059262616028952,
+        "phi_real": 0.04373230528281429,
+        "null_sd": 0.0009758326037947717,
+        "D_phi": 15.914933243410978,
+        "n_samples": 20
+      },
+      "S1_r_a": {
+        "functional": "r_a",
+        "phi_classical_mean": 0.17058843772132704,
+        "phi_real": 0.45570411095839053,
+        "null_sd": 0.035353308144041834,
+        "D_phi": 8.064752301974169,
+        "n_samples": 20
+      },
+      "S2": {
+        "functional": "S2_frob_gap",
+        "phi_classical_raw_mean": 0.7337904052280053,
+        "null_sd": 0.1104783274494845,
+        "D_phi": 6.6419398461976735,
+        "tau_hat": 0.9,
+        "rho_obs": 0.6858309293402137
+      },
+      "S3": {
+        "functional": "S3",
+        "phi_classical_mean": 0.47682437703673025,
+        "phi_real": 0.0,
+        "null_sd": 0.020104439463600195,
+        "D_phi": 23.71736739539731,
+        "n_samples": 20
+      }
+    }
+  }
+}
