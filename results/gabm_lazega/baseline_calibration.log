@@ -1,0 +1,17 @@
+<class 'networkx.utils.decorators.argmap'> compilation 20:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 24:4: FutureWarning: normalized_laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+[17:59:48] advice: null+floor done
+[17:59:52] friendship: null+floor done
+[17:59:56] co-work: null+floor done
+[18:00:00] 24 runs scored
+/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/run_e4_baseline_calibration.py:56: RuntimeWarning: Mean of empty slice
+  floor_raw = [float(np.nanmean([out["floor"][ly][k][i] for ly in E4.LAYERS])) for i in range(E4.N_FLOOR_SPLITS)]
+demographic/off|gpt-4o-mini degree_mmd:PASS(c=0.49,d=0.82) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:FAIL(c=1.00,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:PASS(c=0.55,d=0.93) dmeasure:INCO(c=0.41,d=0.00)
+demographic/on|gpt-4o-mini degree_mmd:PASS(c=0.44,d=0.98) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:FAIL(c=0.93,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:FAIL(c=0.92,d=0.03) dmeasure:INCO(c=0.39,d=0.03)
+none/off|gpt-4o-mini degree_mmd:INCO(c=0.73,d=0.02) idgg:FAIL(c=1.00,d=0.00) clustering_mmd:FAIL(c=1.00,d=0.00) netlsd:PASS(c=0.00,d=1.00) portrait:FAIL(c=0.96,d=0.00) dmeasure:FAIL(c=0.88,d=0.00)
+none/on|gpt-4o-mini degree_mmd:PASS(c=0.44,d=0.93) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:FAIL(c=1.00,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:FAIL(c=0.99,d=0.00) dmeasure:INCO(c=0.60,d=0.00)
+rich/off|gpt-4o-mini degree_mmd:PASS(c=0.44,d=0.97) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:FAIL(c=1.00,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:PASS(c=0.66,d=0.85) dmeasure:PASS(c=0.18,d=1.00)
+rich/on|gpt-4o-mini degree_mmd:INCO(c=0.67,d=0.07) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:FAIL(c=0.80,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:FAIL(c=1.00,d=0.00) dmeasure:PASS(c=0.20,d=1.00)
+aarhus_lunch max |z| over sweep: {'degree_mmd': 2.05, 'idgg': 50.4, 'clustering_mmd': 26.37, 'netlsd': 13.92, 'portrait': 17.58, 'dmeasure': 17.37}
+asnr_macaque_grooming max |z| over sweep: {'degree_mmd': 4.44, 'idgg': 13.94, 'clustering_mmd': 7.5, 'netlsd': 62.92, 'portrait': 26.69, 'dmeasure': 92.54}
+[18:00:27] done

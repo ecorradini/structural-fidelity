@@ -1,0 +1,262 @@
+{
+ "aarhus_lunch": {
+  "null_mean": {
+   "degree_mmd": -0.007405492304658716,
+   "idgg": 0.45558152408842645,
+   "clustering_mmd": 0.8957681783475084,
+   "netlsd": 16.077069743883666,
+   "portrait": 0.5319736742700109,
+   "dmeasure": 0.2164589114697397
+  },
+  "null_sd": {
+   "degree_mmd": 0.002743183983099436,
+   "idgg": 0.009241913288744142,
+   "clustering_mmd": 0.034478332940817306,
+   "netlsd": 1.155291858266432,
+   "portrait": 0.030253048127880943,
+   "dmeasure": 0.012463683676533477
+  },
+  "steps": [
+   {
+    "step": "dis_2",
+    "r_deg": -0.7828358847604044,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -1.3516374845951007,
+    "clustering_mmd_nullsd": -0.9141232658173375,
+    "netlsd_nullsd": 1.8363957356125677,
+    "portrait_nullsd": -4.307085440671183,
+    "dmeasure_nullsd": -3.9453572602732825
+   },
+   {
+    "step": "dis_1",
+    "r_deg": -0.6686760937743843,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": 0.047118534685421785,
+    "clustering_mmd_nullsd": 1.030580106762901,
+    "netlsd_nullsd": 2.1932014645305915,
+    "portrait_nullsd": 1.7456021713214622,
+    "dmeasure_nullsd": 2.3050871159972215
+   },
+   {
+    "step": "dis_0.5",
+    "r_deg": -0.40878039940195465,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -3.8144385493680453,
+    "clustering_mmd_nullsd": 1.0991391178810297,
+    "netlsd_nullsd": 1.7926327605931895,
+    "portrait_nullsd": 1.746260663262459,
+    "dmeasure_nullsd": 1.9783267955957422
+   },
+   {
+    "step": "dis_0.25",
+    "r_deg": -0.2747033682864578,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -16.11943098995065,
+    "clustering_mmd_nullsd": -6.174431063939144,
+    "netlsd_nullsd": -0.44675795353611836,
+    "portrait_nullsd": -0.6839113085548908,
+    "dmeasure_nullsd": -1.0863639729134578
+   },
+   {
+    "step": "dis_0.1",
+    "r_deg": -0.14208369620482575,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -34.841523972861175,
+    "clustering_mmd_nullsd": -18.435128473607037,
+    "netlsd_nullsd": -3.854780203901766,
+    "portrait_nullsd": -4.414165393559606,
+    "dmeasure_nullsd": -5.676298886725308
+   },
+   {
+    "step": "original",
+    "r_deg": 0.00462377987082561,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -50.403650426541496,
+    "clustering_mmd_nullsd": -26.37462464464547,
+    "netlsd_nullsd": -13.91602444771665,
+    "portrait_nullsd": -17.584134729873668,
+    "dmeasure_nullsd": -17.36716985824077
+   },
+   {
+    "step": "asr_0.1",
+    "r_deg": 0.11975514354608892,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -31.486822557202757,
+    "clustering_mmd_nullsd": -15.235529826454068,
+    "netlsd_nullsd": -3.6617078552844062,
+    "portrait_nullsd": -4.278045186758413,
+    "dmeasure_nullsd": -4.86165377970743
+   },
+   {
+    "step": "asr_0.25",
+    "r_deg": 0.26646261962174117,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -15.49162872012153,
+    "clustering_mmd_nullsd": -5.254342117835191,
+    "netlsd_nullsd": -1.876996244282951,
+    "portrait_nullsd": -3.391653953125107,
+    "dmeasure_nullsd": -4.0885884722872134
+   },
+   {
+    "step": "asr_0.5",
+    "r_deg": 0.49138169718143254,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -9.34247445289481,
+    "clustering_mmd_nullsd": -4.423250785081703,
+    "netlsd_nullsd": -2.256465144110065,
+    "portrait_nullsd": -3.406171009286076,
+    "dmeasure_nullsd": -3.9857478441998024
+   },
+   {
+    "step": "asr_1",
+    "r_deg": 0.6074846335459397,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -11.139733099491785,
+    "clustering_mmd_nullsd": -9.69357793629044,
+    "netlsd_nullsd": -5.959779520942355,
+    "portrait_nullsd": -7.991947124574569,
+    "dmeasure_nullsd": -10.712813128304319
+   },
+   {
+    "step": "asr_2",
+    "r_deg": 0.6482906864941335,
+    "degree_mmd_nullsd": -2.0519525488478805,
+    "idgg_nullsd": -15.93238565611933,
+    "clustering_mmd_nullsd": -14.984597434955226,
+    "netlsd_nullsd": -10.427748014370286,
+    "portrait_nullsd": -6.528253286990856,
+    "dmeasure_nullsd": -8.194854236564215
+   }
+  ]
+ },
+ "asnr_macaque_grooming": {
+  "null_mean": {
+   "degree_mmd": 0.015183118559190176,
+   "idgg": 0.12082256284102616,
+   "clustering_mmd": 0.4392203426335309,
+   "netlsd": 0.7363951722979292,
+   "portrait": 0.1585675153558687,
+   "dmeasure": 0.01483584107387521
+  },
+  "null_sd": {
+   "degree_mmd": 0.005569523966256596,
+   "idgg": 0.016492646697995984,
+   "clustering_mmd": 0.05992982295601201,
+   "netlsd": 0.14372677791777427,
+   "portrait": 0.021693944078373998,
+   "dmeasure": 0.0027270283343124114
+  },
+  "steps": [
+   {
+    "step": "dis_2",
+    "r_deg": -0.9234196702423375,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": 13.421297823200497,
+    "clustering_mmd_nullsd": 1.3780736111140763,
+    "netlsd_nullsd": 5.2635410725088425,
+    "portrait_nullsd": 17.947353148987503,
+    "dmeasure_nullsd": 52.486290983774964
+   },
+   {
+    "step": "dis_1",
+    "r_deg": -0.7401850878609122,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": 11.062856920336314,
+    "clustering_mmd_nullsd": -0.8380447858027182,
+    "netlsd_nullsd": 5.467326717563868,
+    "portrait_nullsd": 4.246943862583657,
+    "dmeasure_nullsd": -0.5075507072911006
+   },
+   {
+    "step": "dis_0.5",
+    "r_deg": -0.507178461011796,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": 8.218522132227399,
+    "clustering_mmd_nullsd": -2.288579793985391,
+    "netlsd_nullsd": 3.6469772964682905,
+    "portrait_nullsd": 5.927222960333066,
+    "dmeasure_nullsd": 17.85291637460237
+   },
+   {
+    "step": "dis_0.25",
+    "r_deg": -0.26637621274003,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": 2.8458258868513715,
+    "clustering_mmd_nullsd": -4.782634705558109,
+    "netlsd_nullsd": 0.7922762746910181,
+    "portrait_nullsd": 1.4432854073163621,
+    "dmeasure_nullsd": 10.859982118116926
+   },
+   {
+    "step": "dis_0.1",
+    "r_deg": -0.12987787994535763,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": -1.654095603541359,
+    "clustering_mmd_nullsd": -5.757387949914727,
+    "netlsd_nullsd": -1.1005636699486234,
+    "portrait_nullsd": 1.1069845227934394,
+    "dmeasure_nullsd": 7.764547484558923
+   },
+   {
+    "step": "original",
+    "r_deg": 0.004446673798768227,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": -7.7832772077292285,
+    "clustering_mmd_nullsd": -7.502951477267496,
+    "netlsd_nullsd": -5.123576712470511,
+    "portrait_nullsd": -7.309298612691622,
+    "dmeasure_nullsd": -5.440295902761823
+   },
+   {
+    "step": "asr_0.1",
+    "r_deg": 0.13858383279715683,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": -1.8434170113628088,
+    "clustering_mmd_nullsd": -6.033161216354382,
+    "netlsd_nullsd": -3.8704023112395234,
+    "portrait_nullsd": -2.7412717687997494,
+    "dmeasure_nullsd": -2.396138425033656
+   },
+   {
+    "step": "asr_0.25",
+    "r_deg": 0.340970158192881,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": 2.0814535396890537,
+    "clustering_mmd_nullsd": -5.648239985638603,
+    "netlsd_nullsd": -2.334322954814863,
+    "portrait_nullsd": -2.670648729850371,
+    "dmeasure_nullsd": -3.9368614449814197
+   },
+   {
+    "step": "asr_0.5",
+    "r_deg": 0.5966515492761492,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": 6.580700527252716,
+    "clustering_mmd_nullsd": -4.144693414100357,
+    "netlsd_nullsd": 6.226925664606956,
+    "portrait_nullsd": 3.7727646285517973,
+    "dmeasure_nullsd": 15.178985540248922
+   },
+   {
+    "step": "asr_1",
+    "r_deg": 0.7741143734888813,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": 6.950764571911691,
+    "clustering_mmd_nullsd": -5.2079530643794545,
+    "netlsd_nullsd": 27.956685434505687,
+    "portrait_nullsd": 23.06023480245012,
+    "dmeasure_nullsd": 59.29881145079992
+   },
+   {
+    "step": "asr_2",
+    "r_deg": 0.821412807312845,
+    "degree_mmd_nullsd": -4.444405810155387,
+    "idgg_nullsd": 13.941451177038312,
+    "clustering_mmd_nullsd": 2.551437017163895,
+    "netlsd_nullsd": 62.923952259320295,
+    "portrait_nullsd": 26.692716934323446,
+    "dmeasure_nullsd": 92.53973352940488
+   }
+  ]
+ }
+}

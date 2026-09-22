@@ -33,3 +33,10 @@
 [14:49:55] demographic_off_s44_gpt-4.1: S1=3.48 S3=0.724 tokens_total=214048
 [14:49:55] == run_e4_lazega phase=analysis dry_run=False results=/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/results/gabm_lazega ==
 [14:49:55] analysis: 24 runs, 6 main cells; verdicts.json written
+[17:45:26] == run_e4_lazega phase=analysis dry_run=False results=/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/results/gabm_lazega ==
+[17:45:26] analysis: 24 runs, 6 main cells; verdicts.json written
+[17:58:14] == run_e4_lazega phase=target dry_run=False results=/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/results/gabm_lazega ==
+[17:58:14] building target, nulls, thresholds
+[17:58:28] sandwich anchors + floor bootstrap
+[17:58:49] == run_e4_lazega phase=analysis dry_run=False results=/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/results/gabm_lazega ==
+[17:58:49] analysis: 24 runs, 6 main cells; verdicts.json written

@@ -215,6 +215,8 @@ def anchors(real_layers, nodes, T, ref_covers, null_rows):
     summ = {}
     for key in ("null_floor", "classical"):
         summ[key] = {c: float(np.nanmean([p["S"][c] for p in out[key]])) for c in COMPONENTS}
+        summ[key + "_raw"] = {c: [float(p["S"][c]) for p in out[key]] for c in COMPONENTS}
+        summ[key + "_per_layer_raw"] = {ly: {c: [float(p["per_layer"][ly][c]) for p in out[key]] for c in ("S1", "S3", "S4", "S5")} for ly in LAYERS}
     fl = {c: [r["S"][c] for r in out["floor_splits"]] for c in COMPONENTS}
     summ["floor"] = {c: {"median": float(np.nanmedian(v)), "q05": float(np.nanpercentile(v, 5)),
                          "q95": float(np.nanpercentile(v, 95)), "raw": [float(x) for x in v]} for c, v in fl.items()}
@@ -300,15 +302,84 @@ def load_runs():
     return runs
 
 
-def verdicts(values_by_seed, floor_raw):
-    """Seed-propagated FAIL-confidence: fraction of (seed, split) pairs with value > floor."""
+def irwin_hall_mean_quantile(s, q):
+    """Quantile q of the mean of s i.i.d. Uniform(0,1) variables (Irwin-Hall / s)."""
+    from math import comb, factorial, floor
+    from scipy.optimize import brentq
+    def cdf_sum(x):
+        if x <= 0: return 0.0
+        if x >= s: return 1.0
+        return sum((-1) ** k * comb(s, k) * (x - k) ** s for k in range(int(floor(x)) + 1)) / factorial(s)
+    return brentq(lambda m: cdf_sum(m * s) - q, 0.0, 1.0)
+
+
+def verdicts(values_by_seed, floor_raw, null_raw=None):
+    """Decision rule (revised 2026-09-22 after the methodology review).
+
+    Under the hypothesis H0 that a simulator run is exchangeable with a
+    real-vs-real floor draw, each per-seed FAIL confidence
+    c_r = P_b(v_r > f_b) is approximately Uniform(0,1), so the mean over s
+    seeds, c_bar, follows the Irwin-Hall/s law. We reject H0 in the direction
+    "worse than measurement noise" at size 0.05 when c_bar >= u95(s), the 0.95
+    quantile of that law (0.777 for s = 3):
+      FAIL         : c_bar >= u95(s)
+      PASS         : c_bar <  u95(s) and no single seed has c_r >= 0.95
+                     (consistent with a real sample; flagged "below_noise"
+                     when c_bar <= u05(s), i.e. closer than two real halves)
+      INCONCLUSIVE : c_bar <  u95(s) but at least one seed has c_r >= 0.95
+                     (seed disagreement)
+    """
     fl = np.array([x for x in floor_raw if np.isfinite(x)])
     vals = np.array([v for v in values_by_seed if np.isfinite(v)])
     if len(fl) == 0 or len(vals) == 0:
         return {"c": float("nan"), "verdict": "n/a"}
-    c = float(np.mean([(v > fl).mean() for v in vals]))
-    return {"c": c, "verdict": "FAIL" if c >= 0.95 else ("PASS" if c <= 0.05 else "INCONCLUSIVE"),
-            "c_per_seed": [float((v > fl).mean()) for v in vals]}
+    c_r = [float((v > fl).mean()) for v in vals]
+    s_ = len(c_r); cbar = float(np.mean(c_r))
+    u95 = irwin_hall_mean_quantile(s_, 0.95); u05 = irwin_hall_mean_quantile(s_, 0.05)
+    # null-beating condition: d_r = P(v_r < null draw), "better than degree-preserving randomness"
+    d_r = None; dbar = float("nan"); beats_null = None
+    if null_raw is not None:
+        nl = np.array([x for x in null_raw if np.isfinite(x)])
+        if len(nl) > 0:
+            d_r = [float((v < nl).mean()) for v in vals]; dbar = float(np.mean(d_r)); beats_null = bool(dbar >= u95)
+    if cbar >= u95:
+        verdict = "FAIL"                       # worse than measurement noise
+    elif max(c_r) >= 0.95:
+        verdict = "INCONCLUSIVE"               # seed disagreement
+    elif beats_null is False:
+        verdict = "INCONCLUSIVE"               # within the floor but not distinguishable from the null: no resolution on this axis
+    else:
+        verdict = "PASS"
+    return {"c": cbar, "c_per_seed": c_r, "n_seeds": s_, "u95": float(u95), "u05": float(u05),
+            "d_null": dbar, "d_per_seed": d_r, "beats_null": beats_null,
+            "verdict": verdict, "below_noise": bool(cbar <= u05),
+            "verdict_floor_only": "FAIL" if cbar >= u95 else ("INCONCLUSIVE" if max(c_r) >= 0.95 else "PASS"),
+            "verdict_old_rule": "FAIL" if cbar >= 0.95 else ("PASS" if cbar <= 0.05 else "INCONCLUSIVE")}
+
+
+def two_way_anova(cells_vals):
+    """Balanced two-way ANOVA (persona richness x recommender, seeds as replicates).
+    cells_vals: {(richness, rec): [values]}. Returns F and p for A, B, AxB."""
+    from scipy import stats as st
+    A = sorted({k[0] for k in cells_vals}, key=lambda x: ["none", "demographic", "rich"].index(x))
+    Bv = sorted({k[1] for k in cells_vals})
+    n = min(len(v) for v in cells_vals.values())
+    Y = np.array([[cells_vals[(a, b)][:n] for b in Bv] for a in A], dtype=float)   # a x b x n
+    if not np.all(np.isfinite(Y)):
+        return {"note": "non-finite values"}
+    gm = Y.mean(); a, b = len(A), len(Bv)
+    ss_a = b * n * ((Y.mean(axis=(1, 2)) - gm) ** 2).sum()
+    ss_b = a * n * ((Y.mean(axis=(0, 2)) - gm) ** 2).sum()
+    cell = Y.mean(axis=2)
+    ss_ab = n * ((cell - Y.mean(axis=(1, 2))[:, None] - Y.mean(axis=(0, 2))[None, :] + gm) ** 2).sum()
+    ss_e = ((Y - cell[:, :, None]) ** 2).sum()
+    df_a, df_b, df_ab, df_e = a - 1, b - 1, (a - 1) * (b - 1), a * b * (n - 1)
+    out = {}
+    for name, ss, df in (("richness", ss_a, df_a), ("recommender", ss_b, df_b), ("interaction", ss_ab, df_ab)):
+        F = (ss / df) / (ss_e / df_e) if ss_e > 0 else float("inf")
+        out[name] = {"F": float(F), "p": float(1 - st.f.cdf(F, df, df_e)), "df": [df, df_e],
+                     "eta2_partial": float(ss / (ss + ss_e)) if (ss + ss_e) > 0 else float("nan")}
+    return out
 
 
 def phase_analysis():
@@ -338,13 +409,27 @@ def phase_analysis():
         cells.setdefault(r["cell"], []).append(r)
     V = {"floor": {c: {k: sand["floor"][c][k] for k in ("median", "q05", "q95")} for c in COMPONENTS},
          "null_floor": sand["null_floor"], "classical": sand["classical"], "cells": {}}
+    nraw = sand.get("null_floor_raw", {})
     for cell, rs in cells.items():
         V["cells"][cell] = {}
         for c in COMPONENTS:
             vals = [r["profile"]["S"][c] for r in rs]
-            v = verdicts(vals, sand["floor"][c]["raw"])
+            v = verdicts(vals, sand["floor"][c]["raw"], nraw.get(c))
             v.update({"mean": float(np.nanmean(vals)), "values": vals})
             V["cells"][cell][c] = v
+        # per-layer verdicts (S1, S3, S4, S5), floor and null per layer
+        V["cells"][cell]["per_layer"] = {}
+        for ly in LAYERS:
+            V["cells"][cell]["per_layer"][ly] = {}
+            for c in ("S1", "S3", "S4", "S5"):
+                vals = [r["profile"]["per_layer"][ly][c] for r in rs]
+                v = verdicts(vals, sand["floor_per_layer"][ly][c], sand.get("null_floor_per_layer_raw", {}).get(ly, {}).get(c))
+                v.update({"mean": float(np.nanmean(vals))}); V["cells"][cell]["per_layer"][ly][c] = v
+    # the anchors judged by the same rule (each draw as a "seed")
+    V["anchor_verdicts"] = {}
+    for key in ("null_floor_raw", "classical_raw"):
+        if key in sand:
+            V["anchor_verdicts"][key.replace("_raw", "")] = {c: verdicts(sand[key][c][:3], sand["floor"][c]["raw"], nraw.get(c)) | {"c_all_draws": float(np.mean([(x > np.array(sand["floor"][c]["raw"])).mean() for x in sand[key][c]]))} for c in COMPONENTS}
     # model-size
     ms = {}
     for r in runs:
@@ -352,7 +437,7 @@ def phase_analysis():
             ms.setdefault(r["model"], []).append(r)
     V["model_size"] = {m: {c: {"mean": float(np.nanmean([r["profile"]["S"][c] for r in rs])),
                               "values": [r["profile"]["S"][c] for r in rs],
-                              **verdicts([r["profile"]["S"][c] for r in rs], sand["floor"][c]["raw"])} for c in COMPONENTS}
+                              **verdicts([r["profile"]["S"][c] for r in rs], sand["floor"][c]["raw"], nraw.get(c))} for c in COMPONENTS}
                        for m, rs in ms.items()}
     # ablations (seed-level): persona richness -> S1 (proper), recommender -> S3 (proper)
     def spearman(xs, ys):
@@ -377,6 +462,14 @@ def phase_analysis():
             tt = stats.ttest_rel(on, off); wl = stats.wilcoxon(on, off) if np.any(on != off) else None
             V["ablations"][f"recommender_vs_{c}"] = {"n_pairs": len(pairs), "mean_off": float(off.mean()), "mean_on": float(on.mean()),
                                                      "paired_t_p": float(tt.pvalue), "wilcoxon_p": float(wl.pvalue) if wl else float("nan")}
+    # two-way ANOVA per component (richness x recommender, seeds as replicates)
+    V["anova"] = {}
+    for c in COMPONENTS:
+        cv = {}
+        for r in main:
+            cv.setdefault((r["richness"], r["recommender"]), []).append(r["profile"]["S"][c])
+        if len(cv) == 6:
+            V["anova"][c] = two_way_anova(cv)
     # concordance of baselines with each SFP component over the 6 cell means
     if len(cells) >= 3:
         cell_names = list(cells.keys())
@@ -391,6 +484,11 @@ def phase_analysis():
                 if m.sum() >= 3 and np.std(bv[m]) > 0 and np.std(sfp[m]) > 0:
                     tau, p = stats.kendalltau(bv[m], sfp[m])
                     V["concordance"][c][bk] = {"tau": float(tau), "p": float(p)}
+        n_tests = sum(len(d) for d in V["concordance"].values())
+        sig = [(c, bk, d[bk]["tau"], d[bk]["p"]) for c, d in V["concordance"].items() for bk in d if d[bk]["p"] < 0.05]
+        V["concordance_summary"] = {"n_tests": n_tests, "bonferroni_alpha": 0.05 / max(n_tests, 1),
+                                    "significant_at_0.05": [{"component": c, "baseline": bk, "tau": t, "p": p} for c, bk, t, p in sig],
+                                    "significant_after_bonferroni": [{"component": c, "baseline": bk, "tau": t, "p": p} for c, bk, t, p in sig if p < 0.05 / max(n_tests, 1)]}
     jdump(V, "verdicts.json")
     log(f"analysis: {len(runs)} runs, {len(cells)} main cells; verdicts.json written")
     return V

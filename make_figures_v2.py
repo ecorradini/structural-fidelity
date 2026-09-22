@@ -55,8 +55,13 @@ def fig_sandwich():
         ax.boxplot(raw, positions=[2], widths=0.5, showfliers=False, medianprops={"color": CLR[c]})
         ax.scatter([0], [S["null_floor"][c]], marker="s", color="black", zorder=3)
         ax.scatter([1], [S["classical"][c]], marker="^", color="black", zorder=3)
-        ax.set_xticks([0, 1, 2]); ax.set_xticklabels(["null", "DCSBM", "real-vs-real"], rotation=35, ha="right")
-        ax.set_title(f"${c[0]}_{c[1]}$", fontsize=8); ax.set_xlim(-0.6, 2.6)
+        try:
+            rn = json.load(open(os.path.join(RES, "gabm_lazega", "controls.json")))["random_nominator"]["mean"][c]
+            ax.scatter([3], [rn], marker="D", color="#d62728", zorder=3)
+            ax.set_xticks([0, 1, 2, 3]); ax.set_xticklabels(["null", "DCSBM", "real-vs-real", "random nom."], rotation=35, ha="right"); ax.set_xlim(-0.6, 3.6)
+        except Exception:
+            ax.set_xticks([0, 1, 2]); ax.set_xticklabels(["null", "DCSBM", "real-vs-real"], rotation=35, ha="right"); ax.set_xlim(-0.6, 2.6)
+        ax.set_title(f"${c[0]}_{c[1]}$", fontsize=8)
     axes[0].set_ylabel("component value"); save(fig, "sandwich.pdf")
 
 
@@ -120,6 +125,11 @@ def fig_threetier():
 def _floor_band(ax, V, c, x0, x1):
     f = V["floor"][c]; ax.axhspan(f["q05"], f["q95"], color="#cccccc", alpha=0.5, lw=0); ax.axhline(f["median"], color="black", lw=0.8)
     ax.axhline(V["null_floor"][c], color="black", lw=0.8, ls=":"); ax.axhline(V["classical"][c], color="black", lw=0.8, ls="--")
+    try:
+        Cc = json.load(open(os.path.join(RES, "gabm_lazega", "controls.json")))["random_nominator"]["mean"][c]
+        ax.axhline(Cc, color="#d62728", lw=0.8, ls=(0, (1, 1)))
+    except Exception:
+        pass
 
 
 def fig_gabm_profiles(resdir="gabm_lazega"):
@@ -137,9 +147,9 @@ def fig_gabm_profiles(resdir="gabm_lazega"):
     axes[0].set_ylabel("component value (per seed)")
     from matplotlib.lines import Line2D
     fig.legend(handles=[Line2D([], [], color="black", lw=0.8, label="real-vs-real floor, median"), Line2D([], [], color="#cccccc", lw=6, alpha=0.5, label="floor, 90% band"),
-                        Line2D([], [], color="black", lw=0.8, ls=":", label="null floor"), Line2D([], [], color="black", lw=0.8, ls="--", label="DCSBM reference"),
+                        Line2D([], [], color="black", lw=0.8, ls=":", label="null floor"), Line2D([], [], color="black", lw=0.8, ls="--", label="DCSBM reference"), Line2D([], [], color="#d62728", lw=0.8, ls=(0, (1, 1)), label="random nominator"),
                         Line2D([], [], marker="X", color="grey", ls="", label="FAIL"), Line2D([], [], marker="s", color="grey", ls="", label="inconclusive"), Line2D([], [], marker="o", color="grey", ls="", label="PASS")],
-               frameon=False, fontsize=6.5, loc="lower center", ncol=7, bbox_to_anchor=(0.5, -0.12))
+               frameon=False, fontsize=6.5, loc="lower center", ncol=8, bbox_to_anchor=(0.5, -0.12))
     save(fig, "gabm_profiles.pdf")
 
 
