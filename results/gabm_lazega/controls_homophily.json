@@ -1,0 +1,802 @@
+{
+ "runs": [
+  {
+   "cell": "demographic/off",
+   "richness": "demographic",
+   "recommender": false,
+   "seed": 42,
+   "S": {
+    "S1": 4.424776566044616,
+    "S3": 0.7770042591227314,
+    "S4": 12.012500368897816,
+    "S5": 11.3434279002811,
+    "S2": 3.343020567410676
+   },
+   "friendship_r_a": {
+    "status": 0.26391671551985135,
+    "gender": 0.6459620352690103,
+    "office": 0.563869825105158,
+    "practice": 0.04236111111111114,
+    "law_school": 0.006453734943361559
+   },
+   "edges": {
+    "advice": 693,
+    "friendship": 394,
+    "co-work": 709
+   }
+  },
+  {
+   "cell": "demographic/off",
+   "richness": "demographic",
+   "recommender": false,
+   "seed": 43,
+   "S": {
+    "S1": 4.710116614103025,
+    "S3": 0.7431224611458157,
+    "S4": 12.082110451811408,
+    "S5": 11.811623100140535,
+    "S2": 3.6385134480624717
+   },
+   "friendship_r_a": {
+    "status": 0.1730769230769231,
+    "gender": 0.662571337983513,
+    "office": 0.5069675998741742,
+    "practice": -0.07512066449657659,
+    "law_school": -0.037420320122188794
+   },
+   "edges": {
+    "advice": 693,
+    "friendship": 387,
+    "co-work": 704
+   }
+  },
+  {
+   "cell": "demographic/off",
+   "richness": "demographic",
+   "recommender": false,
+   "seed": 44,
+   "S": {
+    "S1": 4.2189079020551565,
+    "S3": 0.8678995992159981,
+    "S4": 11.846404993908925,
+    "S5": 11.657062607828877,
+    "S2": 3.2127990310978216
+   },
+   "friendship_r_a": {
+    "status": 0.3030821120417246,
+    "gender": 0.6355026409378924,
+    "office": 0.5143237419191281,
+    "practice": 0.016316542275910003,
+    "law_school": 0.004827101533284502
+   },
+   "edges": {
+    "advice": 697,
+    "friendship": 388,
+    "co-work": 700
+   }
+  },
+  {
+   "cell": "demographic/on",
+   "richness": "demographic",
+   "recommender": true,
+   "seed": 42,
+   "S": {
+    "S1": 3.7973263696362802,
+    "S3": 0.8374368993292677,
+    "S4": 7.597294217607565,
+    "S5": 10.957745985394126,
+    "S2": 2.925406595445025
+   },
+   "friendship_r_a": {
+    "status": 0.30215784095690335,
+    "gender": 0.6286285485805677,
+    "office": 0.5405901839211379,
+    "practice": -0.031143413150681164,
+    "law_school": -0.04801037386535844
+   },
+   "edges": {
+    "advice": 696,
+    "friendship": 387,
+    "co-work": 705
+   }
+  },
+  {
+   "cell": "demographic/on",
+   "richness": "demographic",
+   "recommender": true,
+   "seed": 43,
+   "S": {
+    "S1": 4.074532756771958,
+    "S3": 0.8309383325241498,
+    "S4": 9.118706926056987,
+    "S5": 11.455870050731193,
+    "S2": 3.244127105009163
+   },
+   "friendship_r_a": {
+    "status": 0.28624505506254694,
+    "gender": 0.5903094462540717,
+    "office": 0.555476727392505,
+    "practice": -0.03317771553065668,
+    "law_school": 0.000904097705264032
+   },
+   "edges": {
+    "advice": 694,
+    "friendship": 387,
+    "co-work": 700
+   }
+  },
+  {
+   "cell": "demographic/on",
+   "richness": "demographic",
+   "recommender": true,
+   "seed": 44,
+   "S": {
+    "S1": 3.881501999881241,
+    "S3": 0.7828193106979443,
+    "S4": 9.468666299173456,
+    "S5": 10.82850349429497,
+    "S2": 2.9516394690581897
+   },
+   "friendship_r_a": {
+    "status": 0.27177572059751726,
+    "gender": 0.625195530155095,
+    "office": 0.574716912549091,
+    "practice": -0.06407672103109155,
+    "law_school": 0.07815039149061903
+   },
+   "edges": {
+    "advice": 696,
+    "friendship": 390,
+    "co-work": 689
+   }
+  },
+  {
+   "cell": "rich/off",
+   "richness": "rich",
+   "recommender": false,
+   "seed": 42,
+   "S": {
+    "S1": 4.880971607316094,
+    "S3": 0.8746879369532502,
+    "S4": 12.744454148959411,
+    "S5": 8.758452990744638,
+    "S2": 4.093693862299872
+   },
+   "friendship_r_a": {
+    "status": 0.6596331753860039,
+    "gender": 0.5127966212391691,
+    "office": 0.2690110467767994,
+    "practice": 0.41294674317930125,
+    "law_school": 0.3729021859574897
+   },
+   "edges": {
+    "advice": 690,
+    "friendship": 394,
+    "co-work": 704
+   }
+  },
+  {
+   "cell": "rich/off",
+   "richness": "rich",
+   "recommender": false,
+   "seed": 43,
+   "S": {
+    "S1": 5.013945854942829,
+    "S3": 0.8419067288290222,
+    "S4": 12.229505856529828,
+    "S5": 7.598336510418156,
+    "S2": 4.212936721380112
+   },
+   "friendship_r_a": {
+    "status": 0.719371318863688,
+    "gender": 0.5124929338609384,
+    "office": 0.3322564539340363,
+    "practice": 0.4039146027196329,
+    "law_school": 0.3492583219183315
+   },
+   "edges": {
+    "advice": 686,
+    "friendship": 392,
+    "co-work": 707
+   }
+  },
+  {
+   "cell": "rich/off",
+   "richness": "rich",
+   "recommender": false,
+   "seed": 44,
+   "S": {
+    "S1": 4.928437425073626,
+    "S3": 0.8786907300940285,
+    "S4": 12.89430281901091,
+    "S5": 8.677810444228141,
+    "S2": 4.639145882505811
+   },
+   "friendship_r_a": {
+    "status": 0.6584669861796579,
+    "gender": 0.42247311827956974,
+    "office": 0.30870712401055406,
+    "practice": 0.37884078919817105,
+    "law_school": 0.32350080211861165
+   },
+   "edges": {
+    "advice": 693,
+    "friendship": 393,
+    "co-work": 697
+   }
+  },
+  {
+   "cell": "rich/on",
+   "richness": "rich",
+   "recommender": true,
+   "seed": 42,
+   "S": {
+    "S1": 4.850577153387459,
+    "S3": 0.8682825232885882,
+    "S4": 9.685818672969699,
+    "S5": 7.197694517497446,
+    "S2": 2.0466816672976664
+   },
+   "friendship_r_a": {
+    "status": 0.6727794443719839,
+    "gender": 0.4871411483253587,
+    "office": 0.3588057805304112,
+    "practice": 0.34148689898182855,
+    "law_school": 0.3667430365406987
+   },
+   "edges": {
+    "advice": 689,
+    "friendship": 392,
+    "co-work": 700
+   }
+  },
+  {
+   "cell": "rich/on",
+   "richness": "rich",
+   "recommender": true,
+   "seed": 43,
+   "S": {
+    "S1": 5.187770444326387,
+    "S3": 0.8592860575034881,
+    "S4": 10.671195168184115,
+    "S5": 7.396710624811106,
+    "S2": 2.1117891741529298
+   },
+   "friendship_r_a": {
+    "status": 0.7093451660615838,
+    "gender": 0.4355599867065471,
+    "office": 0.29486889327168664,
+    "practice": 0.4234747076229393,
+    "law_school": 0.3438370610548849
+   },
+   "edges": {
+    "advice": 692,
+    "friendship": 386,
+    "co-work": 688
+   }
+  },
+  {
+   "cell": "rich/on",
+   "richness": "rich",
+   "recommender": true,
+   "seed": 44,
+   "S": {
+    "S1": 4.778481554569271,
+    "S3": 0.8881049342906091,
+    "S4": 10.917737917055854,
+    "S5": 7.482819743018493,
+    "S2": 2.4580383290415413
+   },
+   "friendship_r_a": {
+    "status": 0.6665403561955285,
+    "gender": 0.4470597622277188,
+    "office": 0.2376670697168641,
+    "practice": 0.41430020283975644,
+    "law_school": 0.3064974145969314
+   },
+   "edges": {
+    "advice": 692,
+    "friendship": 385,
+    "co-work": 703
+   }
+  }
+ ],
+ "by_cell": {
+  "demographic/off": {
+   "S1": {
+    "mean": 4.451267027400932,
+    "c": 0.9866666666666667,
+    "c_per_seed": [
+     0.9866666666666667,
+     0.9933333333333333,
+     0.98
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.5,
+    "d_per_seed": [
+     0.6,
+     0.1,
+     0.8
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S2": {
+    "mean": 3.3981110155236567,
+    "c": 0.6511111111111111,
+    "c_per_seed": [
+     0.6533333333333333,
+     0.7066666666666667,
+     0.5933333333333334
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 1.0,
+    "d_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "beats_null": true,
+    "verdict": "PASS",
+    "below_noise": false,
+    "verdict_floor_only": "PASS",
+    "verdict_old_rule": "INCONCLUSIVE"
+   },
+   "S3": {
+    "mean": 0.7960087731615152,
+    "c": 1.0,
+    "c_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 1.0,
+    "d_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "beats_null": true,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S4": {
+    "mean": 11.980338604872715,
+    "c": 0.9933333333333333,
+    "c_per_seed": [
+     0.9933333333333333,
+     0.9933333333333333,
+     0.9933333333333333
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.0,
+    "d_per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S5": {
+    "mean": 11.604037869416837,
+    "c": 1.0,
+    "c_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.0,
+    "d_per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "friendship_r_a": {
+    "status": 0.24669191687949965,
+    "gender": 0.6480120047301385,
+    "office": 0.5283870556328201,
+    "practice": -0.005481003703185148,
+    "law_school": -0.008713161215180912
+   }
+  },
+  "demographic/on": {
+   "S1": {
+    "mean": 3.9177870420964926,
+    "c": 0.9488888888888889,
+    "c_per_seed": [
+     0.94,
+     0.9666666666666667,
+     0.94
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.9499999999999998,
+    "d_per_seed": [
+     1.0,
+     0.9,
+     0.95
+    ],
+    "beats_null": true,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "INCONCLUSIVE"
+   },
+   "S2": {
+    "mean": 3.040391056504126,
+    "c": 0.5599999999999999,
+    "c_per_seed": [
+     0.5266666666666666,
+     0.6266666666666667,
+     0.5266666666666666
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 1.0,
+    "d_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "beats_null": true,
+    "verdict": "PASS",
+    "below_noise": false,
+    "verdict_floor_only": "PASS",
+    "verdict_old_rule": "INCONCLUSIVE"
+   },
+   "S3": {
+    "mean": 0.8170648475171206,
+    "c": 1.0,
+    "c_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 1.0,
+    "d_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "beats_null": true,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S4": {
+    "mean": 8.728222480946004,
+    "c": 0.9088888888888889,
+    "c_per_seed": [
+     0.8333333333333334,
+     0.9466666666666667,
+     0.9466666666666667
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.0,
+    "d_per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "INCONCLUSIVE"
+   },
+   "S5": {
+    "mean": 11.080706510140097,
+    "c": 1.0,
+    "c_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.0,
+    "d_per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "friendship_r_a": {
+    "status": 0.2867262055389892,
+    "gender": 0.6147111749965782,
+    "office": 0.5569279412875779,
+    "practice": -0.04279928323747647,
+    "law_school": 0.010348038443508208
+   }
+  },
+  "rich/off": {
+   "S1": {
+    "mean": 4.941118295777517,
+    "c": 1.0,
+    "c_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.03333333333333333,
+    "d_per_seed": [
+     0.05,
+     0.0,
+     0.05
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S2": {
+    "mean": 4.3152588220619315,
+    "c": 0.8377777777777778,
+    "c_per_seed": [
+     0.8133333333333334,
+     0.8266666666666667,
+     0.8733333333333333
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.6333333333333333,
+    "d_per_seed": [
+     1.0,
+     0.9,
+     0.0
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "INCONCLUSIVE"
+   },
+   "S3": {
+    "mean": 0.8650951319587671,
+    "c": 1.0,
+    "c_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 1.0,
+    "d_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "beats_null": true,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S4": {
+    "mean": 12.622754274833383,
+    "c": 1.0,
+    "c_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.0,
+    "d_per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S5": {
+    "mean": 8.344866648463645,
+    "c": 0.9911111111111112,
+    "c_per_seed": [
+     1.0,
+     0.9733333333333334,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.0,
+    "d_per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "friendship_r_a": {
+    "status": 0.6791571601431166,
+    "gender": 0.48258755779322576,
+    "office": 0.30332487490712995,
+    "practice": 0.3985673783657018,
+    "law_school": 0.34855376999814425
+   }
+  },
+  "rich/on": {
+   "S1": {
+    "mean": 4.938943050761039,
+    "c": 1.0,
+    "c_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.05000000000000001,
+    "d_per_seed": [
+     0.05,
+     0.0,
+     0.1
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S2": {
+    "mean": 2.2055030568307123,
+    "c": 0.3,
+    "c_per_seed": [
+     0.23333333333333334,
+     0.24,
+     0.4266666666666667
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 1.0,
+    "d_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "beats_null": true,
+    "verdict": "PASS",
+    "below_noise": false,
+    "verdict_floor_only": "PASS",
+    "verdict_old_rule": "INCONCLUSIVE"
+   },
+   "S3": {
+    "mean": 0.8718911716942285,
+    "c": 1.0,
+    "c_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 1.0,
+    "d_per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "beats_null": true,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S4": {
+    "mean": 10.424917252736556,
+    "c": 0.9711111111111111,
+    "c_per_seed": [
+     0.9466666666666667,
+     0.98,
+     0.9866666666666667
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.0,
+    "d_per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "S5": {
+    "mean": 7.359074961775682,
+    "c": 0.9733333333333333,
+    "c_per_seed": [
+     0.9733333333333334,
+     0.9733333333333334,
+     0.9733333333333334
+    ],
+    "n_seeds": 3,
+    "u95": 0.7768556833059431,
+    "u05": 0.22314431669405654,
+    "d_null": 0.0,
+    "d_per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "beats_null": false,
+    "verdict": "FAIL",
+    "below_noise": false,
+    "verdict_floor_only": "FAIL",
+    "verdict_old_rule": "FAIL"
+   },
+   "friendship_r_a": {
+    "status": 0.6828883222096988,
+    "gender": 0.45658696575320823,
+    "office": 0.29711391450632063,
+    "practice": 0.3930872698148414,
+    "law_school": 0.339025837397505
+   }
+  }
+ }
+}

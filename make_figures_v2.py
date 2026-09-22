@@ -58,7 +58,9 @@ def fig_sandwich():
         try:
             rn = json.load(open(os.path.join(RES, "gabm_lazega", "controls.json")))["random_nominator"]["mean"][c]
             ax.scatter([3], [rn], marker="D", color="#d62728", zorder=3)
-            ax.set_xticks([0, 1, 2, 3]); ax.set_xticklabels(["null", "DCSBM", "real-vs-real", "random nom."], rotation=35, ha="right"); ax.set_xlim(-0.6, 3.6)
+            hm = json.load(open(os.path.join(RES, "gabm_lazega", "controls_homophily.json")))["by_cell"]["demographic/off"][c]["mean"]
+            ax.scatter([4], [hm], marker="v", color="#2ca02c", zorder=3)
+            ax.set_xticks([0, 1, 2, 3, 4]); ax.set_xticklabels(["null", "DCSBM", "real-vs-real", "random nom.", "attr.-sim. nom."], rotation=35, ha="right"); ax.set_xlim(-0.6, 4.6)
         except Exception:
             ax.set_xticks([0, 1, 2]); ax.set_xticklabels(["null", "DCSBM", "real-vs-real"], rotation=35, ha="right"); ax.set_xlim(-0.6, 2.6)
         ax.set_title(f"${c[0]}_{c[1]}$", fontsize=8)
@@ -130,6 +132,11 @@ def _floor_band(ax, V, c, x0, x1):
         ax.axhline(Cc, color="#d62728", lw=0.8, ls=(0, (1, 1)))
     except Exception:
         pass
+    try:
+        Hc = json.load(open(os.path.join(RES, "gabm_lazega", "controls_homophily.json")))["by_cell"]["demographic/off"][c]["mean"]
+        ax.axhline(Hc, color="#2ca02c", lw=0.8, ls=(0, (3, 1, 1, 1)))
+    except Exception:
+        pass
 
 
 def fig_gabm_profiles(resdir="gabm_lazega"):
@@ -147,9 +154,9 @@ def fig_gabm_profiles(resdir="gabm_lazega"):
     axes[0].set_ylabel("component value (per seed)")
     from matplotlib.lines import Line2D
     fig.legend(handles=[Line2D([], [], color="black", lw=0.8, label="real-vs-real floor, median"), Line2D([], [], color="#cccccc", lw=6, alpha=0.5, label="floor, 90% band"),
-                        Line2D([], [], color="black", lw=0.8, ls=":", label="null floor"), Line2D([], [], color="black", lw=0.8, ls="--", label="DCSBM reference"), Line2D([], [], color="#d62728", lw=0.8, ls=(0, (1, 1)), label="random nominator"),
+                        Line2D([], [], color="black", lw=0.8, ls=":", label="null floor"), Line2D([], [], color="black", lw=0.8, ls="--", label="DCSBM reference"), Line2D([], [], color="#d62728", lw=0.8, ls=(0, (1, 1)), label="random nominator"), Line2D([], [], color="#2ca02c", lw=0.8, ls=(0, (3, 1, 1, 1)), label="attribute-similarity nominator (demographic)"),
                         Line2D([], [], marker="X", color="grey", ls="", label="FAIL"), Line2D([], [], marker="s", color="grey", ls="", label="inconclusive"), Line2D([], [], marker="o", color="grey", ls="", label="PASS")],
-               frameon=False, fontsize=6.5, loc="lower center", ncol=8, bbox_to_anchor=(0.5, -0.12))
+               frameon=False, fontsize=6.5, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.24))
     save(fig, "gabm_profiles.pdf")
 
 

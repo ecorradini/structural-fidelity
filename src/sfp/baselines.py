@@ -8,7 +8,8 @@
         -irrelevant node feature (high resolution, no structural meaning;
         README Section 8 H3c).
 
-All MMDs use a Gaussian RBF kernel with the median-distance heuristic.
+All MMDs use a Gaussian RBF kernel with the median-distance heuristic
+(times BW_FACTOR, a module-level multiplier used only for sensitivity checks).
 """
 import numpy as np
 import networkx as nx
@@ -18,6 +19,9 @@ from scipy import stats
 # ---------------------------------------------------------------------------
 # RBF-MMD on 1-D samples
 # ---------------------------------------------------------------------------
+
+BW_FACTOR = 1.0   # bandwidth multiplier for the median heuristic (1.0 = paper setting)
+
 
 def rbf_mmd2(x, y, gamma=None):
     """Unbiased squared MMD with Gaussian RBF kernel exp(-d^2/(2 gamma^2))."""
@@ -29,7 +33,7 @@ def rbf_mmd2(x, y, gamma=None):
         allv = np.concatenate([x, y]).ravel()
         d = np.abs(allv[:, None] - allv[None, :])
         med = np.median(d[d > 0]) if np.any(d > 0) else 1.0
-        gamma = float(med) if med > 0 else 1.0
+        gamma = (float(med) if med > 0 else 1.0) * BW_FACTOR
 
     def kmat(a, b):
         d2 = (a - b.T) ** 2

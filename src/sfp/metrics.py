@@ -311,11 +311,14 @@ def S2_aggregate(layers_sim, layers_real, nodes_sim, nodes_real, null_sd=None):
 # ===========================================================================
 
 def detect_communities(G, method="greedy", seed=42):
-    """Return a list of node-sets. method in {greedy, lpa}."""
+    """Return a list of node-sets. method in {greedy, lpa, louvain}."""
     if G.number_of_edges() == 0:
         return [set(G.nodes())] if G.number_of_nodes() else []
     if method == "lpa":
         comms = nx.algorithms.community.asyn_lpa_communities(G, seed=seed)
+        return [set(c) for c in comms]
+    if method == "louvain":
+        comms = nx.algorithms.community.louvain_communities(G, seed=seed)
         return [set(c) for c in comms]
     comms = nx.algorithms.community.greedy_modularity_communities(G)
     return [set(c) for c in comms]

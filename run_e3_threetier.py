@@ -31,8 +31,16 @@ B = np.array([[0.30, 0.05], [0.05, 0.10]])
 rng = np.random.default_rng(SEED)
 
 
+FIXED = "--fixed" in sys.argv   # fixed block sizes (n/2 per block in both layers): Part (iii) variant
+
+
 def sample(n, tau):
-    z1 = rng.integers(0, 2, n); c = rng.random(n) < tau; w = rng.integers(0, 2, n); z2 = np.where(c, z1, w)
+    if FIXED:
+        z1 = np.zeros(n, dtype=int); z1[rng.permutation(n)[: n // 2]] = 1
+        m = int(round((1 - tau) * n / 4)); ones = np.flatnonzero(z1 == 1); zeros = np.flatnonzero(z1 == 0)
+        z2 = z1.copy(); z2[rng.choice(ones, m, replace=False)] = 0; z2[rng.choice(zeros, m, replace=False)] = 1
+    else:
+        z1 = rng.integers(0, 2, n); c = rng.random(n) < tau; w = rng.integers(0, 2, n); z2 = np.where(c, z1, w)
     out = []
     for z in (z1, z2):
         P = B[z][:, z]; U = rng.random((n, n)); Mx = np.triu(U < P, 1); Mx = Mx | Mx.T
@@ -97,7 +105,8 @@ def main():
            "graph_level_test_layer2_marginal": per_graph,
            "auc_null_sd_approx": float(np.sqrt((1 / 12) * (1 / REPS + 1 / REPS))),
            "runtime_s": (datetime.datetime.now() - t0).total_seconds()}
-    with open(os.path.join(RESULTS, "threetier.json"), "w") as fh:
+    out["fixed_block_sizes"] = FIXED
+    with open(os.path.join(RESULTS, "threetier_fixed.json" if FIXED else "threetier.json"), "w") as fh:
         json.dump(out, fh, indent=1)
     for t, v in tiers.items():
         print(t, {k: round(x, 3) for k, x in v.items()})

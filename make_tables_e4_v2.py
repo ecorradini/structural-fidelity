@@ -19,6 +19,10 @@ for key, lab in (("null_floor", "Null floor (configuration model)"), ("classical
     print(f"{lab} & " + " & ".join(f"{mark(S[key][c], av[c]['verdict'], 3 if c == 'S3' else 2)} & {av[c]['c_all_draws']:.2f}" for c in COMP) + " \\\\")
 rn = C["random_nominator"]["mean"]
 print("Random nominator (same protocol) & " + " & ".join(f"{rn[c]:.{3 if c == 'S3' else 2}f} & --" for c in COMP) + " \\\\")
+H = json.load(open(os.path.join(R, "controls_homophily.json")))
+for cell, lab in (("demographic/off", "Attribute-similarity nominator, demographic"), ("rich/off", "Attribute-similarity nominator, rich")):
+    d = H["by_cell"][cell]
+    print(f"{lab} & " + " & ".join(f"{mark(d[c]['mean'], d[c]['verdict'], 3 if c == 'S3' else 2)} & {d[c]['c']:.2f}" for c in COMP) + " \\\\")
 print("floor median & " + " & ".join(f"{S['floor'][c]['median']:.{3 if c == 'S3' else 2}f} & " for c in COMP) + " \\\\")
 print("\n%% ---- model table ----")
 for m in ("gpt-4.1-nano", "gpt-4o-mini", "gpt-4.1"):

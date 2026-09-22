@@ -51,7 +51,7 @@ def temporal_edge_split(G, time_attr="time"):
 # ---------------------------------------------------------------------------
 
 def real_vs_real_single(G, attr=None, split="node", seed=42,
-                        n_null=100, null_sampler="config", attrs=None,
+                        n_null=200, null_sampler="config", attrs=None,
                         null=None):
     """Compute the single-layer real-vs-real floor as D_phi per functional.
 
@@ -83,7 +83,7 @@ def real_vs_real_single(G, attr=None, split="node", seed=42,
 # Multiplex floor
 # ---------------------------------------------------------------------------
 
-def real_vs_real_multiplex(layers, nodes, seed=42, n_null=100):
+def real_vs_real_multiplex(layers, nodes, seed=42, n_null=200):
     """Multiplex real-vs-real floor: S2 between the two node-half multiplexes.
 
     Splits the shared node set into halves, induces each layer on each half, and

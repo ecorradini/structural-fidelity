@@ -20,16 +20,24 @@ src/sfp/            library: metrics, nulls, floor, classical (DCSBM), cmsbm,
                     data (CoMuNe loaders), gabm (LLM client with cache),
                     gabm_lazega (aligned, density-matched GABM)
 run_e0_calibration.py      E0  null-scale consistency + anchors on CS-Aarhus / Lazega
-run_e2c_full_baselines.py  E2/E2b degree-blindness witness vs all baselines
-run_e3.py                  E3  identifiability rate (part 1)
-run_e3_threetier.py        E3  three-tier separation (part 2)
-run_e4_lazega.py           E4  LLM-GABM grid on Lazega (needs an OpenAI key)
-run_scalability.py         E6  cost vs n on synthetic multiplexes
-make_tables_e4.py          LaTeX rows / key numbers for the E4 section
+run_e2c_full_baselines.py  E1/E1b degree-blindness witness vs all baselines
+run_e3.py                  E2  identifiability rate (part 1)
+run_e3_threetier.py        E2  three-tier separation (part 2)
+run_e4_lazega.py           E3  LLM-GABM grid on Lazega (needs an OpenAI key)
+run_e4_controls.py         E3  random nominator, degree-sequence control, floor inflation (LLM-free)
+run_e4_homophily_control.py E3 attribute-similarity nominator anchor (LLM-free)
+run_e4_baseline_calibration.py E3 every baseline with the same null, floor and rule (LLM-free)
+run_e4_anova_perm.py       E3  permutation two-factor analysis of the grid (LLM-free)
+make_tables_e4_v2.py       E3  LaTeX rows for the revised tables (two-sided rule, anchors, baselines)
+make_appendix_e4.py        E3  appendix tables (per-seed ranks, per-layer verdicts, per-attribute divergences)
+run_e4_s3_detectors.py     E3  S3 sensitivity to the community detector (LLM-free)
+run_e4_overlap.py          E3  edge-level overlap (memorization check) and D_beta/D_rdeg correlation (LLM-free)
+run_scalability.py         E5  cost vs n on synthetic multiplexes
+make_tables_e4.py          LaTeX rows / key numbers for the E3 section
 make_figures_v2.py         all paper figures (written to ../paper/figures)
 results/                   every number in the paper is read from these files
 data/                      downloaded on first use (see below)
-sims/oasis/                OASIS pilot (E5): run_pilot.py, extract_multiplex.py
+sims/oasis/                OASIS pilot (E4): run_pilot.py, extract_multiplex.py
 theory/                    numerical checks of Proposition 4
 ```
 
@@ -54,13 +62,13 @@ downloaded once from Zenodo `10.5281/zenodo.14168300`, network 753, into
 
 ## Reproduce
 
-Everything except E4 and E5 is LLM-free and runs in minutes on a laptop:
+Everything except E3 and E4 is LLM-free and runs in minutes on a laptop:
 
 ```bash
-./make_all.sh            # E0, E2/E2b, E3, E6, tables, figures
+./make_all.sh            # E0, E1/E1b, E2, E5, tables, figures
 ```
 
-E4 needs an OpenAI key in `../.env` as `OPENAI_KEY=...`. All prompts and
+E3 needs an OpenAI key in `../.env` as `OPENAI_KEY=...`. All prompts and
 responses of the reported runs are cached in `results/llm_cache.jsonl`, so the
 grid re-runs deterministically without any API call:
 
@@ -76,14 +84,16 @@ Token accounting of every run is appended to `results/gabm_lazega/token_log.json
 
 | Paper | File |
 |---|---|
-| Table 1, Fig. 1 (E0 calibration) | `results/calibration_v2/false_fail.json` |
-| Table 2, Fig. 2 (sandwich, Lazega) | `results/gabm_lazega/sandwich.json`, `target.json` |
-| Table 3, Figs. 3–4 (E2, E2b) | `results/sensitivity_full/*_sweep.csv`, `summary.json` |
-| Table 4, Fig. 5a (E3 rate) | `results/identifiability/summary.json` |
-| Table 5, Fig. 5b (E3 three tiers) | `results/identifiability/threetier.json` |
-| Tables 6–8, Figs. 6–7 (E4) | `results/gabm_lazega/verdicts.json`, `profiles*.csv`, `graphs/*.json` |
-| Table 9 (E5 OASIS pilot) | `results/oasis/sfp_profile.json` |
-| Table 10, Fig. 8 (E6) | `results/scalability/timings.json` |
+| E0 calibration table, Fig. 1 (`calibration_falsefail.pdf`) | `results/calibration_v2/false_fail.json` |
+| Sandwich anchors table, Fig. 2 (`sandwich.pdf`) | `results/gabm_lazega/sandwich.json`, `verdicts.json`, `controls.json`, `controls_homophily.json`, `target.json` |
+| E1/E1b witness table, Figs. 3–4 (`sensitivity_sweep.pdf`, `sensitivity_noncanonical.pdf`) | `results/sensitivity_full/*_sweep.csv`, `summary.json`, `baselines_nullsd.json` |
+| E2 rate table, Fig. 5 (`identifiability_rmse.pdf`) | `results/identifiability/summary.json` |
+| E2 three-tier table, Fig. 6 (`identifiability_threetier.pdf`) | `results/identifiability/threetier.json` (`threetier_fixed.json` for fixed block sizes) |
+| E3 tables (grid, layers, ANOVA, degree control, detectors, baselines, model sub-study, appendix), Figs. 7–8 (`gabm_profiles.pdf`, `model_size.pdf`) | `results/gabm_lazega/verdicts.json`, `controls.json`, `controls_homophily.json`, `baselines_calibrated.json`, `anova_perm.json`, `s3_detectors.json`, `overlap.json`, `profiles*.csv`, `graphs/*.json` |
+| E4 OASIS pilot table | `results/oasis/sfp_profile.json` |
+| E5 cost table, Fig. 9 (`scalability.pdf`) | `results/scalability/timings.json` |
+
+Script names keep their original experiment numbers; the paper numbers the experiments E0 (calibration), E1/E1b (witness), E2 (identifiability), E3 (GABM grid), E4 (OASIS pilot) and E5 (cost).
 
 ## Citation
 
