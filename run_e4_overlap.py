@@ -3,14 +3,14 @@
 and the real layer, for the LLM cells (saved graphs), the attribute-similarity nominator, the random
 nominator and configuration-model draws (expected overlap by chance). Excess overlap of the LLM over an
 attribute-only generator would be the signature of recalled edges. Also reports corr(D_beta, D_rdeg) over
-the simulated layers. LLM-free. Output: results/gabm_lazega/overlap.json"""
+the simulated layers. LLM-free. Output: <E4.RESULTS>/overlap.json (harness chosen by SFP_HARNESS)"""
 import os, sys, json, csv, random, re
 import numpy as np, networkx as nx
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "src")); sys.path.insert(0, HERE)
 import run_e4_lazega as E4
 from sfp import gabm_lazega as GL, nulls as N
 
-R = os.path.join(HERE, "results", "gabm_lazega")
+R = E4.RESULTS
 real_layers, nodes, attrs = E4.load_target(); nodes = list(nodes)
 def jacc(G, H):
     a = {frozenset(e) for e in G.edges()}; b = {frozenset(e) for e in H.edges()}
@@ -38,9 +38,9 @@ for richness in ("demographic", "rich"):
         d = json.load(open(os.path.join(R, "graphs", f"{richness}_off_s{seed}_gpt-4o-mini.json")))
         for ly in E4.LAYERS:
             G = nx.Graph(); G.add_edges_from([tuple(e) for e in d[ly]]); res["llm"].setdefault(ly, []).append(jacc(G, real_layers[ly]))
-        sim, _ = GL.run_gabm_lazega(HomophilyClient(richness, seed), real_layers, nodes, attrs, seed=seed, persona_richness=richness, recommender=False)
+        sim, _ = GL.run_gabm_lazega(HomophilyClient(richness, seed), real_layers, nodes, attrs, seed=seed, persona_richness=richness, recommender=False, **E4.harness_kwargs())
         for ly in E4.LAYERS: res["homophily"].setdefault(ly, []).append(jacc(sim[ly], real_layers[ly]))
-        sim, _ = GL.run_gabm_lazega(GL.MockClient(seed=seed), real_layers, nodes, attrs, seed=seed, persona_richness=richness, recommender=False)
+        sim, _ = GL.run_gabm_lazega(GL.MockClient(seed=seed), real_layers, nodes, attrs, seed=seed, persona_richness=richness, recommender=False, **E4.harness_kwargs())
         for ly in E4.LAYERS: res["random"].setdefault(ly, []).append(jacc(sim[ly], real_layers[ly]))
         for ly in E4.LAYERS: res["config"].setdefault(ly, []).append(jacc(N.config_model_sample(real_layers[ly], 500 + seed), real_layers[ly]))
     out[cell] = {k: {ly: float(np.mean(v)) for ly, v in d_.items()} for k, d_ in res.items()}

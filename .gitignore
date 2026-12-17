@@ -68,7 +68,7 @@ theory/*.synctex.gz
 theory/*.toc
 
 # --- Large / regenerable files ----------------------------------------------
-# Anything > ~50 MB should go to Zenodo/Git LFS, not the repo
+# GitHub rejects files over 100 MB: anything that large stays out of the repo
 *.h5
 *.hdf5
 *.npz

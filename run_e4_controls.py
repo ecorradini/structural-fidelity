@@ -10,7 +10,8 @@
     divergence is explained by the degree sequence alone.
  3. FLOOR INFLATION: null SD of each functional on a random node half vs on the
     full layer (the floor standardizes half-graph gaps by the full-graph SD).
-Outputs: results/gabm_lazega/controls.json. LLM-free."""
+Outputs: <E4.RESULTS>/controls.json (harness chosen by SFP_HARNESS; the random nominator uses the
+same budgets as the GABM of that harness). LLM-free."""
 import os, sys, json, signal
 import numpy as np, networkx as nx
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "src")); sys.path.insert(0, HERE)
@@ -33,7 +34,7 @@ for richness in E4.RICHNESS:
             signal.alarm(180)
             try:
                 mc = GL.MockClient(model="random", seed=seed)
-                sim, meta = GL.run_gabm_lazega(mc, real_layers, nodes, attrs, seed=seed, persona_richness=richness, recommender=rec)
+                sim, meta = GL.run_gabm_lazega(mc, real_layers, nodes, attrs, seed=seed, persona_richness=richness, recommender=rec, **E4.harness_kwargs())
                 prof = E4.profile(sim, real_layers, nodes, T, ref_covers)
                 out["random_nominator"]["runs"].append({"cell": f"{richness}/{'on' if rec else 'off'}", "richness": richness, "recommender": rec, "seed": seed,
                                                         "S": prof["S"], "per_layer": {ly: {k: prof["per_layer"][ly][k] for k in ("S1", "S3", "S4", "S5", "S5_lambda2", "S5_R", "edges")} for ly in E4.LAYERS},

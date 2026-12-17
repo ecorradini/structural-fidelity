@@ -5,7 +5,7 @@ attribute values with it (ties broken at random), i.e. a trivial homophily rule
 with no LLM. If this picker reproduces S1 as well as the LLM, the LLM's S1 pass is
 trivial; if not, the LLM adds selectivity. Persona conditions: demographic
 (gender, age group, office) and rich (all seven; age/seniority binned). LLM-free.
-Output: results/gabm_lazega/controls_homophily.json"""
+Output: <E4.RESULTS>/controls_homophily.json (harness chosen by SFP_HARNESS, same budgets as its GABM)"""
 import os, sys, json, random, re, signal
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "src")); sys.path.insert(0, HERE)
@@ -47,7 +47,7 @@ for richness in ("demographic", "rich"):
             signal.alarm(180)
             try:
                 cl = HomophilyClient(attrs, richness, seed=seed)
-                sim, meta = GL.run_gabm_lazega(cl, real_layers, nodes, attrs, seed=seed, persona_richness=richness, recommender=rec)
+                sim, meta = GL.run_gabm_lazega(cl, real_layers, nodes, attrs, seed=seed, persona_richness=richness, recommender=rec, **E4.harness_kwargs())
                 prof = E4.profile(sim, real_layers, nodes, T, ref_covers)
                 fr = prof["per_layer"]["friendship"]["phi"]
                 out["runs"].append({"cell": f"{richness}/{'on' if rec else 'off'}", "richness": richness, "recommender": rec, "seed": seed, "S": prof["S"],

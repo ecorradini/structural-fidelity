@@ -1,0 +1,54 @@
+%% ---- Table variants ----
+Main harness, LLM (reference) & \underline{2.64} & 0.46 & \textbf{6.12} & 0.97 & \textbf{0.726} & 1.00 & 5.58 & 0.62 & \textbf{9.51} & 1.00 \\
+Out-degree budgets, LLM & \underline{2.67} & 0.48 & \underline{3.84} & 0.76 & \textbf{0.783} & 1.00 & \underline{1.67} & 0.04 & 3.29 & 0.33 \\
+Out-degree budgets, random nominator & \textbf{4.69} & 0.99 & \textbf{6.41} & 0.98 & \textbf{0.984} & 1.00 & 6.22 & 0.70 & \textbf{11.11} & 1.00 \\
+Out-degree budgets, similarity nominator & \textbf{3.92} & 0.94 & \underline{2.78} & 0.50 & \textbf{0.830} & 1.00 & 3.84 & 0.33 & 4.98 & 0.69 \\
+Permuted attributes, displayed frame & \underline{2.72} & 0.50 & \textbf{7.52} & 1.00 & \textbf{0.753} & 1.00 & 5.27 & 0.57 & \textbf{10.21} & 1.00 \\
+Permuted attributes, identifier frame & \textbf{4.11} & 0.94 & \textbf{7.52} & 1.00 & \textbf{0.981} & 1.00 & 5.27 & 0.57 & \textbf{10.21} & 1.00 \\
+Neutral office labels & \underline{2.87} & 0.57 & \textbf{6.35} & 0.98 & \textbf{0.834} & 1.00 & 5.36 & 0.59 & \textbf{12.37} & 1.00 \\
+\texttt{demographic/on}, seeds 42--44 & \textbf{3.39} & 0.78 & \textbf{4.49} & 0.86 & \textbf{0.774} & 1.00 & 5.54 & 0.58 & \textbf{10.52} & 1.00 \\
+\texttt{demographic/on}, seeds 42--46 & \textbf{3.33} & 0.76 & \textbf{4.40} & 0.85 & \textbf{0.772} & 1.00 & 5.73 & 0.62 & \textbf{10.38} & 1.00 \\
+u95: {'3': 0.7768556833059431, '5': 0.7130700230993672}
+
+%% ---- Table degctl, out-degree rows (LLM, mean over 3 runs) ----
+advice     & 3 & 5 & 46 & 41 & 8.4 & 7.1 & 2.1 & 4.3 \\
+friendship & 0 & 0 & 28 & 25 & 2.3 & 2.8 & 0.8 & 1.8 \\
+co-work    & 7 & 4 & 45 & 40 & 4.0 & 4.3 & 2.3 & 2.8 \\
+degree sd  target / equal (LLM) / outdeg LLM / outdeg random / outdeg similarity:
+   advice     8.2 / 7.1 / 8.5 / 6.0 / 7.5
+   friendship 6.7 / 3.9 / 6.1 / 4.3 / 5.2
+   co-work    8.4 / 6.8 / 8.8 / 6.3 / 7.7
+S5 parts (D_lambda2, D_R): equal LLM vs outdeg LLM vs outdeg random vs outdeg similarity
+   advice     (22.1, 0.4)  (8.4, 2.1)  (22.1, 1.5)  (12.4, 0.2)
+   friendship (22.9, 6.2)  (2.3, 0.8)  (30.5, 5.1)  (10.6, 3.6)
+   co-work    (2.7, 2.7)  (4.0, 2.3)  (4.4, 3.1)  (1.0, 2.1)
+budget summary per run: [{'advice': {'min': 0, 'max': 24, 'sd': 5.763300427626823, 'zeros': 1}, 'friendship': {'min': 0, 'max': 17, 'sd': 4.129475624668969, 'zeros': 6}, 'co-work': {'min': 0, 'max': 28, 'sd': 5.87234430980661, 'zeros': 1}}]
+edges per run: [{'advice': 708, 'friendship': 396, 'co-work': 716}, {'advice': 708, 'friendship': 394, 'co-work': 711}, {'advice': 707, 'friendship': 394, 'co-work': 720}]
+
+%% ---- permuted: Jaccard with the real layers, r_a on friendship ----
+   advice     base 0.222  displayed 0.218  identifier 0.180
+   friendship base 0.173  displayed 0.154  identifier 0.090
+   co-work    base 0.218  displayed 0.220  identifier 0.168
+   r_a friendship gender    target 0.20  base 0.14  displayed 0.14  identifier -0.03
+   r_a friendship office    target 0.56  base 0.58  displayed 0.57  identifier -0.02
+   r_a friendship status    target 0.53  base 0.28  displayed 0.24  identifier 0.05
+   r_a friendship practice  target 0.17  base -0.03  displayed -0.01  identifier -0.02
+   displayed: S1 c_r per seed [0.49, 0.39, 0.61], d_null 1.00
+   identifier: S1 c_r per seed [0.97, 0.86, 0.99], d_null 0.75
+
+%% ---- neutral: Jaccard with the real layers, r_a on friendship ----
+   advice     base 0.222  neutral 0.215
+   friendship base 0.173  neutral 0.167
+   co-work    base 0.218  neutral 0.209
+   r_a friendship gender    target 0.20  base 0.14  neutral 0.14
+   r_a friendship office    target 0.56  base 0.58  neutral 0.46
+   r_a friendship status    target 0.53  base 0.28  neutral 0.26
+   r_a friendship practice  target 0.17  base -0.03  neutral -0.04
+   neutral: S1 c_r per seed [0.46, 0.63, 0.61], d_null 1.00
+
+%% ---- extra seeds: S1 c_r [0.83, 0.71, 0.8, 0.69, 0.77] c_bar=0.760 u95(5)=0.713 verdict=FAIL; new seeds only: [0.69, 0.77]
+   S1: mean 3.330 c=0.76 d=1.00 verdict FAIL (3-seed: FAIL, c=0.78)
+   S2: mean 4.403 c=0.85 d=0.50 verdict FAIL (3-seed: FAIL, c=0.86)
+   S3: mean 0.772 c=1.00 d=1.00 verdict FAIL (3-seed: FAIL, c=1.00)
+   S4: mean 5.731 c=0.62 d=0.01 verdict INCONCLUSIVE (3-seed: INCONCLUSIVE, c=0.58)
+   S5: mean 10.381 c=1.00 d=0.00 verdict FAIL (3-seed: FAIL, c=1.00)

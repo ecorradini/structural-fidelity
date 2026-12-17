@@ -3,7 +3,8 @@
 results/<dir>/verdicts.json and graphs/*.profile.json. Usage: python3 make_tables_e4.py [gabm_lazega]"""
 import os, sys, json, csv
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1] if len(sys.argv) > 1 else "gabm_lazega"
+HERE = os.path.dirname(os.path.abspath(__file__))
+D = sys.argv[1] if len(sys.argv) > 1 else ("gabm_lazega" if os.environ.get("SFP_HARNESS", "equal") == "equal" else "gabm_lazega_" + os.environ["SFP_HARNESS"])
 R = os.path.join(HERE, "results", D); V = json.load(open(os.path.join(R, "verdicts.json")))
 runs = [json.load(open(os.path.join(R, "graphs", f))) for f in sorted(os.listdir(os.path.join(R, "graphs"))) if f.endswith(".profile.json")]
 COMP = ["S1", "S2", "S3", "S4", "S5"]; LAY = ["advice", "friendship", "co-work"]

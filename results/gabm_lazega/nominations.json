@@ -1,0 +1,346 @@
+{
+ "harness": "equal",
+ "target": {
+  "advice": {
+   "sd": 8.340858864761154,
+   "spearman_id": -0.6676635111787288,
+   "partner_share_top15": 0.8666666666666667
+  },
+  "friendship": {
+   "sd": 5.140710011731582,
+   "spearman_id": -0.18080107718015126,
+   "partner_share_top15": 0.6666666666666666
+  },
+  "co-work": {
+   "sd": 6.138744956822341,
+   "spearman_id": -0.3972188531165062,
+   "partner_share_top15": 0.8
+  }
+ },
+ "llm": {
+  "none/off": {
+   "advice": {
+    "sd": 5.347694808152205,
+    "spearman_id": 0.5184511143219573,
+    "corr_real_in": -0.177668052689989,
+    "partner_share_top15": 0.21555555555555558
+   },
+   "friendship": {
+    "sd": 3.6651807526649693,
+    "spearman_id": 0.04865036072678088,
+    "corr_real_in": 0.09508191905895287,
+    "partner_share_top15": 0.562962962962963
+   },
+   "co-work": {
+    "sd": 5.02583096492645,
+    "spearman_id": 0.3866300655274832,
+    "corr_real_in": -0.004267993920421043,
+    "partner_share_top15": 0.41222222222222227
+   }
+  },
+  "none/on": {
+   "advice": {
+    "sd": 7.332296968614929,
+    "spearman_id": 0.5549294855620048,
+    "corr_real_in": -0.2121255783706002,
+    "partner_share_top15": 0.1911111111111111
+   },
+   "friendship": {
+    "sd": 4.591331332475858,
+    "spearman_id": 0.22957321775085307,
+    "corr_real_in": 0.21082285695498615,
+    "partner_share_top15": 0.46296296296296297
+   },
+   "co-work": {
+    "sd": 7.569015539282378,
+    "spearman_id": 0.49792433020924864,
+    "corr_real_in": -0.0197455540372137,
+    "partner_share_top15": 0.24444444444444446
+   }
+  },
+  "demographic/off": {
+   "advice": {
+    "sd": 7.034092233308601,
+    "spearman_id": -0.38172371279149336,
+    "corr_real_in": 0.31823125908871286,
+    "partner_share_top15": 0.6499999999999999
+   },
+   "friendship": {
+    "sd": 3.86464429380332,
+    "spearman_id": 0.40421492852835367,
+    "corr_real_in": 0.12582706191003032,
+    "partner_share_top15": 0.30049382716049383
+   },
+   "co-work": {
+    "sd": 6.768414080259959,
+    "spearman_id": 0.2925570748451883,
+    "corr_real_in": 0.10975490142125353,
+    "partner_share_top15": 0.25555555555555554
+   }
+  },
+  "demographic/on": {
+   "advice": {
+    "sd": 8.872143935068921,
+    "spearman_id": -0.2869627177902357,
+    "corr_real_in": 0.26075406447318056,
+    "partner_share_top15": 0.6
+   },
+   "friendship": {
+    "sd": 5.860748811304723,
+    "spearman_id": 0.33102066971115557,
+    "corr_real_in": 0.0962809878695992,
+    "partner_share_top15": 0.3133333333333333
+   },
+   "co-work": {
+    "sd": 9.441872993800217,
+    "spearman_id": 0.2506418161515241,
+    "corr_real_in": 0.1434648302840344,
+    "partner_share_top15": 0.4148148148148148
+   }
+  },
+  "rich/off": {
+   "advice": {
+    "sd": 8.160741184784916,
+    "spearman_id": -0.8559650414674373,
+    "corr_real_in": 0.6747164819598446,
+    "partner_share_top15": 0.9968253968253968
+   },
+   "friendship": {
+    "sd": 4.23897396128208,
+    "spearman_id": -0.35396982886932493,
+    "corr_real_in": 0.4170301443132856,
+    "partner_share_top15": 0.7422222222222222
+   },
+   "co-work": {
+    "sd": 6.409191606248768,
+    "spearman_id": -0.621697035189889,
+    "corr_real_in": 0.3678530226524674,
+    "partner_share_top15": 0.837037037037037
+   }
+  },
+  "rich/on": {
+   "advice": {
+    "sd": 10.808133545996043,
+    "spearman_id": -0.8013596526703796,
+    "corr_real_in": 0.5535793623247091,
+    "partner_share_top15": 0.9555555555555556
+   },
+   "friendship": {
+    "sd": 6.100936832238831,
+    "spearman_id": -0.4411221600109608,
+    "corr_real_in": 0.38731926349508977,
+    "partner_share_top15": 0.888888888888889
+   },
+   "co-work": {
+    "sd": 9.788969158969246,
+    "spearman_id": -0.6429503206340997,
+    "corr_real_in": 0.301515118246087,
+    "partner_share_top15": 0.888888888888889
+   }
+  }
+ },
+ "random": {
+  "none/off": {
+   "advice": {
+    "sd": 3.065504504261634,
+    "spearman_id": 0.1037867182653582,
+    "corr_real_in": -0.08275939622403404,
+    "partner_share_top15": 0.5018518518518519
+   },
+   "friendship": {
+    "sd": 2.159081906641159,
+    "spearman_id": -0.07145087800993451,
+    "corr_real_in": 0.0504873360905743,
+    "partner_share_top15": 0.5476301476301476
+   },
+   "co-work": {
+    "sd": 2.9037877829708343,
+    "spearman_id": -0.03946289916019149,
+    "corr_real_in": -0.028598428802785097,
+    "partner_share_top15": 0.4761904761904761
+   }
+  },
+  "none/on": {
+   "advice": {
+    "sd": 3.546400173499715,
+    "spearman_id": -0.03698946615938193,
+    "corr_real_in": 0.08662318498114702,
+    "partner_share_top15": 0.5333333333333333
+   },
+   "friendship": {
+    "sd": 2.3814586232297916,
+    "spearman_id": 0.03482255577994268,
+    "corr_real_in": -0.042890827459807206,
+    "partner_share_top15": 0.588034188034188
+   },
+   "co-work": {
+    "sd": 3.4411069143712987,
+    "spearman_id": 0.027415746439744138,
+    "corr_real_in": -0.0041344499074390416,
+    "partner_share_top15": 0.49425925925925923
+   }
+  },
+  "demographic/off": {
+   "advice": {
+    "sd": 3.065504504261634,
+    "spearman_id": 0.1037867182653582,
+    "corr_real_in": -0.08275939622403404,
+    "partner_share_top15": 0.5018518518518519
+   },
+   "friendship": {
+    "sd": 2.159081906641159,
+    "spearman_id": -0.07145087800993451,
+    "corr_real_in": 0.0504873360905743,
+    "partner_share_top15": 0.5476301476301476
+   },
+   "co-work": {
+    "sd": 2.9037877829708343,
+    "spearman_id": -0.03946289916019149,
+    "corr_real_in": -0.028598428802785097,
+    "partner_share_top15": 0.4761904761904761
+   }
+  },
+  "demographic/on": {
+   "advice": {
+    "sd": 3.546400173499715,
+    "spearman_id": -0.03698946615938193,
+    "corr_real_in": 0.08662318498114702,
+    "partner_share_top15": 0.5333333333333333
+   },
+   "friendship": {
+    "sd": 2.3814586232297916,
+    "spearman_id": 0.03482255577994268,
+    "corr_real_in": -0.042890827459807206,
+    "partner_share_top15": 0.588034188034188
+   },
+   "co-work": {
+    "sd": 3.4411069143712987,
+    "spearman_id": 0.027415746439744138,
+    "corr_real_in": -0.0041344499074390416,
+    "partner_share_top15": 0.49425925925925923
+   }
+  },
+  "rich/off": {
+   "advice": {
+    "sd": 3.065504504261634,
+    "spearman_id": 0.1037867182653582,
+    "corr_real_in": -0.08275939622403404,
+    "partner_share_top15": 0.5018518518518519
+   },
+   "friendship": {
+    "sd": 2.159081906641159,
+    "spearman_id": -0.07145087800993451,
+    "corr_real_in": 0.0504873360905743,
+    "partner_share_top15": 0.5476301476301476
+   },
+   "co-work": {
+    "sd": 2.9037877829708343,
+    "spearman_id": -0.03946289916019149,
+    "corr_real_in": -0.028598428802785097,
+    "partner_share_top15": 0.4761904761904761
+   }
+  },
+  "rich/on": {
+   "advice": {
+    "sd": 3.546400173499715,
+    "spearman_id": -0.03698946615938193,
+    "corr_real_in": 0.08662318498114702,
+    "partner_share_top15": 0.5333333333333333
+   },
+   "friendship": {
+    "sd": 2.3814586232297916,
+    "spearman_id": 0.03482255577994268,
+    "corr_real_in": -0.042890827459807206,
+    "partner_share_top15": 0.588034188034188
+   },
+   "co-work": {
+    "sd": 3.4411069143712987,
+    "spearman_id": 0.027415746439744138,
+    "corr_real_in": -0.0041344499074390416,
+    "partner_share_top15": 0.49425925925925923
+   }
+  }
+ },
+ "similarity": {
+  "demographic/off": {
+   "advice": {
+    "sd": 4.321418469242679,
+    "spearman_id": -0.0029395027952660393,
+    "corr_real_in": 0.11044277095710327,
+    "partner_share_top15": 0.33185185185185184
+   },
+   "friendship": {
+    "sd": 2.762718664581642,
+    "spearman_id": 0.005614326908579097,
+    "corr_real_in": 0.1638869831099626,
+    "partner_share_top15": 0.4178347578347578
+   },
+   "co-work": {
+    "sd": 4.082299735526308,
+    "spearman_id": -0.0030659393512196217,
+    "corr_real_in": 0.21239926953878227,
+    "partner_share_top15": 0.3537037037037037
+   }
+  },
+  "demographic/on": {
+   "advice": {
+    "sd": 5.726562308473558,
+    "spearman_id": 0.012734277422155027,
+    "corr_real_in": 0.08322440655903403,
+    "partner_share_top15": 0.3185185185185185
+   },
+   "friendship": {
+    "sd": 3.377087760187184,
+    "spearman_id": 0.11136601522219369,
+    "corr_real_in": 0.07477875531274668,
+    "partner_share_top15": 0.3962962962962963
+   },
+   "co-work": {
+    "sd": 5.916001762258278,
+    "spearman_id": 0.040412814749637385,
+    "corr_real_in": 0.09764701375844813,
+    "partner_share_top15": 0.3092592592592593
+   }
+  },
+  "rich/off": {
+   "advice": {
+    "sd": 3.6088461957494857,
+    "spearman_id": 0.32598655829534073,
+    "corr_real_in": 0.02180410890313424,
+    "partner_share_top15": 0.25026455026455025
+   },
+   "friendship": {
+    "sd": 2.5480215717317716,
+    "spearman_id": 0.18606287839639335,
+    "corr_real_in": 0.19026073097687268,
+    "partner_share_top15": 0.3845679012345679
+   },
+   "co-work": {
+    "sd": 3.6105488068400233,
+    "spearman_id": 0.4409239935303442,
+    "corr_real_in": -0.03935799209686209,
+    "partner_share_top15": 0.26666666666666666
+   }
+  },
+  "rich/on": {
+   "advice": {
+    "sd": 4.539527169638284,
+    "spearman_id": 0.39075412797638354,
+    "corr_real_in": -0.09721016262936368,
+    "partner_share_top15": 0.1783068783068783
+   },
+   "friendship": {
+    "sd": 3.257619483789679,
+    "spearman_id": 0.21846012786688376,
+    "corr_real_in": 0.03001529976384688,
+    "partner_share_top15": 0.3755555555555556
+   },
+   "co-work": {
+    "sd": 4.927787432259656,
+    "spearman_id": 0.30534506874560613,
+    "corr_real_in": 0.06578489532775554,
+    "partner_share_top15": 0.2058201058201058
+   }
+  }
+ }
+}

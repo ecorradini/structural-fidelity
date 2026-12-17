@@ -3,11 +3,13 @@
 seeds as replicates; reference model only): the F statistics of the balanced two-way ANOVA are
 recomputed under 20,000 random permutations of the 18 run values (Manly's unrestricted permutation),
 giving distribution-free p-values next to the parametric ones. LLM-free.
-Output: results/gabm_lazega/anova_perm.json"""
-import os, csv, json, itertools
+Output: <E4.RESULTS>/anova_perm.json (harness chosen by SFP_HARNESS)"""
+import os, sys, csv, json, itertools
 import numpy as np
 from scipy import stats
-HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "results", "gabm_lazega")
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "src")); sys.path.insert(0, HERE)
+import run_e4_lazega as E4
+R = E4.RESULTS
 rows = [r for r in csv.DictReader(open(os.path.join(R, "profiles.csv"))) if r["model"] == "gpt-4o-mini"]
 A = ["none", "demographic", "rich"]; B = ["off", "on"]
 def norm_rec(v): return "on" if str(v).lower() in ("true", "on", "1") else "off"

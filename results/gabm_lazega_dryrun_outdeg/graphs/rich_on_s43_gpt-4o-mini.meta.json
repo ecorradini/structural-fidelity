@@ -1,0 +1,71 @@
+{
+ "n": 71,
+ "cand_k": 8,
+ "seed": 43,
+ "layers": [
+  "advice",
+  "friendship",
+  "co-work"
+ ],
+ "persona_richness": "rich",
+ "recommender": true,
+ "model": "gpt-4o-mini",
+ "rounds": {
+  "advice": 12,
+  "friendship": 17,
+  "co-work": 14
+ },
+ "choices_per_round": {
+  "advice": 2,
+  "friendship": 1,
+  "co-work": 2
+ },
+ "target_edges": {
+  "advice": 717,
+  "friendship": 399,
+  "co-work": 726
+ },
+ "budget_mode": "outdeg",
+ "labels": "real",
+ "attr_perm": null,
+ "budget_summary": {
+  "advice": {
+   "min": 0,
+   "max": 24,
+   "sd": 5.763300427626823,
+   "zeros": 1
+  },
+  "friendship": {
+   "min": 0,
+   "max": 17,
+   "sd": 4.129475624668969,
+   "zeros": 6
+  },
+  "co-work": {
+   "min": 0,
+   "max": 28,
+   "sd": 5.87234430980661,
+   "zeros": 1
+  }
+ },
+ "prompts": 1152,
+ "completed": true,
+ "abort_reason": null,
+ "edges": {
+  "advice": 713,
+  "friendship": 399,
+  "co-work": 719
+ },
+ "rounds_used": {
+  "advice": 12,
+  "friendship": 17,
+  "co-work": 14
+ },
+ "unspent_budget": {
+  "advice": 0,
+  "friendship": 0,
+  "co-work": 0
+ },
+ "calls_used": 1152,
+ "tokens_used": 376186
+}

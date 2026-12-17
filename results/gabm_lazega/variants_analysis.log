@@ -1,0 +1,23 @@
+base demographic/off: S1=2.64:PASS(c=0.46) S2=6.12:FAIL(c=0.97) S3=0.73:FAIL(c=1.00) S4=5.58:INCO(c=0.62) S5=9.51:FAIL(c=1.00)
+base demographic/on: S1=3.39:FAIL(c=0.78) S2=4.49:FAIL(c=0.86) S3=0.77:FAIL(c=1.00) S4=5.54:INCO(c=0.58) S5=10.52:FAIL(c=1.00)
+outdeg LLM        : S1=2.67:PASS(c=0.48) S2=3.84:PASS(c=0.76) S3=0.78:FAIL(c=1.00) S4=1.67:PASS(c=0.04) S5=3.29:INCO(c=0.33)
+outdeg random     : S1=4.69:FAIL(c=0.99) S2=6.41:FAIL(c=0.98) S3=0.98:FAIL(c=1.00) S4=6.22:INCO(c=0.70) S5=11.11:FAIL(c=1.00)
+outdeg similarity : S1=3.92:FAIL(c=0.94) S2=2.78:PASS(c=0.50) S3=0.83:FAIL(c=1.00) S4=3.84:INCO(c=0.33) S5=4.98:INCO(c=0.69)
+   advice     k_min/k_max/k_sd  target 3/46/8.2  equal 10/36/7.1  outdeg 5/41/8.5  | D_lam2 sim 8.4 config 7.1
+   friendship k_min/k_max/k_sd  target 0/28/6.7  equal 5/22/3.9  outdeg 0/25/6.1  | D_lam2 sim 2.3 config 2.8
+   co-work    k_min/k_max/k_sd  target 7/45/8.4  equal 10/36/6.8  outdeg 4/40/8.8  | D_lam2 sim 4.0 config 4.3
+   advice     nominations received: sd target 8.3  LLM 7.1 (corr real 0.25, partners top15 0.63)  random 2.9 (corr real -0.08, partners top15 0.50)  similarity 4.4 (corr real 0.09, partners top15 0.36)
+   friendship nominations received: sd target 5.1  LLM 4.4 (corr real 0.10, partners top15 0.25)  random 2.0 (corr real -0.06, partners top15 0.40)  similarity 3.0 (corr real 0.10, partners top15 0.51)
+   co-work    nominations received: sd target 6.1  LLM 6.9 (corr real 0.06, partners top15 0.28)  random 2.7 (corr real -0.05, partners top15 0.46)  similarity 4.6 (corr real 0.13, partners top15 0.39)
+permattr displayed : S1=2.72:PASS(c=0.50) S2=7.52:FAIL(c=1.00) S3=0.75:FAIL(c=1.00) S4=5.27:INCO(c=0.57) S5=10.21:FAIL(c=1.00)
+permattr identifier: S1=4.11:FAIL(c=0.94) S2=7.52:FAIL(c=1.00) S3=0.98:FAIL(c=1.00) S4=5.27:INCO(c=0.57) S5=10.21:FAIL(c=1.00)
+   advice     Jaccard real: base 0.222  displayed 0.218  identifier 0.180
+   friendship Jaccard real: base 0.173  displayed 0.154  identifier 0.090
+   co-work    Jaccard real: base 0.218  displayed 0.220  identifier 0.168
+neutral labels     : S1=2.87:PASS(c=0.57) S2=6.35:FAIL(c=0.98) S3=0.83:FAIL(c=1.00) S4=5.36:INCO(c=0.59) S5=12.37:FAIL(c=1.00)
+   advice     Jaccard real: base 0.222  neutral 0.215  | r_office base 0.31 neutral 0.23 target 0.44
+   friendship Jaccard real: base 0.173  neutral 0.167  | r_office base 0.58 neutral 0.46 target 0.56
+   co-work    Jaccard real: base 0.218  neutral 0.209  | r_office base 0.40 neutral 0.34 target 0.42
+demographic/on, 5 seeds: S1=3.33:FAIL(c=0.76) S2=4.40:FAIL(c=0.85) S3=0.77:FAIL(c=1.00) S4=5.73:INCO(c=0.62) S5=10.38:FAIL(c=1.00)
+   S1 c_r per seed [0.83, 0.71, 0.8, 0.69, 0.77]  c_bar=0.760 vs u95(5)=0.713
+variants.json written

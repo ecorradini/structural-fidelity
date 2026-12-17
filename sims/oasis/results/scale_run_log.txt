@@ -1,0 +1,63 @@
+[10:16:09] == run_scale ['--calibrate']; day cap 9600000, plan cap 9300000, used today 0 ==
+[10:16:10] [calibration] agents=24 T=3 P=1.0 seed=42; tokens used today before start: 0
+[10:16:17] [calibration] step 1/3: active 24, cost 21561 (proj 82800), used today 21561, fit a=898 b=900, 7s
+[10:16:21] [calibration] step 2/3: active 24, cost 29545 (proj 49635), used today 51106, fit a=898 b=333, 4s
+[10:16:26] [calibration] step 3/3: active 24, cost 38348 (proj 43158), used today 89454, fit a=893 b=350, 5s
+[10:16:26] calibration: [{"t": 1, "n_active": 24, "sum_k": 0, "cost": 21561, "secs": 7.3, "projected": 82800, "refused_total": 0}, {"t": 2, "n_active": 24, "sum_k": 24, "cost": 29545, "secs": 3.9, "projected": 49635, "refused_total": 0}, {"t": 3, "n_active": 24, "sum_k": 48, "cost": 38348, "secs": 4.6, "projected": 43158, "refused_total": 0}]; fit a=893 b=350
+[10:16:26] process tokens 89454 (calls 72, refused 0); used today 89454
+[10:17:04] == run_scale ['--generate-profiles', '1000']; day cap 9600000, plan cap 9300000, used today 89454 ==
+[10:17:11] profiles: batch 1 (politics and public policy) -> 24/889; tokens 90681
+[10:17:17] profiles: batch 2 (technology and startups) -> 49/889; tokens 91846
+[10:17:35] profiles: batch 3 (sports) -> 74/889; tokens 93189
+[10:17:40] profiles: batch 4 (music and entertainment) -> 98/889; tokens 94445
+[10:17:50] profiles: batch 5 (science and health) -> 122/889; tokens 95778
+[10:17:58] profiles: batch 6 (business and finance) -> 147/889; tokens 97122
+[10:18:07] profiles: batch 7 (education and teaching) -> 171/889; tokens 98523
+[10:18:16] profiles: batch 8 (local news and community) -> 194/889; tokens 99835
+[10:18:23] profiles: batch 9 (arts, books and culture) -> 214/889; tokens 101120
+[10:18:33] profiles: batch 10 (gaming and internet culture) -> 238/889; tokens 102673
+[10:18:43] profiles: batch 11 (climate and the environment) -> 263/889; tokens 103850
+[10:18:55] profiles: batch 12 (food, travel and lifestyle) -> 287/889; tokens 104960
+[10:19:03] profiles: batch 13 (law, justice and human rights) -> 311/889; tokens 106314
+[10:19:04] profiles: batch 14 (religion, philosophy and ethics) -> 313/889; tokens 106638
+[10:19:12] profiles: batch 15 (parenting and family life) -> 338/889; tokens 108164
+[10:19:20] profiles: batch 16 (fashion and beauty) -> 363/889; tokens 109455
+[10:19:28] profiles: batch 17 (journalism and media) -> 388/889; tokens 110613
+[10:19:36] profiles: batch 18 (cars, transport and cities) -> 412/889; tokens 111944
+[10:19:42] profiles: batch 19 (politics and public policy) -> 436/889; tokens 112943
+[10:19:48] profiles: batch 20 (technology and startups) -> 460/889; tokens 114118
+[10:19:57] profiles: batch 21 (sports) -> 483/889; tokens 115412
+[10:20:05] profiles: batch 22 (music and entertainment) -> 508/889; tokens 116580
+[10:20:11] profiles: batch 23 (science and health) -> 531/889; tokens 117736
+[10:20:20] profiles: batch 24 (business and finance) -> 553/889; tokens 119106
+[10:20:29] profiles: batch 25 (education and teaching) -> 576/889; tokens 120481
+[10:20:39] profiles: batch 26 (local news and community) -> 602/889; tokens 121874
+[10:20:46] profiles: batch 27 (arts, books and culture) -> 626/889; tokens 123141
+[10:20:53] profiles: batch 28 (gaming and internet culture) -> 651/889; tokens 124296
+[10:21:02] profiles: batch 29 (climate and the environment) -> 674/889; tokens 125712
+[10:21:10] profiles: batch 30 (food, travel and lifestyle) -> 699/889; tokens 127124
+[10:21:17] profiles: batch 31 (law, justice and human rights) -> 723/889; tokens 128427
+[10:21:23] profiles: batch 32 (religion, philosophy and ethics) -> 749/889; tokens 129698
+[10:21:30] profiles: batch 33 (parenting and family life) -> 774/889; tokens 130748
+[10:21:37] profiles: batch 34 (fashion and beauty) -> 798/889; tokens 131922
+[10:21:41] profiles: batch 35 (journalism and media) -> 808/889; tokens 132577
+[10:21:48] profiles: batch 36 (cars, transport and cities) -> 833/889; tokens 133736
+[10:22:00] profiles: batch 37 (politics and public policy) -> 856/889; tokens 135052
+[10:22:07] profiles: batch 38 (technology and startups) -> 881/889; tokens 136129
+[10:22:15] profiles: batch 39 (sports) -> 905/889; tokens 137426
+[10:22:15] wrote /Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/sims/oasis/data/profiles_scale.csv (1000 profiles: 111 pilot + 889 generated)
+[10:22:15] process tokens 47972 (calls 39, refused 0); used today 137426
+[10:22:33] == run_scale ['--run', '1000', '10', '0.5', '--seed', '42', '--prior', '893', '350']; day cap 9600000, plan cap 9300000, used today 137426 ==
+[10:22:43] [scale] agents=1000 T=10 P=0.5 seed=42; tokens used today before start: 137426
+[10:23:25] [scale] step 1/10: active 479, cost 431334 (proj 491909), used today 568760, fit a=900 b=350, 42s
+[10:24:40] [scale] step 2/10: active 489, cost 536712 (proj 601782), used today 1105472, fit a=900 b=407, 75s
+[10:25:50] [scale] step 3/10: active 503, cost 669820 (proj 750963), used today 1775292, fit a=895 b=441, 70s
+[10:27:15] [scale] step 4/10: active 487, cost 753849 (proj 855923), used today 2529141, fit a=891 b=454, 86s
+[10:28:57] [scale] step 5/10: active 512, cost 911344 (proj 1040258), used today 3440485, fit a=888 b=459, 102s
+[10:30:50] [scale] step 6/10: active 501, cost 1007842 (proj 1152211), used today 4448327, fit a=885 b=463, 113s
+[10:32:58] [scale] step 7/10: active 499, cost 1122664 (proj 1309721), used today 5570991, fit a=892 b=455, 128s
+[10:35:12] [scale] step 8/10: active 522, cost 1269728 (proj 1487027), used today 6840719, fit a=900 b=447, 134s
+[10:37:42] [scale] step 9/10: active 472, cost 1211909 (proj 1456255), used today 8052628, fit a=917 b=433, 149s
+[10:37:42] [scale] STOP before step 10: projected 9769853 > plan cap 9300000
+[10:37:42] scale run: steps 9/10, stopped=step 10: projected 9769853 > plan cap 9300000, used today 8052628
+[10:37:42] process tokens 7915202 (calls 4464, refused 0); used today 8052628

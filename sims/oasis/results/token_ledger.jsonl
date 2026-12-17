@@ -1,0 +1,15 @@
+{"date": "2026-09-25", "ts": "2026-09-25T10:16:17", "proc": "25018-101604", "tag": "calibration_step1", "tokens": 21561, "prompt": 19842, "completion": 1719, "calls": 24, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:16:21", "proc": "25018-101604", "tag": "calibration_step2", "tokens": 51106, "prompt": 48342, "completion": 2764, "calls": 48, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:16:26", "proc": "25018-101604", "tag": "calibration_step3", "tokens": 89454, "prompt": 85685, "completion": 3769, "calls": 72, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:16:26", "proc": "25018-101604", "tag": "process_total", "tokens": 89454, "prompt": 85685, "completion": 3769, "calls": 72, "refused": 0, "argv": ["--calibrate"]}
+{"date": "2026-09-25", "ts": "2026-09-25T10:22:15", "proc": "25072-101658", "tag": "process_total", "tokens": 47972, "prompt": 12545, "completion": 35427, "calls": 39, "refused": 0, "argv": ["--generate-profiles", "1000"]}
+{"date": "2026-09-25", "ts": "2026-09-25T10:23:25", "proc": "25308-102228", "tag": "scale_step1", "tokens": 431334, "prompt": 398493, "completion": 32841, "calls": 479, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:24:40", "proc": "25308-102228", "tag": "scale_step2", "tokens": 968046, "prompt": 906065, "completion": 61981, "calls": 968, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:25:50", "proc": "25308-102228", "tag": "scale_step3", "tokens": 1637866, "prompt": 1546930, "completion": 90936, "calls": 1471, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:27:15", "proc": "25308-102228", "tag": "scale_step4", "tokens": 2391715, "prompt": 2274105, "completion": 117610, "calls": 1958, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:28:57", "proc": "25308-102228", "tag": "scale_step5", "tokens": 3303059, "prompt": 3159283, "completion": 143776, "calls": 2470, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:30:50", "proc": "25308-102228", "tag": "scale_step6", "tokens": 4310901, "prompt": 4141307, "completion": 169594, "calls": 2971, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:32:58", "proc": "25308-102228", "tag": "scale_step7", "tokens": 5433565, "prompt": 5237955, "completion": 195610, "calls": 3470, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:35:12", "proc": "25308-102228", "tag": "scale_step8", "tokens": 6703293, "prompt": 6483878, "completion": 219415, "calls": 3992, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:37:42", "proc": "25308-102228", "tag": "scale_step9", "tokens": 7915202, "prompt": 7671863, "completion": 243339, "calls": 4464, "refused": 0, "partial": true}
+{"date": "2026-09-25", "ts": "2026-09-25T10:37:42", "proc": "25308-102228", "tag": "process_total", "tokens": 7915202, "prompt": 7671863, "completion": 243339, "calls": 4464, "refused": 0, "argv": ["--run", "1000", "10", "0.5", "--seed", "42", "--prior", "893", "350"]}

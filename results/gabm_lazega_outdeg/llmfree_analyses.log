@@ -1,0 +1,157 @@
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random none/off s42: S1=4.45 S2=7.43 S3=0.98 S4=6.46 S5=12.45
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random none/off s43: S1=4.70 S2=5.97 S3=0.98 S4=5.55 S5=8.82
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random none/off s44: S1=4.92 S2=5.84 S3=0.99 S4=6.65 S5=12.07
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random none/on s42: S1=4.08 S2=4.81 S3=0.99 S4=4.13 S5=5.67
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random none/on s43: S1=4.57 S2=5.99 S3=0.99 S4=4.71 S5=7.28
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random none/on s44: S1=4.65 S2=4.24 S3=0.97 S4=3.49 S5=5.64
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random demographic/off s42: S1=4.45 S2=7.43 S3=0.98 S4=6.46 S5=12.45
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random demographic/off s43: S1=4.70 S2=5.97 S3=0.98 S4=5.55 S5=8.82
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random demographic/off s44: S1=4.92 S2=5.84 S3=0.99 S4=6.65 S5=12.07
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random demographic/on s42: S1=4.08 S2=4.81 S3=0.99 S4=4.13 S5=5.67
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random demographic/on s43: S1=4.57 S2=5.99 S3=0.99 S4=4.71 S5=7.28
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random demographic/on s44: S1=4.65 S2=4.24 S3=0.97 S4=3.49 S5=5.64
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random rich/off s42: S1=4.45 S2=7.43 S3=0.98 S4=6.46 S5=12.45
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random rich/off s43: S1=4.70 S2=5.97 S3=0.98 S4=5.55 S5=8.82
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random rich/off s44: S1=4.92 S2=5.84 S3=0.99 S4=6.65 S5=12.07
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random rich/on s42: S1=4.08 S2=4.81 S3=0.99 S4=4.13 S5=5.67
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random rich/on s43: S1=4.57 S2=5.99 S3=0.99 S4=4.71 S5=7.28
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+random rich/on s44: S1=4.65 S2=4.24 S3=0.97 S4=3.49 S5=5.64
+<class 'networkx.utils.decorators.argmap'> compilation 8:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+degctl demographic_off_s42_gpt-4o-mini: adv: lam2 13.2->10.4 fri: lam2 1.9->2.9 co-: lam2 4.0->4.0
+degctl demographic_off_s43_gpt-4o-mini: adv: lam2 8.1->6.9 fri: lam2 1.3->3.0 co-: lam2 4.1->4.2
+degctl demographic_off_s44_gpt-4o-mini: adv: lam2 3.8->4.1 fri: lam2 3.6->2.4 co-: lam2 3.8->4.6
+degctl demographic_on_s42_gpt-4o-mini: adv: lam2 1.3->0.7 fri: lam2 7.5->3.3 co-: lam2 9.1->9.2
+degctl demographic_on_s43_gpt-4o-mini: adv: lam2 0.2->0.4 fri: lam2 6.4->2.5 co-: lam2 7.8->7.4
+degctl demographic_on_s44_gpt-4o-mini: adv: lam2 4.4->2.9 fri: lam2 2.0->3.3 co-: lam2 5.5->6.1
+degctl none_off_s42_gpt-4o-mini: adv: lam2 0.3->0.4 fri: lam2 3.7->2.7 co-: lam2 1.5->1.0
+degctl none_off_s43_gpt-4o-mini: adv: lam2 0.2->0.7 fri: lam2 3.8->2.9 co-: lam2 7.3->7.5
+degctl none_off_s44_gpt-4o-mini: adv: lam2 0.3->0.4 fri: lam2 10.8->14.3 co-: lam2 9.2->9.2
+degctl none_on_s42_gpt-4o-mini: adv: lam2 4.1->4.2 fri: lam2 3.1->2.8 co-: lam2 3.5->4.0
+degctl none_on_s43_gpt-4o-mini: adv: lam2 4.5->4.5 fri: lam2 1.7->2.5 co-: lam2 7.3->7.5
+degctl none_on_s44_gpt-4o-mini: adv: lam2 4.2->4.4 fri: lam2 3.7->2.6 co-: lam2 9.1->9.2
+degctl rich_off_s42_gpt-4o-mini: adv: lam2 3.8->3.2 fri: lam2 3.2->3.2 co-: lam2 2.7->2.7
+degctl rich_off_s43_gpt-4o-mini: adv: lam2 0.3->1.0 fri: lam2 16.3->14.2 co-: lam2 2.0->2.6
+degctl rich_off_s44_gpt-4o-mini: adv: lam2 9.1->7.3 fri: lam2 3.2->2.9 co-: lam2 3.7->3.9
+degctl rich_on_s42_gpt-4o-mini: adv: lam2 0.6->0.5 fri: lam2 2.2->3.0 co-: lam2 5.4->5.6
+degctl rich_on_s43_gpt-4o-mini: adv: lam2 4.1->4.8 fri: lam2 3.5->3.0 co-: lam2 2.7->3.2
+degctl rich_on_s44_gpt-4o-mini: adv: lam2 4.1->4.5 fri: lam2 4.1->3.3 co-: lam2 5.5->5.6
+floor inflation advice: r_deg=1.88 beta=2.20 lambda2=0.90 R_targ=1.92
+floor inflation friendship: r_deg=2.25 beta=2.12 lambda2=2.00 R_targ=1.46
+floor inflation co-work: r_deg=2.13 beta=2.34 lambda2=0.55 R_targ=2.07
+controls.json written
+<class 'networkx.utils.decorators.argmap'> compilation 20:4: FutureWarning: laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+<class 'networkx.utils.decorators.argmap'> compilation 24:4: FutureWarning: normalized_laplacian_matrix will return a scipy.sparse array instead of a matrix in Networkx 3.0.
+[12:03:23] advice: null+floor done
+[12:03:26] friendship: null+floor done
+[12:03:30] co-work: null+floor done
+[12:03:33] 18 runs scored
+/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/run_e4_baseline_calibration.py:56: RuntimeWarning: Mean of empty slice
+  floor_raw = [float(np.nanmean([out["floor"][ly][k][i] for ly in E4.LAYERS])) for i in range(E4.N_FLOOR_SPLITS)]
+demographic/off|gpt-4o-mini degree_mmd:PASS(c=0.11,d=1.00) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:FAIL(c=0.96,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:PASS(c=0.26,d=1.00) dmeasure:PASS(c=0.11,d=1.00)
+demographic/on|gpt-4o-mini degree_mmd:PASS(c=0.26,d=1.00) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:PASS(c=0.53,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:PASS(c=0.42,d=0.98) dmeasure:PASS(c=0.10,d=1.00)
+none/off|gpt-4o-mini degree_mmd:PASS(c=0.11,d=1.00) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:FAIL(c=1.00,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:FAIL(c=0.78,d=0.43) dmeasure:PASS(c=0.07,d=1.00)
+none/on|gpt-4o-mini degree_mmd:PASS(c=0.13,d=1.00) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:FAIL(c=0.98,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:INCO(c=0.68,d=0.57) dmeasure:PASS(c=0.10,d=0.93)
+rich/off|gpt-4o-mini degree_mmd:PASS(c=0.11,d=1.00) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:FAIL(c=0.83,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:PASS(c=0.41,d=0.98) dmeasure:PASS(c=0.10,d=1.00)
+rich/on|gpt-4o-mini degree_mmd:PASS(c=0.51,d=0.93) idgg:FAIL(c=1.00,d=1.00) clustering_mmd:PASS(c=0.55,d=1.00) netlsd:PASS(c=0.00,d=1.00) portrait:INCO(c=0.70,d=0.57) dmeasure:PASS(c=0.19,d=1.00)
+aarhus_lunch max |z| over sweep: {'degree_mmd': 2.05, 'idgg': 50.4, 'clustering_mmd': 26.37, 'netlsd': 13.92, 'portrait': 17.58, 'dmeasure': 17.37}
+asnr_macaque_grooming max |z| over sweep: {'degree_mmd': 4.44, 'idgg': 13.94, 'clustering_mmd': 7.5, 'netlsd': 62.92, 'portrait': 26.69, 'dmeasure': 92.54}
+[12:03:58] done
+greedy ref sizes {'advice': 2, 'friendship': 5, 'co-work': 3} Q {'advice': 0.23, 'friendship': 0.36, 'co-work': 0.28} null med 0.971 floor med 0.453 [0.38,0.55]
+    none/off S3=0.969 c=1.00 d=0.55 FAIL
+    none/on S3=0.971 c=1.00 d=0.53 FAIL
+    demographic/off S3=0.783 c=1.00 d=1.00 FAIL
+    demographic/on S3=0.790 c=1.00 d=1.00 FAIL
+    rich/off S3=0.579 c=0.97 d=1.00 FAIL
+    rich/on S3=0.597 c=0.99 d=1.00 FAIL
+louvain ref sizes {'advice': 3, 'friendship': 6, 'co-work': 3} Q {'advice': 0.28, 'friendship': 0.36, 'co-work': 0.3} null med 0.959 floor med 0.326 [0.23,0.41]
+    none/off S3=0.956 c=1.00 d=0.53 FAIL
+    none/on S3=0.963 c=1.00 d=0.35 FAIL
+    demographic/off S3=0.613 c=1.00 d=1.00 FAIL
+    demographic/on S3=0.665 c=1.00 d=1.00 FAIL
+    rich/off S3=0.631 c=1.00 d=1.00 FAIL
+    rich/on S3=0.632 c=1.00 d=1.00 FAIL
+lpa ref sizes {'advice': 1, 'friendship': 3, 'co-work': 1} Q {'advice': 0.0, 'friendship': 0.0, 'co-work': 0.0} null med 1.005 floor med 0.465 [0.28,0.79]
+    none/off S3=0.445 c=0.39 d=1.00 PASS
+    none/on S3=0.391 c=0.30 d=1.00 PASS
+    demographic/off S3=0.269 c=0.06 d=1.00 PASS
+    demographic/on S3=0.202 c=0.00 d=1.00 PASS
+    rich/off S3=0.402 c=0.41 d=1.00 PASS
+    rich/on S3=0.169 c=0.00 d=1.00 PASS
+x0.5 degree_mmd: null 0.0125 floor 0.0156 | demographic/off: -0.0064 c=0.16 d=1.00 PASS ; rich/off: -0.0070 c=0.16 d=1.00 PASS
+x0.5 clustering_mmd: null 0.7683 floor 0.0287 | demographic/off: 0.1455 c=0.94 d=1.00 FAIL ; rich/off: 0.0797 c=0.81 d=1.00 FAIL
+x1.0 degree_mmd: null 0.0217 floor 0.0150 | demographic/off: -0.0074 c=0.11 d=1.00 PASS ; rich/off: -0.0073 c=0.11 d=1.00 PASS
+x1.0 clustering_mmd: null 0.7310 floor 0.0285 | demographic/off: 0.1679 c=0.96 d=1.00 FAIL ; rich/off: 0.0834 c=0.83 d=1.00 FAIL
+x2.0 degree_mmd: null 0.0183 floor 0.0100 | demographic/off: -0.0046 c=0.08 d=1.00 PASS ; rich/off: -0.0042 c=0.09 d=1.00 PASS
+x2.0 clustering_mmd: null 0.3911 floor 0.0156 | demographic/off: 0.1145 c=0.98 d=1.00 FAIL ; rich/off: 0.0530 c=0.84 d=1.00 FAIL
+target: {'advice': {'sd': 8.34, 'spearman_id': -0.67, 'partner_share_top15': 0.87}, 'friendship': {'sd': 5.14, 'spearman_id': -0.18, 'partner_share_top15': 0.67}, 'co-work': {'sd': 6.14, 'spearman_id': -0.4, 'partner_share_top15': 0.8}}
+llm        none/off         adv sd 5.2 rho_id +0.49 r_in -0.20 P15 0.12 | fri sd 3.6 rho_id +0.09 r_in +0.03 P15 0.56 | co- sd 5.0 rho_id +0.40 r_in +0.04 P15 0.31
+llm        none/on          adv sd 7.3 rho_id +0.59 r_in -0.19 P15 0.17 | fri sd 4.9 rho_id +0.26 r_in +0.16 P15 0.46 | co- sd 7.7 rho_id +0.58 r_in +0.02 P15 0.23
+llm        demographic/off  adv sd 7.1 rho_id -0.36 r_in +0.25 P15 0.63 | fri sd 4.4 rho_id +0.45 r_in +0.10 P15 0.25 | co- sd 6.9 rho_id +0.36 r_in +0.06 P15 0.28
+llm        demographic/on   adv sd 8.4 rho_id -0.25 r_in +0.27 P15 0.54 | fri sd 5.6 rho_id +0.37 r_in +0.14 P15 0.31 | co- sd 9.3 rho_id +0.31 r_in +0.11 P15 0.33
+llm        rich/off         adv sd 8.2 rho_id -0.84 r_in +0.63 P15 0.92 | fri sd 4.1 rho_id -0.32 r_in +0.46 P15 0.77 | co- sd 6.2 rho_id -0.59 r_in +0.31 P15 0.86
+llm        rich/on          adv sd 10.4 rho_id -0.81 r_in +0.58 P15 0.96 | fri sd 5.8 rho_id -0.44 r_in +0.41 P15 0.80 | co- sd 8.8 rho_id -0.58 r_in +0.31 P15 0.88
+random     none/off         adv sd 2.9 rho_id +0.02 r_in -0.08 P15 0.50 | fri sd 2.0 rho_id +0.09 r_in -0.06 P15 0.40 | co- sd 2.7 rho_id -0.04 r_in -0.05 P15 0.46
+random     none/on          adv sd 3.5 rho_id +0.18 r_in -0.12 P15 0.44 | fri sd 2.5 rho_id +0.03 r_in +0.03 P15 0.50 | co- sd 3.6 rho_id +0.15 r_in -0.02 P15 0.38
+random     demographic/off  adv sd 2.9 rho_id +0.02 r_in -0.08 P15 0.50 | fri sd 2.0 rho_id +0.09 r_in -0.06 P15 0.40 | co- sd 2.7 rho_id -0.04 r_in -0.05 P15 0.46
+random     demographic/on   adv sd 3.5 rho_id +0.18 r_in -0.12 P15 0.44 | fri sd 2.5 rho_id +0.03 r_in +0.03 P15 0.50 | co- sd 3.6 rho_id +0.15 r_in -0.02 P15 0.38
+random     rich/off         adv sd 2.9 rho_id +0.02 r_in -0.08 P15 0.50 | fri sd 2.0 rho_id +0.09 r_in -0.06 P15 0.40 | co- sd 2.7 rho_id -0.04 r_in -0.05 P15 0.46
+random     rich/on          adv sd 3.5 rho_id +0.18 r_in -0.12 P15 0.44 | fri sd 2.5 rho_id +0.03 r_in +0.03 P15 0.50 | co- sd 3.6 rho_id +0.15 r_in -0.02 P15 0.38
+similarity demographic/off  adv sd 4.4 rho_id -0.03 r_in +0.09 P15 0.36 | fri sd 3.0 rho_id -0.07 r_in +0.10 P15 0.51 | co- sd 4.6 rho_id +0.02 r_in +0.13 P15 0.39
+similarity demographic/on   adv sd 5.6 rho_id +0.03 r_in +0.13 P15 0.39 | fri sd 3.9 rho_id +0.02 r_in +0.12 P15 0.47 | co- sd 5.9 rho_id +0.05 r_in +0.19 P15 0.28
+similarity rich/off         adv sd 3.6 rho_id +0.42 r_in -0.18 P15 0.19 | fri sd 2.7 rho_id +0.17 r_in -0.02 P15 0.37 | co- sd 3.9 rho_id +0.18 r_in -0.00 P15 0.30
+similarity rich/on          adv sd 4.7 rho_id +0.45 r_in -0.08 P15 0.14 | fri sd 3.6 rho_id +0.26 r_in +0.07 P15 0.38 | co- sd 4.6 rho_id +0.32 r_in +0.06 P15 0.23
+exit 0

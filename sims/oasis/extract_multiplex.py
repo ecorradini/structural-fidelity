@@ -8,15 +8,16 @@ Layers (user->user, undirected, deduped):
   quote   : QUOTE_POST (post with original_post_id AND quote_content) -> author
   like    : like.post_id -> post author (liker -> author)
 
-Writes results/edges/<layer>.edges (one "u v" per line) + results/edges/meta.json.
+Writes <out>/<layer>.edges (one "u v" per line) + <out>/meta.json.
+Usage: extract_multiplex.py [DB] [OUTDIR]  (defaults: the pilot, results/edges).
 Uses only the stdlib so it runs anywhere (no SFP/camel deps).
 """
 import os, sys, json, sqlite3
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DB = os.path.join(HERE, "results", "twitter_pilot.db")
-OUT = os.path.join(HERE, "results", "edges")
+DB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "results", "twitter_pilot.db")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "results", "edges")
 
 
 def undirected_edges(pairs):

@@ -4,13 +4,13 @@ cell of the reference-model grid with three detectors (greedy modularity = the p
 asynchronous label propagation). Each detector defines its own reference partition on the real layer, its
 own configuration-model null (50 draws, scored against that partition) and its own split-half floor (the
 150 node bipartitions of the sandwich), and the verdict is re-issued with the rule of the paper. LLM-free;
-reads the saved simulated multiplexes. Output: results/gabm_lazega/s3_detectors.json"""
+reads the saved simulated multiplexes. Output: <E4.RESULTS>/s3_detectors.json (harness chosen by SFP_HARNESS)"""
 import os, sys, json, glob
 import numpy as np, networkx as nx
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "src")); sys.path.insert(0, HERE)
 import run_e4_lazega as E4
 from sfp import metrics as M, nulls as N, floor as F
-R = os.path.join(HERE, "results", "gabm_lazega"); METHODS = ("greedy", "louvain", "lpa"); N_NULL = 50
+R = E4.RESULTS; METHODS = ("greedy", "louvain", "lpa"); N_NULL = 50
 real_layers, nodes, attrs = E4.load_target(); nodes = list(nodes)
 cells = ["none/off", "none/on", "demographic/off", "demographic/on", "rich/off", "rich/on"]
 def load_sim(cell, seed, model="gpt-4o-mini"):

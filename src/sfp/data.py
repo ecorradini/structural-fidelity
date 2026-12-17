@@ -189,6 +189,35 @@ def load_lazega():
     return layers, nodes, attrs
 
 
+def load_lazega_out_degrees(direction="out"):
+    """Per-layer out-degree of every Lazega node in the directed survey data
+    (number of colleagues each lawyer named), before the union symmetrization
+    applied by load_lazega(); direction="in" gives the number of times each
+    lawyer was named. Returns {layer_label: {node: degree}}."""
+    dd = _ensure_downloaded("lazega")
+    lab = {}
+    with open(os.path.join(dd, "Lazega-Law-Firm_layers.txt")) as f:
+        next(f)
+        for line in f:
+            p = line.split()
+            if len(p) >= 2:
+                lab[int(p[0])] = p[1]
+    arcs = {lid: set() for lid in lab}
+    with open(os.path.join(dd, "Lazega-Law-Firm_multiplex.edges")) as f:
+        for line in f:
+            p = line.split()
+            if len(p) >= 3 and int(p[0]) in arcs and p[1] != p[2]:
+                arcs[int(p[0])].add((int(p[1]), int(p[2])))
+    _, nodes, _ = load_lazega()
+    out = {}
+    for lid, A in arcs.items():
+        od = {i: 0 for i in nodes}
+        for u, v in A:
+            od[u if direction == "out" else v] += 1
+        out[lab[lid]] = od
+    return out
+
+
 def load_euair():
     """EU Air Transportation multiplex (37 airline layers). Returns (layers, nodes)."""
     dd = _ensure_downloaded("euair")

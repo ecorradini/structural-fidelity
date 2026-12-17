@@ -1,0 +1,54 @@
+{
+ "tag": "calibration",
+ "n": 24,
+ "T": 3,
+ "p": 1.0,
+ "seed": 42,
+ "db": "/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/sims/oasis/results/twitter_calibration.db",
+ "steps": [
+  {
+   "t": 1,
+   "n_active": 24,
+   "sum_k": 0,
+   "cost": 21561,
+   "secs": 7.3,
+   "projected": 82800,
+   "refused_total": 0
+  },
+  {
+   "t": 2,
+   "n_active": 24,
+   "sum_k": 24,
+   "cost": 29545,
+   "secs": 3.9,
+   "projected": 49635,
+   "refused_total": 0
+  },
+  {
+   "t": 3,
+   "n_active": 24,
+   "sum_k": 48,
+   "cost": 38348,
+   "secs": 4.6,
+   "projected": 43158,
+   "refused_total": 0
+  }
+ ],
+ "stopped": null,
+ "fit": {
+  "a": 892.6875000000005,
+  "b": 349.72916666666725
+ },
+ "secs": 16,
+ "actions_per_agent": {
+  "mean": 3.0,
+  "max": 3
+ },
+ "meter": {
+  "prompt": 85685,
+  "completion": 3769,
+  "calls": 72,
+  "refused": 0
+ },
+ "used_today_after": 89454
+}

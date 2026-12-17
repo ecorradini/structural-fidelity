@@ -1,0 +1,37 @@
+[10:48:53] == run_e4_lazega phase=all dry_run=True results=/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/results/gabm_lazega_dryrun_outdeg ==
+[10:48:53] building target, nulls, thresholds
+[10:48:59] sandwich anchors + floor bootstrap
+[10:49:08] none_off_s42_gpt-4o-mini: S1=4.45 S2=7.43 S3=0.980 S4=6.46 S5=12.45 edges={'advice': 714, 'friendship': 398, 'co-work': 716} prompts=1152 tokens_total=114512
+[10:49:09] none_off_s43_gpt-4o-mini: S1=4.55 S2=6.12 S3=0.964 S4=6.35 S5=11.77 edges={'advice': 711, 'friendship': 399, 'co-work': 718} prompts=1152 tokens_total=229024
+[10:49:09] none_off_s44_gpt-4o-mini: S1=4.68 S2=7.76 S3=0.964 S4=6.25 S5=11.73 edges={'advice': 714, 'friendship': 396, 'co-work': 721} prompts=1152 tokens_total=343536
+[10:49:09] none_on_s42_gpt-4o-mini: S1=4.17 S2=4.30 S3=0.972 S4=3.11 S5=5.04 edges={'advice': 708, 'friendship': 398, 'co-work': 718} prompts=1152 tokens_total=458048
+[10:49:10] none_on_s43_gpt-4o-mini: S1=4.35 S2=5.08 S3=0.971 S4=2.66 S5=1.84 edges={'advice': 710, 'friendship': 397, 'co-work': 715} prompts=1152 tokens_total=572560
+[10:49:10] none_on_s44_gpt-4o-mini: S1=4.55 S2=4.97 S3=0.969 S4=5.74 S5=8.60 edges={'advice': 709, 'friendship': 397, 'co-work': 715} prompts=1152 tokens_total=687072
+[10:49:11] demographic_off_s42_gpt-4o-mini: S1=5.02 S2=6.69 S3=0.977 S4=5.93 S5=11.74 edges={'advice': 705, 'friendship': 398, 'co-work': 717} prompts=1152 tokens_total=894896
+[10:49:11] demographic_off_s43_gpt-4o-mini: S1=4.41 S2=6.35 S3=0.970 S4=4.10 S5=10.00 edges={'advice': 713, 'friendship': 398, 'co-work': 718} prompts=1152 tokens_total=1102720
+[10:49:11] demographic_off_s44_gpt-4o-mini: S1=4.55 S2=6.51 S3=0.977 S4=5.68 S5=10.14 edges={'advice': 713, 'friendship': 398, 'co-work': 715} prompts=1152 tokens_total=1310544
+[10:49:12] demographic_on_s42_gpt-4o-mini: S1=4.47 S2=4.52 S3=0.987 S4=2.42 S5=4.63 edges={'advice': 713, 'friendship': 399, 'co-work': 713} prompts=1152 tokens_total=1518368
+[10:49:12] demographic_on_s43_gpt-4o-mini: S1=4.42 S2=4.66 S3=0.979 S4=3.40 S5=8.89 edges={'advice': 709, 'friendship': 395, 'co-work': 719} prompts=1152 tokens_total=1726192
+[10:49:13] demographic_on_s44_gpt-4o-mini: S1=4.71 S2=4.37 S3=0.978 S4=2.67 S5=8.97 edges={'advice': 708, 'friendship': 396, 'co-work': 716} prompts=1152 tokens_total=1934016
+[10:49:13] rich_off_s42_gpt-4o-mini: S1=4.94 S2=6.42 S3=0.945 S4=6.70 S5=13.62 edges={'advice': 708, 'friendship': 398, 'co-work': 718} prompts=1152 tokens_total=2310231
+[10:49:14] rich_off_s43_gpt-4o-mini: S1=4.64 S2=6.26 S3=0.993 S4=5.28 S5=5.60 edges={'advice': 712, 'friendship': 398, 'co-work': 722} prompts=1152 tokens_total=2686526
+[10:49:14] rich_off_s44_gpt-4o-mini: S1=5.02 S2=7.06 S3=0.969 S4=7.09 S5=11.02 edges={'advice': 709, 'friendship': 397, 'co-work': 719} prompts=1152 tokens_total=3062680
+[10:49:15] rich_on_s42_gpt-4o-mini: S1=4.45 S2=4.85 S3=1.003 S4=2.48 S5=5.21 edges={'advice': 705, 'friendship': 397, 'co-work': 720} prompts=1152 tokens_total=3438831
+[10:49:15] rich_on_s43_gpt-4o-mini: S1=3.69 S2=4.69 S3=0.973 S4=4.98 S5=7.75 edges={'advice': 713, 'friendship': 399, 'co-work': 719} prompts=1152 tokens_total=3815017
+[10:49:16] rich_on_s44_gpt-4o-mini: S1=4.67 S2=4.36 S3=0.988 S4=2.36 S5=4.60 edges={'advice': 712, 'friendship': 398, 'co-work': 721} prompts=1152 tokens_total=4190969
+[10:49:16] grid done=True; calls=20736 in=4091501 out=99468
+[10:49:16] demographic_off_s42_gpt-4.1-nano: S1=4.45 S3=0.980 tokens_total=207824
+[10:49:17] demographic_off_s43_gpt-4.1-nano: S1=4.55 S3=0.964 tokens_total=415648
+[10:49:17] demographic_off_s44_gpt-4.1-nano: S1=4.68 S3=0.964 tokens_total=623472
+[10:49:17] demographic_off_s42_gpt-4.1: S1=4.45 S3=0.980 tokens_total=207824
+[10:49:18] demographic_off_s43_gpt-4.1: S1=4.55 S3=0.964 tokens_total=415648
+[10:49:18] demographic_off_s44_gpt-4.1: S1=4.68 S3=0.964 tokens_total=623472
+[10:49:18] analysis: 24 runs, 6 main cells; verdicts.json written
+[12:32:52] == run_e4_lazega phase=variants dry_run=True results=/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/results/gabm_lazega_dryrun_outdeg ==
+[12:32:52] borderline_none_on_s45_gpt-4o-mini: S1=4.49 S2=4.69 S3=0.981 S4=4.13 S5=4.98 edges={'advice': 711, 'friendship': 395, 'co-work': 719} prompts=1152 calls=1152 tokens=114512 tokens_total=114512
+[12:32:53] borderline_none_on_s46_gpt-4o-mini: S1=4.75 S2=4.64 S3=0.983 S4=3.15 S5=5.66 edges={'advice': 710, 'friendship': 395, 'co-work': 719} prompts=1152 calls=1152 tokens=114512 tokens_total=229024
+[12:32:53] borderline_demographic_off_s45_gpt-4o-mini: S1=4.70 S2=6.54 S3=0.981 S4=5.71 S5=12.50 edges={'advice': 713, 'friendship': 395, 'co-work': 716} prompts=1152 calls=1152 tokens=207824 tokens_total=436848
+[12:32:53] borderline_demographic_off_s46_gpt-4o-mini: S1=4.44 S2=6.90 S3=0.988 S4=5.90 S5=7.75 edges={'advice': 709, 'friendship': 397, 'co-work': 721} prompts=1152 calls=1152 tokens=207824 tokens_total=644672
+[12:32:53] borderline_rich_off_s45_gpt-4o-mini: S1=4.77 S2=5.88 S3=0.981 S4=5.20 S5=10.07 edges={'advice': 706, 'friendship': 396, 'co-work': 719} prompts=1152 calls=1152 tokens=376213 tokens_total=1020885
+[12:32:53] borderline_rich_off_s46_gpt-4o-mini: S1=4.61 S2=5.72 S3=0.978 S4=5.49 S5=9.13 edges={'advice': 708, 'friendship': 397, 'co-work': 716} prompts=1152 calls=1152 tokens=376335 tokens_total=1397220
+[12:32:53] variants done=True; calls=6912 in=1364064 out=33156

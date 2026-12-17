@@ -1,0 +1,9 @@
+S1 {'richness': (89.3, 0.0, 0.0), 'recommender': (3.6, 0.081, 0.0827), 'interaction': (2.6, 0.112, 0.1117)}
+S2 {'richness': (45.6, 0.0, 0.0), 'recommender': (7.3, 0.019, 0.0204), 'interaction': (31.9, 0.0, 0.0)}
+S3 {'richness': (552.5, 0.0, 0.0), 'recommender': (0.9, 0.359, 0.3701), 'interaction': (0.3, 0.771, 0.765)}
+S4 {'richness': (155.4, 0.0, 0.0), 'recommender': (608.9, 0.0, 0.0), 'interaction': (55.1, 0.0, 0.0001)}
+S5 {'richness': (2.8, 0.104, 0.1039), 'recommender': (6.0, 0.03, 0.0307), 'interaction': (0.3, 0.743, 0.7447)}
+demographic/off {'llm': {'advice': 0.258, 'friendship': 0.212, 'co-work': 0.251}, 'homophily': {'advice': 0.275, 'friendship': 0.215, 'co-work': 0.269}, 'random': {'advice': 0.187, 'friendship': 0.115, 'co-work': 0.211}, 'config': {'advice': 0.154, 'friendship': 0.087, 'co-work': 0.148}}
+rich/off {'llm': {'advice': 0.292, 'friendship': 0.263, 'co-work': 0.32}, 'homophily': {'advice': 0.301, 'friendship': 0.254, 'co-work': 0.286}, 'random': {'advice': 0.187, 'friendship': 0.115, 'co-work': 0.211}, 'config': {'advice': 0.154, 'friendship': 0.087, 'co-work': 0.148}}
+corr(D_beta, D_rdeg) over 54 simulated layers: 0.36
+exit 0

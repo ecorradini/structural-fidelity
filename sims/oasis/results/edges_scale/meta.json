@@ -1,0 +1,26 @@
+{
+  "db": "results/twitter_scale.db",
+  "n_users": 1000,
+  "layers": {
+    "follow": {
+      "edges": 8,
+      "nodes": 15
+    },
+    "repost": {
+      "edges": 1859,
+      "nodes": 894
+    },
+    "quote": {
+      "edges": 1924,
+      "nodes": 969
+    },
+    "like": {
+      "edges": 787,
+      "nodes": 609
+    },
+    "interaction": {
+      "edges": 2748,
+      "nodes": 986
+    }
+  }
+}

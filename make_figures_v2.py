@@ -13,6 +13,7 @@ from matplotlib import rcParams
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results"); OUT = os.path.join(HERE, "..", "paper", "figures"); os.makedirs(OUT, exist_ok=True)
+E3DIR = "gabm_lazega_outdeg"   # E3 harness reported in the paper (budgets proportional to the real out-degrees)
 rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
                  "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "legend.fontsize": 7,
                  "xtick.labelsize": 7, "ytick.labelsize": 7, "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -47,8 +48,8 @@ def fig_calibration():
 
 
 # ---------------------------------------------------------------- E0 sandwich (Lazega target)
-def fig_sandwich():
-    S = json.load(open(os.path.join(RES, "gabm_lazega", "sandwich.json")))
+def fig_sandwich(resdir=E3DIR):
+    S = json.load(open(os.path.join(RES, resdir, "sandwich.json")))
     fig, axes = plt.subplots(1, 5, figsize=(W2, 48 * MM))
     for ax, c in zip(axes, COMP):
         raw = np.array(S["floor"][c]["raw"]); raw = raw[np.isfinite(raw)]
@@ -56,9 +57,9 @@ def fig_sandwich():
         ax.scatter([0], [S["null_floor"][c]], marker="s", color="black", zorder=3)
         ax.scatter([1], [S["classical"][c]], marker="^", color="black", zorder=3)
         try:
-            rn = json.load(open(os.path.join(RES, "gabm_lazega", "controls.json")))["random_nominator"]["mean"][c]
+            rn = json.load(open(os.path.join(RES, resdir, "controls.json")))["random_nominator"]["by_cell"]["demographic/off"][c]   # recommender off, as in the sandwich table
             ax.scatter([3], [rn], marker="D", color="#d62728", zorder=3)
-            hm = json.load(open(os.path.join(RES, "gabm_lazega", "controls_homophily.json")))["by_cell"]["demographic/off"][c]["mean"]
+            hm = json.load(open(os.path.join(RES, resdir, "controls_homophily.json")))["by_cell"]["demographic/off"][c]["mean"]
             ax.scatter([4], [hm], marker="v", color="#2ca02c", zorder=3)
             ax.set_xticks([0, 1, 2, 3, 4]); ax.set_xticklabels(["null", "DCSBM", "real-vs-real", "random nom.", "attr.-sim. nom."], rotation=35, ha="right"); ax.set_xlim(-0.6, 4.6)
         except Exception:
@@ -80,7 +81,8 @@ def fig_sweep(csvname, outname):
         v = np.array([float(x[k]) for x in rows]); rng_ = np.nanmax(v) - np.nanmin(v)
         y = (v - np.nanmin(v)) / rng_ if rng_ > 1e-9 else np.zeros_like(v)
         b.plot(r, y, marker=MK[i], ls=LS[i % len(LS)], label=lab + (" (flat)" if rng_ <= 1e-9 else ""))
-    b.set_ylabel("baseline, rescaled to [0, 1]"); b.set_xlabel("degree assortativity $r_{\\deg}$ of the rewired graph"); b.legend(frameon=False, ncol=2); label(b, "(b)")
+    b.set_ylabel("baseline, rescaled to [0, 1]"); b.set_xlabel("degree assortativity $r_{\\deg}$ of the rewired graph"); label(b, "(b)")
+    b.legend(frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.24), columnspacing=1.0, handletextpad=0.4)   # below the axes: inside it covered the curves
     save(fig, outname)
 
 
@@ -124,49 +126,52 @@ def fig_threetier():
 
 
 # ---------------------------------------------------------------- E4 profiles + model size
-def _floor_band(ax, V, c, x0, x1):
+def _floor_band(ax, V, c, x0, x1, resdir=E3DIR):
     f = V["floor"][c]; ax.axhspan(f["q05"], f["q95"], color="#cccccc", alpha=0.5, lw=0); ax.axhline(f["median"], color="black", lw=0.8)
     ax.axhline(V["null_floor"][c], color="black", lw=0.8, ls=":"); ax.axhline(V["classical"][c], color="black", lw=0.8, ls="--")
     try:
-        Cc = json.load(open(os.path.join(RES, "gabm_lazega", "controls.json")))["random_nominator"]["mean"][c]
+        Cc = json.load(open(os.path.join(RES, resdir, "controls.json")))["random_nominator"]["by_cell"]["demographic/off"][c]   # recommender off
         ax.axhline(Cc, color="#d62728", lw=0.8, ls=(0, (1, 1)))
     except Exception:
         pass
     try:
-        Hc = json.load(open(os.path.join(RES, "gabm_lazega", "controls_homophily.json")))["by_cell"]["demographic/off"][c]["mean"]
+        Hc = json.load(open(os.path.join(RES, resdir, "controls_homophily.json")))["by_cell"]["demographic/off"][c]["mean"]
         ax.axhline(Hc, color="#2ca02c", lw=0.8, ls=(0, (3, 1, 1, 1)))
     except Exception:
         pass
 
 
-def fig_gabm_profiles(resdir="gabm_lazega"):
+def fig_gabm_profiles(resdir=E3DIR):
     V = json.load(open(os.path.join(RES, resdir, "verdicts.json")))
     cells = list(V["cells"].keys()); order = [c for c in ["none/off", "none/on", "demographic/off", "demographic/on", "rich/off", "rich/on"] if c in cells]
-    fig, axes = plt.subplots(1, 5, figsize=(W2, 55 * MM))
+    # small-format journal: 119 mm wide, lettering >= 7 pt at final size (2 x 3 grid, legend in the last cell)
+    fig, grid = plt.subplots(2, 3, figsize=(W1, 112 * MM), gridspec_kw={"wspace": 0.38, "hspace": 0.62})
+    axes = list(grid.flat[:5]); lax = grid.flat[5]; lax.axis("off")
     for ax, c in zip(axes, COMP):
-        _floor_band(ax, V, c, -0.5, len(order) - 0.5)
+        _floor_band(ax, V, c, -0.5, len(order) - 0.5, resdir)
         for i, cell in enumerate(order):
             vals = V["cells"][cell][c]["values"]; verdict = V["cells"][cell][c]["verdict"]
             mk = {"FAIL": "X", "PASS": "o", "INCONCLUSIVE": "s"}.get(verdict, "s")
             ax.scatter([i] * len(vals), vals, marker=mk, color=CLR[c], s=16, zorder=3)
-        ax.set_xticks(range(len(order))); ax.set_xticklabels([o.replace("demographic", "demo").replace("/", "\n") for o in order], fontsize=6)
-        ax.set_title(f"${c[0]}_{c[1]}$", fontsize=8)
-    axes[0].set_ylabel("component value (per seed)")
+        ax.set_xticks(range(len(order))); ax.set_xticklabels([o.replace("demographic", "demo.") for o in order], fontsize=7, rotation=90)
+        ax.set_xlim(-0.6, len(order) - 0.4); ax.set_title(f"${c[0]}_{c[1]}$", fontsize=8)
+    axes[0].set_ylabel("component value (per seed)"); axes[3].set_ylabel("component value (per seed)")
     from matplotlib.lines import Line2D
-    fig.legend(handles=[Line2D([], [], color="black", lw=0.8, label="real-vs-real floor, median"), Line2D([], [], color="#cccccc", lw=6, alpha=0.5, label="floor, 90% band"),
-                        Line2D([], [], color="black", lw=0.8, ls=":", label="null floor"), Line2D([], [], color="black", lw=0.8, ls="--", label="DCSBM reference"), Line2D([], [], color="#d62728", lw=0.8, ls=(0, (1, 1)), label="random nominator"), Line2D([], [], color="#2ca02c", lw=0.8, ls=(0, (3, 1, 1, 1)), label="attribute-similarity nominator (demographic)"),
+    fig.legend(handles=[Line2D([], [], color="black", lw=0.8, label="real-vs-real floor,\nmedian"), Line2D([], [], color="#cccccc", lw=6, alpha=0.5, label="floor, 90% band"),
+                        Line2D([], [], color="black", lw=0.8, ls=":", label="null floor"), Line2D([], [], color="black", lw=0.8, ls="--", label="DCSBM reference"), Line2D([], [], color="#d62728", lw=0.8, ls=(0, (1, 1)), label="random nominator"), Line2D([], [], color="#2ca02c", lw=0.8, ls=(0, (3, 1, 1, 1)), label="attribute-similarity\nnominator (demographic)"),
                         Line2D([], [], marker="X", color="grey", ls="", label="FAIL"), Line2D([], [], marker="s", color="grey", ls="", label="inconclusive"), Line2D([], [], marker="o", color="grey", ls="", label="PASS")],
-               frameon=False, fontsize=6.5, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.24))
+               frameon=False, fontsize=7, loc="center left", ncol=1, bbox_to_anchor=(lax.get_position().x0 - 0.05, lax.get_position().y0 + lax.get_position().height / 2),
+               handlelength=2.2, labelspacing=0.55)
     save(fig, "gabm_profiles.pdf")
 
 
-def fig_model_size(resdir="gabm_lazega"):
+def fig_model_size(resdir=E3DIR):
     V = json.load(open(os.path.join(RES, resdir, "verdicts.json"))); ms = V.get("model_size", {})
     if not ms: print("no model-size data"); return
     order = [m for m in ["gpt-4.1-nano", "gpt-4o-mini", "gpt-4.1", "gpt-5"] if m in ms]
     fig, axes = plt.subplots(1, 5, figsize=(W2, 50 * MM))
     for ax, c in zip(axes, COMP):
-        _floor_band(ax, V, c, -0.5, len(order) - 0.5)
+        _floor_band(ax, V, c, -0.5, len(order) - 0.5, resdir)
         for i, m in enumerate(order):
             vals = ms[m][c]["values"]; mk = {"FAIL": "X", "PASS": "o", "INCONCLUSIVE": "s"}.get(ms[m][c].get("verdict", ""), "s")
             ax.scatter([i] * len(vals), vals, marker=mk, color=CLR[c], s=16, zorder=3)

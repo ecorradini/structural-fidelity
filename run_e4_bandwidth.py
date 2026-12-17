@@ -2,13 +2,13 @@
 """Kernel-bandwidth sensitivity of the two MMD baselines (review request): degree-MMD and clustering-MMD
 are recomputed with the median-heuristic bandwidth multiplied by 0.5, 1 and 2, each with its own
 configuration-model null (20 draws per layer), split-half floor (150 bipartitions) and verdict, on the
-two persona cells of the reference model. LLM-free. Output: results/gabm_lazega/bandwidth.json"""
+two persona cells of the reference model. LLM-free. Output: <E4.RESULTS>/bandwidth.json (harness chosen by SFP_HARNESS)"""
 import os, sys, json
 import numpy as np, networkx as nx
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "src")); sys.path.insert(0, HERE)
 import run_e4_lazega as E4
 from sfp import nulls as N, floor as F, baselines as B
-R = os.path.join(HERE, "results", "gabm_lazega")
+R = E4.RESULTS
 real_layers, nodes, attrs = E4.load_target(); nodes = list(nodes)
 FUNCS = {"degree_mmd": lambda G, H: B.degree_mmd(G, H)["mmd2"], "clustering_mmd": B.clustering_mmd}
 def load_sim(cell, seed):

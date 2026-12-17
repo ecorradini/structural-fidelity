@@ -1,99 +1,140 @@
 #!/usr/bin/env python3
 """
-E5: Apply the SFP to a NATIVE OASIS output (blocker B1, cheap pilot).
+E4 of the paper (script name kept from the first numbering): the SFP applied to
+a native OASIS output.
 
-OASIS (a real LLM-agent social simulator) was run for ~111 agents over 4 steps
-(sims/oasis/run_pilot.py); its SQLite social graph was exported to per-layer
-edge lists (sims/oasis/extract_multiplex.py). Here we feed that genuine
-LLM-agent multiplex through the SFP, demonstrating end to end that the metric
-is simulator-agnostic (it consumes any multiplex edge list, no white-box
-access) and that S4 (friendship paradox) and S5 (spectral/percolation) -- the
-components dropped from the n=80 GABM table for noise -- produce stable
-null-calibrated values on a native system output.
+Reads the per-layer edge lists exported by sims/oasis/extract_multiplex.py
+(follow, repost, quote, like; user ids of the OASIS database) and reports the
+SFP structural fingerprint of the multiplex: every functional with its
+position, in null standard deviations, relative to a degree-preserving
+configuration-model null (single-layer functionals) or to the layer-shuffle
+null (inter-layer coupling). No platform-matched real reference exists, so
+there is no real-vs-real floor and no verdict: this is the fingerprint the SFP
+returns on a system we did not build, at the scale of the run.
 
-This is a PIPELINE-VALIDATION pilot, not a fidelity verdict: with no
-platform-matched real X/Reddit reference in hand we report the OASIS multiplex's
-SFP structural fingerprint (each component's value and its position, in null
-standard deviations, relative to a degree-preserving configuration-model null).
-A full sim-vs-real comparison at the 10^4-10^6 scale is the next step.
+Single-layer functionals, on the active nodes of each layer: r_deg (S1),
+r_a on the agents' topical focus (S1; generated profiles only), beta (S4),
+lambda_2 of the giant component and the robustness index R (S5), greedy
+modularity Q (the community structure S3 compares). Inter-layer: aligned
+degree correlation rho_12 and edge-overlap Jaccard for every layer pair (S2).
 
-Deterministic given the exported edge lists. Outputs ->
-results/oasis/sfp_profile.json.
+Usage: run_e5_oasis.py [--edges DIR] [--profiles CSV] [--label NAME] [--n-null 200]
+Output: results/oasis/sfp_profile_<label>.json
 """
-import os, sys, json
+import os, sys, json, time, argparse
 import numpy as np
 import networkx as nx
+import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "src"))
 from sfp import metrics as M, nulls as N  # noqa: E402
 
-EDGES = os.path.join(HERE, "sims", "oasis", "results", "edges")
-OUT = os.path.join(HERE, "results", "oasis")
-LAYERS = ["repost", "quote", "like"]      # follow layer was empty in the pilot
+M.DENSE_LAMBDA2_MAX = 3000          # exact dense eigensolver at this size (networkx's TraceMIN can stall)
+LAYERS = ["follow", "repost", "quote", "like"]
 SEED = 42
-N_NULL = 200
-FUNCS = ["r_deg", "beta", "lambda2", "pc"]
+MIN_EDGES = 50                      # a layer with fewer edges is reported but not profiled
 
 
-def load_layer(name):
+def load_layer(path):
     G = nx.Graph()
-    with open(os.path.join(EDGES, f"{name}.edges")) as f:
-        for line in f:
-            u, v = line.split()
-            G.add_edge(u, v)
+    if os.path.exists(path):
+        with open(path) as f:
+            for line in f:
+                u, v = line.split()
+                G.add_edge(int(u), int(v))
     return G
 
 
-def z_vs_null(G, value, func):
-    ens = N.ensemble_single(G, attr=None, n_samples=N_NULL, base_seed=SEED, sampler="config")
-    s = N.summarize(ens[func])
-    sd = s["sd"] if s["sd"] and np.isfinite(s["sd"]) and s["sd"] > 0 else float("nan")
-    return (value - s["mean"]) / sd if np.isfinite(sd) else float("nan"), s["mean"], sd
+def focus_assortativity(G, focus):
+    H = G.subgraph([n for n in G.nodes() if isinstance(focus.get(n), str) and focus.get(n)]).copy()
+    if H.number_of_edges() < 3:
+        return float("nan")
+    nx.set_node_attributes(H, {n: focus[n] for n in H.nodes()}, "focus")
+    try:
+        return float(nx.attribute_assortativity_coefficient(H, "focus"))
+    except Exception:
+        return float("nan")
+
+
+def modularity(G):
+    if G.number_of_edges() == 0:
+        return float("nan"), 0
+    cover = M.detect_communities(G, method="greedy", seed=SEED)
+    return float(nx.community.modularity(G, cover)), len(cover)
+
+
+def functionals(G, focus):
+    Q, ncom = modularity(G)
+    return {"r_deg": M.degree_assortativity(G), "r_focus": focus_assortativity(G, focus),
+            "beta": M.friendship_paradox_beta(G), "lambda2": M.algebraic_connectivity(G, seed=SEED),
+            "R_targ": M.robustness_index(G, "targeted"), "Q": Q, "n_communities": ncom}
+
+
+def z(value, draws):
+    d = np.array([x for x in draws if x is not None and np.isfinite(x)], float)
+    if len(d) < 3 or not np.isfinite(value) or d.std() == 0:
+        return float("nan"), float("nan"), float("nan")
+    return float((value - d.mean()) / d.std()), float(d.mean()), float(d.std())
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
-    layers = {ly: load_layer(ly) for ly in LAYERS}
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--edges", default=os.path.join(HERE, "sims", "oasis", "results", "edges"))
+    ap.add_argument("--profiles", default="")
+    ap.add_argument("--label", default="pilot")
+    ap.add_argument("--n-null", type=int, default=200)
+    args = ap.parse_args()
+    out_dir = os.path.join(HERE, "results", "oasis"); os.makedirs(out_dir, exist_ok=True)
+    focus = {}
+    if args.profiles:
+        df = pd.read_csv(args.profiles, index_col=0)
+        # OASIS user ids equal the agent ids, i.e. the 0-based rows of the profile file (column user_id)
+        focus = {int(i): (f if isinstance(f, str) and f else None) for i, f in zip(df["user_id"], df.get("focus", pd.Series([None] * len(df))))}
+    layers = {ly: load_layer(os.path.join(args.edges, f"{ly}.edges")) for ly in LAYERS}
+    rep_small = {ly: G.number_of_edges() for ly, G in layers.items() if G.number_of_edges() < MIN_EDGES}
+    layers = {ly: G for ly, G in layers.items() if G.number_of_edges() >= MIN_EDGES}
     nodes = sorted(set().union(*[set(G.nodes()) for G in layers.values()]))
-    sizes = {ly: (G.number_of_nodes(), G.number_of_edges()) for ly, G in layers.items()}
-    print(f"OASIS multiplex: {len(nodes)} nodes, layers={sizes}")
-
-    report = {"source": "OASIS twitter pilot (gpt-4o-mini, ~111 agents, 4 steps)",
-              "n_nodes_union": len(nodes), "layers": {}, "interlayer_S2": {}}
-
-    # per-layer single-layer SFP components (S1=r_deg, S4=beta, S5=lambda2/pc)
+    t0 = time.time()
+    rep = {"label": args.label, "edges_dir": args.edges, "n_null": args.n_null, "n_nodes_union": len(nodes),
+           "layers": {}, "interlayer": {}, "layers_too_small": rep_small}
     for ly, G in layers.items():
-        f = M.single_layer_functionals(G, attr=None, seed=SEED)
-        comp = {}
-        for func in FUNCS:
-            val = f[func]
-            z, mu, sd = z_vs_null(G, val, func)
-            comp[func] = {"value": float(val) if np.isfinite(val) else None,
-                          "null_mean": float(mu) if np.isfinite(mu) else None,
-                          "null_sd": float(sd) if np.isfinite(sd) else None,
-                          "z_null_sd": float(z) if np.isfinite(z) else None}
-        cover = M.detect_communities(G, method="greedy", seed=SEED)
-        report["layers"][ly] = {"n": G.number_of_nodes(), "m": G.number_of_edges(),
-                                "S1_r_deg": comp["r_deg"], "S4_beta": comp["beta"],
-                                "S5_lambda2": comp["lambda2"], "S5_pc": comp["pc"],
-                                "n_communities": len(cover)}
-        print(f"  {ly:8} n={G.number_of_nodes():3d} m={G.number_of_edges():4d} "
-              f"r_deg={comp['r_deg']['value']:+.3f}(z={comp['r_deg']['z_null_sd']:+.2f}) "
-              f"beta={comp['beta']['value']:.3f}(z={comp['beta']['z_null_sd']:+.2f}) "
-              f"lambda2={comp['lambda2']['value']:.3f}(z={comp['lambda2']['z_null_sd']:+.2f}) "
-              f"comm={len(cover)}")
-
-    # inter-layer S2 core: aligned degree correlation rho_12 between each layer pair
-    il = M.interlayer_degree_correlation(layers, nodes)
-    for pair, d in il.items():
-        report["interlayer_S2"][str(pair)] = {k: (float(v) if isinstance(v, (int, float)) and np.isfinite(v) else v)
-                                               for k, v in d.items()}
-        print(f"  inter-layer {pair}: {d}")
-
-    with open(os.path.join(OUT, "sfp_profile.json"), "w") as f:
-        json.dump(report, f, indent=2)
-    print(f"\nwrote {os.path.join(OUT, 'sfp_profile.json')}")
+        f = functionals(G, focus)
+        null = {k: [] for k in f}
+        for s in range(args.n_null):
+            H = N.config_model_sample(G, SEED + 1 + s)
+            fh = functionals(H, focus)
+            for k in f:
+                null[k].append(fh[k])
+        degs = np.array([d for _, d in G.degree()], float)
+        entry = {"n_active": G.number_of_nodes(), "m": G.number_of_edges(), "mean_degree": float(degs.mean()),
+                 "max_degree": int(degs.max()), "n_communities": f["n_communities"]}
+        for k in ("r_deg", "r_focus", "beta", "lambda2", "R_targ", "Q"):
+            zz, mu, sd = z(f[k], null[k])
+            entry[k] = {"value": f[k], "null_mean": mu, "null_sd": sd, "z": zz}
+        rep["layers"][ly] = entry
+        print(f"{ly:7s} n={entry['n_active']:4d} m={entry['m']:5d} <k>={entry['mean_degree']:.2f} kmax={entry['max_degree']:3d} | "
+              + " ".join(f"{k}={entry[k]['value']:+.3f}(z={entry[k]['z']:+.1f})" for k in ("r_deg", "r_focus", "beta", "lambda2", "R_targ", "Q")),
+              flush=True)
+    rho = M.interlayer_degree_correlation(layers, nodes); ov = M.edge_overlap_jaccard(layers)
+    null_rho, null_ov = {k: [] for k in rho}, {k: [] for k in ov}
+    for s in range(args.n_null):
+        Hs = N.layer_shuffle_sample(layers, nodes, SEED + 1 + s)
+        r_s = M.interlayer_degree_correlation(Hs, nodes); o_s = M.edge_overlap_jaccard(Hs)
+        for k in rho:
+            null_rho[k].append(r_s[k]["pearson"])
+        for k in ov:
+            null_ov[k].append(o_s.get(k, float("nan")))
+    for k in rho:
+        zr, mr, sr = z(rho[k]["pearson"], null_rho[k]); zo, mo, so = z(ov.get(k, float("nan")), null_ov.get(k, []))
+        rep["interlayer"][str(k)] = {"rho": rho[k]["pearson"], "rho_z": zr, "rho_null_mean": mr,
+                                     "jaccard": ov.get(k), "jaccard_z": zo, "jaccard_null_mean": mo}
+        print(f"  {str(k):28s} rho={rho[k]['pearson']:+.3f} (z={zr:+.1f})  jaccard={ov.get(k, float('nan')):.3f} (z={zo:+.1f})", flush=True)
+    rep["secs"] = round(time.time() - t0, 1)
+    out = os.path.join(out_dir, f"sfp_profile_{args.label}.json")
+    with open(out, "w") as fh:
+        json.dump(rep, fh, indent=1, default=float)
+    print(f"wrote {out} ({rep['secs']} s)")
 
 
 if __name__ == "__main__":

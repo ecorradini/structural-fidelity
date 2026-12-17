@@ -33,7 +33,13 @@ sys.path.insert(0, os.path.join(HERE, "src"))
 from sfp import data, metrics as M, nulls as N, baselines as B, floor as F, classical as CL
 from sfp import gabm, gabm_lazega as GL
 
-RESULTS = os.path.join(HERE, "results", "gabm_lazega")
+# Nomination budgets of the GABM, shared by every E3 script through the environment:
+#   SFP_HARNESS=equal  (first harness: layer edge count split evenly)  -> results/gabm_lazega
+#   SFP_HARNESS=outdeg (budgets proportional to the real out-degrees)  -> results/gabm_lazega_outdeg
+HARNESS = os.environ.get("SFP_HARNESS", "equal")
+if HARNESS not in ("equal", "outdeg"):
+    raise SystemExit(f"SFP_HARNESS must be 'equal' or 'outdeg', not {HARNESS!r}")
+RESULTS = os.path.join(HERE, "results", "gabm_lazega" if HARNESS == "equal" else f"gabm_lazega_{HARNESS}")
 GRAPHS = os.path.join(RESULTS, "graphs")
 os.makedirs(GRAPHS, exist_ok=True)
 
@@ -50,6 +56,30 @@ MAIN_MODEL = "gpt-4o-mini"
 MS_MODELS = ["gpt-4.1-nano", "gpt-4o-mini", "gpt-4.1"]   # all inside the free daily pools
 MS_CELL = ("demographic", False)
 COMPONENTS = ["S1", "S2", "S3", "S4", "S5"]
+# control variants requested by the round-1 reviews (2026-09-23); results go to
+# results/gabm_lazega/variants/ and never enter the main-grid analysis
+VARIANT_PLAN = {
+    "outdeg":    ("demographic", False, [42, 43, 44]),   # budgets proportional to the real out-degree
+    "permattr":  ("demographic", False, [42, 43, 44]),   # attribute vectors deranged across identifiers
+    "neutral":   ("demographic", False, [42, 43, 44]),   # neutral office / law-school labels
+    "extraseed": ("demographic", True,  [45, 46]),       # main harness, two more seeds (borderline S1 cell)
+}
+if HARNESS == "outdeg":   # extra seeds for the verdicts within 0.05 of the threshold on this harness (review R5)
+    VARIANT_PLAN = {"borderline": [("none", True, [45, 46]), ("demographic", False, [45, 46]), ("rich", False, [45, 46])]}
+PERM_SEED_OFFSET = 1000   # derangement of run seed s uses seed 1000 + s
+
+
+_OUT_DEGREES = None
+
+
+def harness_kwargs():
+    """Keyword arguments of GL.run_gabm_lazega that select the harness (see HARNESS)."""
+    global _OUT_DEGREES
+    if HARNESS == "equal":
+        return {}
+    if _OUT_DEGREES is None:
+        _OUT_DEGREES = data.load_lazega_out_degrees()
+    return {"budget_mode": HARNESS, "out_degrees": _OUT_DEGREES}
 
 
 def log(msg):
@@ -151,14 +181,14 @@ def baselines(sim_layers, real_layers):
     return {"per_layer": per, "agg": agg}
 
 
-def save_graphs(sim_layers, name):
+def save_graphs(sim_layers, name, gdir=None):
     out = {ly: [list(map(int, e)) for e in sim_layers[ly].edges()] for ly in LAYERS}
-    with open(os.path.join(GRAPHS, name + ".json"), "w") as fh:
+    with open(os.path.join(gdir or GRAPHS, name + ".json"), "w") as fh:
         json.dump(out, fh)
 
 
-def load_graphs(name, nodes):
-    with open(os.path.join(GRAPHS, name + ".json")) as fh:
+def load_graphs(name, nodes, gdir=None):
+    with open(os.path.join(gdir or GRAPHS, name + ".json")) as fh:
         d = json.load(fh)
     out = {}
     for ly in LAYERS:
@@ -256,7 +286,7 @@ def run_one(client, real_layers, nodes, attrs, T, ref_covers, richness, rec, see
         return sim, meta, name
     c0, t0 = client.calls, client.in_tokens + client.out_tokens
     sim, meta = GL.run_gabm_lazega(client, real_layers, nodes, attrs, seed=seed,
-                                   persona_richness=richness, recommender=rec)
+                                   persona_richness=richness, recommender=rec, **harness_kwargs())
     meta["calls_used"] = client.calls - c0; meta["tokens_used"] = client.in_tokens + client.out_tokens - t0
     if meta["completed"]:
         save_graphs(sim, name)
@@ -287,6 +317,49 @@ def phase_grid(client, ledger, real_layers, nodes, attrs, T, ref_covers, cells, 
                 log(f"{name}: S1={prof['S']['S1']:.2f} S2={prof['S']['S2']:.2f} S3={prof['S']['S3']:.3f} "
                     f"S4={prof['S']['S4']:.2f} S5={prof['S']['S5']:.2f} edges={meta.get('edges')} "
                     f"prompts={meta.get('prompts')} tokens_total={led['in_tokens'] + led['out_tokens']}")
+    return True
+
+
+def variant_kwargs(variant, nodes, seed, out_degrees):
+    kw = dict(harness_kwargs())
+    if variant == "outdeg":
+        kw.update({"budget_mode": "outdeg", "out_degrees": out_degrees})
+    elif variant == "permattr":
+        kw["attr_perm"] = GL.derangement(nodes, PERM_SEED_OFFSET + seed)
+    elif variant == "neutral":
+        kw["labels"] = "neutral"
+    return kw
+
+
+def phase_variants(client, ledger, real_layers, nodes, attrs, T, ref_covers, variants, out_degrees):
+    """Control runs of VARIANT_PLAN, saved under <RESULTS>/variants/graphs. The profile
+    logged here is in the identifier frame; run_e4_variants.py does the analysis."""
+    gdir = os.path.join(RESULTS, "variants", "graphs"); os.makedirs(gdir, exist_ok=True)
+    for variant in variants:
+        plan = VARIANT_PLAN[variant]
+        for richness, rec, seeds in (plan if isinstance(plan, list) else [plan]):
+            for seed in seeds:
+                name = f"{variant}_{richness}_{'on' if rec else 'off'}_s{seed}_{client.model}"
+                if os.path.exists(os.path.join(gdir, name + ".json")):
+                    log(f"{name}: already saved, skipped"); continue
+                if ledger.exhausted(client):
+                    log(f"token budget reached ({client.in_tokens + client.out_tokens}); stopping before {name}")
+                    return False
+                c0, t0 = client.calls, client.in_tokens + client.out_tokens
+                sim, meta = GL.run_gabm_lazega(client, real_layers, nodes, attrs, seed=seed, persona_richness=richness,
+                                               recommender=rec, **variant_kwargs(variant, nodes, seed, out_degrees))
+                meta.update({"variant": variant, "calls_used": client.calls - c0,
+                             "tokens_used": client.in_tokens + client.out_tokens - t0})
+                if not meta["completed"]:
+                    log(f"INCOMPLETE {name}: {meta.get('abort_reason')}"); return False
+                save_graphs(sim, name, gdir)
+                with open(os.path.join(gdir, name + ".meta.json"), "w") as fh:
+                    json.dump(meta, fh, indent=1)
+                prof = profile(sim, real_layers, nodes, T, ref_covers)
+                led = ledger.record(client, name)
+                log(f"{name}: S1={prof['S']['S1']:.2f} S2={prof['S']['S2']:.2f} S3={prof['S']['S3']:.3f} "
+                    f"S4={prof['S']['S4']:.2f} S5={prof['S']['S5']:.2f} edges={meta['edges']} prompts={meta['prompts']} "
+                    f"calls={meta['calls_used']} tokens={meta['tokens_used']} tokens_total={led['in_tokens'] + led['out_tokens']}")
     return True
 
 
@@ -500,7 +573,8 @@ def phase_analysis():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", default="all", choices=["all", "target", "grid", "modelsize", "analysis"])
+    ap.add_argument("--phase", default="all", choices=["all", "target", "grid", "modelsize", "analysis", "variants"])
+    ap.add_argument("--variants", default=",".join(VARIANT_PLAN), help="subset of VARIANT_PLAN for --phase variants")
     ap.add_argument("--dry-run", action="store_true", help="offline mock LLM; exact prompt/token accounting")
     ap.add_argument("--max-calls", type=int, default=25000)
     ap.add_argument("--token-budget", type=int, default=7_500_000, help="stop launching runs past this many tokens (this process)")
@@ -512,7 +586,8 @@ def main():
     cells = [c for c in args.cells.split(",") if c]; seeds = [int(s) for s in args.seeds.split(",") if s]
     if args.dry_run:      # keep mock outputs apart from the real results
         global RESULTS, GRAPHS
-        RESULTS = os.path.join(HERE, "results", "gabm_lazega_dryrun"); GRAPHS = os.path.join(RESULTS, "graphs")
+        RESULTS = RESULTS.rstrip(os.sep) + "_dryrun" if HARNESS == "equal" else RESULTS.replace("gabm_lazega_", "gabm_lazega_dryrun_")
+        GRAPHS = os.path.join(RESULTS, "graphs")
         os.makedirs(GRAPHS, exist_ok=True)
     log(f"== run_e4_lazega phase={args.phase} dry_run={args.dry_run} results={RESULTS} ==")
     # watchdog: if any single step takes longer than 20 min, dump all thread stacks to stderr (diagnosis only)
@@ -538,6 +613,12 @@ def main():
         return c
 
     ledger = TokenLedger(args.token_budget)
+    if args.phase == "variants":
+        client = make_client(MAIN_MODEL)
+        ok = phase_variants(client, ledger, real_layers, nodes, attrs, T, ref_covers,
+                            [v for v in args.variants.split(",") if v], data.load_lazega_out_degrees())
+        log(f"variants done={ok}; calls={client.calls} in={client.in_tokens} out={client.out_tokens}")
+        return
     if args.phase in ("all", "grid"):
         client = make_client(MAIN_MODEL)
         ok = phase_grid(client, ledger, real_layers, nodes, attrs, T, ref_covers, cells, seeds)

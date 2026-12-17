@@ -1,0 +1,108 @@
+{
+ "tag": "scale",
+ "n": 1000,
+ "T": 10,
+ "p": 0.5,
+ "seed": 42,
+ "db": "/Volumes/Enrico HD/Papers/sna-llm/01-structural-fidelity-metric-llm-network-simulations/experiments/sims/oasis/results/twitter_scale.db",
+ "steps": [
+  {
+   "t": 1,
+   "n_active": 479,
+   "sum_k": 0,
+   "cost": 431334,
+   "secs": 41.8,
+   "projected": 491909,
+   "refused_total": 0
+  },
+  {
+   "t": 2,
+   "n_active": 489,
+   "sum_k": 237,
+   "cost": 536712,
+   "secs": 74.5,
+   "projected": 601782,
+   "refused_total": 0
+  },
+  {
+   "t": 3,
+   "n_active": 503,
+   "sum_k": 492,
+   "cost": 669820,
+   "secs": 70.1,
+   "projected": 750963,
+   "refused_total": 0
+  },
+  {
+   "t": 4,
+   "n_active": 487,
+   "sum_k": 699,
+   "cost": 753849,
+   "secs": 85.8,
+   "projected": 855923,
+   "refused_total": 0
+  },
+  {
+   "t": 5,
+   "n_active": 512,
+   "sum_k": 989,
+   "cost": 911344,
+   "secs": 101.6,
+   "projected": 1040258,
+   "refused_total": 0
+  },
+  {
+   "t": 6,
+   "n_active": 501,
+   "sum_k": 1213,
+   "cost": 1007842,
+   "secs": 113.3,
+   "projected": 1152211,
+   "refused_total": 0
+  },
+  {
+   "t": 7,
+   "n_active": 499,
+   "sum_k": 1506,
+   "cost": 1122664,
+   "secs": 127.9,
+   "projected": 1309721,
+   "refused_total": 0
+  },
+  {
+   "t": 8,
+   "n_active": 522,
+   "sum_k": 1817,
+   "cost": 1269728,
+   "secs": 134.0,
+   "projected": 1487027,
+   "refused_total": 0
+  },
+  {
+   "t": 9,
+   "n_active": 472,
+   "sum_k": 1881,
+   "cost": 1211909,
+   "secs": 149.2,
+   "projected": 1456255,
+   "refused_total": 0
+  }
+ ],
+ "stopped": "step 10: projected 9769853 > plan cap 9300000",
+ "fit": {
+  "a": 916.6953845684593,
+  "b": 433.1090016887522
+ },
+ "secs": 898,
+ "actions_per_agent": {
+  "mean": 4.464,
+  "max": 9
+ },
+ "meter": {
+  "prompt": 7671863,
+  "completion": 243339,
+  "calls": 4464,
+  "refused": 0
+ },
+ "used_today_after": 8052628
+}

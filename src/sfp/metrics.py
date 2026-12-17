@@ -82,8 +82,17 @@ def friendship_paradox_beta(G):
     return float(np.mean(diffs) / np.mean(degs_used))
 
 
+DENSE_LAMBDA2_MAX = 500   # exact dense eigensolver up to this component size
+
+
 def algebraic_connectivity(G, seed=42):
-    """lambda_2 (Fiedler value) of the giant connected component."""
+    """lambda_2 (Fiedler value) of the giant connected component.
+
+    Components up to DENSE_LAMBDA2_MAX nodes use the dense symmetric eigensolver:
+    networkx's default TraceMIN-PCG has no iteration cap in its inner CG loop and
+    can stall indefinitely on small graphs (seen on simulated Lazega layers). On
+    140 test graphs both agree to 1e-12 relative; larger graphs keep networkx.
+    """
     if G.number_of_nodes() == 0:
         return float("nan")
     comps = list(nx.connected_components(G))
@@ -92,6 +101,9 @@ def algebraic_connectivity(G, seed=42):
     GCC = G.subgraph(max(comps, key=len)).copy()
     if GCC.number_of_nodes() < 3:
         return float("nan")
+    if GCC.number_of_nodes() <= DENSE_LAMBDA2_MAX:
+        L = nx.laplacian_matrix(GCC).toarray().astype(float)
+        return float(np.sort(np.linalg.eigvalsh(L))[1])
     try:
         return float(nx.algebraic_connectivity(GCC, seed=seed))
     except Exception:
